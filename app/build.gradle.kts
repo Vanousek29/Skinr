@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-val versionNameProp = (project.findProperty("skinrVersion") as String?) ?: "1.0.0"
+val versionNameProp = (project.findProperty("skinrVersion") as String?) ?: "1.0"
 val versionCodeProp = (project.findProperty("skinrVersionCode") as String?)?.toIntOrNull() ?: 1
 
 android {
@@ -20,26 +20,25 @@ android {
         versionName = versionNameProp
     }
 
-    val ksPath = System.getenv("SKINR_KEYSTORE")
-    val hasKeystore = ksPath != null && file(ksPath).exists()
-
     signingConfigs {
-        if (hasKeystore) {
-            create("release") {
-                storeFile = file(ksPath!!)
-                storePassword = System.getenv("SKINR_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("SKINR_KEY_ALIAS")
-                keyPassword = System.getenv("SKINR_KEY_PASSWORD")
-            }
+        // Stálý klíč v repu – každá nová verze jde nainstalovat přes starou.
+        create("skinr") {
+            storeFile = file("skinr-debug.jks")
+            storePassword = "android"
+            keyAlias = "skinr"
+            keyPassword = "android"
         }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("skinr")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName(if (hasKeystore) "release" else "debug")
+            signingConfig = signingConfigs.getByName("skinr")
         }
     }
     compileOptions {

@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +38,10 @@ class LauncherActivity : ComponentActivity() {
         AppRepository.init(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         registerReceiver(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        // Na ploše samotné gesto zpět nic nedělá; šuplík a menu si ho zachytí přes BackHandler.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {}
+        })
 
         setContent {
             val state by SkinrStore.state.collectAsStateWithLifecycle()
@@ -59,11 +64,5 @@ class LauncherActivity : ComponentActivity() {
     override fun onDestroy() {
         runCatching { unregisterReceiver(batteryReceiver) }
         super.onDestroy()
-    }
-
-    @Deprecated("Deprecated in Java")
-    @Suppress("DEPRECATION", "MissingSuperCall")
-    override fun onBackPressed() {
-        // na ploše zpět nic nedělá
     }
 }

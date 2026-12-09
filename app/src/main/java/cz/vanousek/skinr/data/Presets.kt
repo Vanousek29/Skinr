@@ -22,6 +22,7 @@ object Presets {
         wallColors = listOf("#063EB4", "#58AFFF", "#FF5C45", "#FFFFFF"),
         art = WallArt.IOS, iconShape = IconShape.SQUIRCLE, iconMode = IconMode.ORIGINAL, iconSize = 52,
         iconShadow = true, labels = true, clockStyle = ClockStyle.IOS, clockSize = 89,
+        homeLayout = HomeLayout.PAGES, rows = 2, pageRows = 6,
         dockStyle = DockStyle.GLASS, dockAlpha = 0.35f, dockRadius = 32, font = SkinFont.INTER,
     )
 

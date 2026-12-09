@@ -69,7 +69,7 @@ fun PhonePreview(
                 Spacer(Modifier.weight(1f))
                 BatteryGlyph(style.txt, 80)
             }
-            HomeContent(style, previewHome, previewDock, now, 80, PaddingValues(top = 22.dp, bottom = 10.dp))
+            HomeContent(style, listOf(previewHome), previewDock, now, 80, PaddingValues(top = 22.dp, bottom = 10.dp))
             Box(
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp).width(110.dp).height(4.dp)
                     .background(style.txt.copy(alpha = 0.8f), RoundedCornerShape(50))

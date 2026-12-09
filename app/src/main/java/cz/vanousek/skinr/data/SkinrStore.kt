@@ -18,6 +18,7 @@ data class SkinrState(
     val favorites: Set<String> = emptySet(),
     val onboarded: Boolean = false,
     val home: List<String>? = null,
+    val pages: List<List<String>>? = null,
     val dock: List<String>? = null,
     val hidden: Set<String> = emptySet(),
 )
@@ -87,7 +88,51 @@ object SkinrStore {
         s.copy(id = newId(), builtIn = false)
     }.getOrNull()
 
-    fun setHome(list: List<String>) = edit { it.copy(home = list) }
+    fun pagesOf(s: SkinrState = state.value): List<List<String>> =
+        s.pages ?: listOf(s.home ?: emptyList())
+
+    private fun clean(pages: List<List<String>>): List<List<String>> {
+        val l = pages.toMutableList()
+        while (l.size > 1 && l.last().isEmpty()) l.removeAt(l.lastIndex)
+        return l.ifEmpty { listOf(emptyList()) }
+    }
+
+    fun setPages(pages: List<List<String>>) = edit { it.copy(pages = clean(pages), home = null) }
+
+    fun setHome(list: List<String>) = setPages(listOf(list) + pagesOf().drop(1))
+
+    fun capacity(style: SkinStyle, page: Int): Int {
+        val cols = if (style.listLayout) 1 else style.columns.coerceIn(2, 7)
+        val rows = if (page == 0) style.rows.coerceAtLeast(1) else style.pageRows.coerceAtLeast(1)
+        return if (style.listLayout) (if (page == 0) style.rows * style.columns.coerceAtLeast(1) else 10) else cols * rows
+    }
+
+    fun isOnHome(key: String) = pagesOf().any { key in it }
+
+    fun addToHome(key: String, preferPage: Int = -1) {
+        val style = state.value.current
+        val pages = pagesOf().map { it - key }.toMutableList()
+        val order = (if (preferPage in pages.indices) listOf(preferPage) else emptyList()) + pages.indices
+        val target = order.firstOrNull { pages[it].size < capacity(style, it) }
+        if (target != null) pages[target] = pages[target] + key else pages.add(listOf(key))
+        setPages(pages)
+    }
+
+    fun removeFromHome(key: String) = setPages(pagesOf().map { it - key })
+
+    fun moveToPage(key: String, page: Int) {
+        val pages = pagesOf().map { it - key }.toMutableList()
+        if (page >= pages.size) pages.add(listOf(key)) else pages[page] = pages[page] + key
+        setPages(pages)
+    }
+
+    fun moveFirst(key: String) {
+        val pages = pagesOf().toMutableList()
+        val i = pages.indexOfFirst { key in it }
+        if (i >= 0) { pages[i] = listOf(key) + (pages[i] - key); setPages(pages) }
+    }
+
+    fun addEmptyPage() = edit { it.copy(pages = pagesOf(it) + listOf(emptyList()), home = null) }
     fun setDock(list: List<String>) = edit { it.copy(dock = list) }
 }
 

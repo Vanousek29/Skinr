@@ -1,7 +1,16 @@
 package cz.vanousek.skinr.ui.launcher
 
 import android.graphics.Bitmap
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -122,20 +131,34 @@ fun AppIcon(
 ) {
     val size = sizeOverride ?: style.iconSize.dp
     val font = style.font.family()
+    val haptic = LocalHapticFeedback.current
+    val src = remember { MutableInteractionSource() }
+    val pressed by src.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        if (pressed) 0.86f else 1f,
+        spring(dampingRatio = 0.55f, stiffness = 700f), label = "press",
+    )
     val clickMod = if (onClick != null || onLongClick != null) Modifier.combinedClickable(
-        interactionSource = remember { MutableInteractionSource() },
+        interactionSource = src,
         indication = null,
         onClick = { onClick?.invoke() },
-        onLongClick = onLongClick,
+        onLongClick = onLongClick?.let { l -> { haptic.performHapticFeedback(HapticFeedbackType.LongPress); l() } },
     ) else Modifier
+    val lightLabel = labelColor.red + labelColor.green + labelColor.blue > 1.8f
     Column(modifier.then(clickMod), horizontalAlignment = Alignment.CenterHorizontally) {
-        IconTile(item, style, index, size)
+        Box(Modifier.graphicsLayer { scaleX = scale; scaleY = scale }) {
+            IconTile(item, style, index, size)
+        }
         if (showLabel) {
-            Spacer(Modifier.height(5.dp))
+            Spacer(Modifier.height(6.dp))
             Text(
                 if (style.uppercaseLabels) item.label.uppercase() else item.label,
-                style = TextStyle(fontFamily = font, fontSize = if (style.uppercaseLabels) 8.sp else 11.sp, color = labelColor, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
-                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(size + 22.dp),
+                style = TextStyle(
+                    fontFamily = font, fontSize = if (style.uppercaseLabels) 8.sp else 11.5.sp, color = labelColor,
+                    fontWeight = FontWeight.Medium, textAlign = TextAlign.Center, letterSpacing = 0.1.sp,
+                    shadow = if (lightLabel && style.wallpaper != cz.vanousek.skinr.data.WallpaperKind.SOLID) Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1.5f), 6f) else null,
+                ),
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(size + 24.dp),
             )
         }
     }
@@ -150,7 +173,7 @@ fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
     val glyph = glyphs[index % glyphs.size].toColor()
     val font = style.font.family()
     var m = Modifier.size(size)
-    if (style.iconShadow && style.iconMode != IconMode.GLYPH) m = m.shadow(6.dp, shape)
+    if (style.iconShadow && style.iconMode != IconMode.GLYPH) m = m.shadow(8.dp, shape, ambientColor = Color.Black.copy(alpha = 0.25f), spotColor = Color.Black.copy(alpha = 0.35f))
     if (style.iconGlow) m = m.shadow(14.dp, shape, ambientColor = glyph, spotColor = glyph)
 
     when (style.iconMode) {
@@ -192,7 +215,11 @@ fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
                 }
             }
         }
-        IconMode.TILE -> Box(m.clip(shape).background(tile), contentAlignment = Alignment.Center) {
+        IconMode.TILE -> Box(
+            m.clip(shape).background(tile)
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.Transparent))),
+            contentAlignment = Alignment.Center,
+        ) {
             GlyphContent(item, glyph, size, font)
         }
         IconMode.OUTLINE -> Box(
@@ -203,7 +230,9 @@ fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
             GlyphContent(item, glyph, size * 1.15f, font)
         }
         IconMode.GLASS -> Box(
-            m.clip(shape).background(tile.copy(alpha = 0.16f)).border(1.dp, tile.copy(alpha = 0.45f), shape),
+            m.clip(shape)
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tile.copy(alpha = 0.24f), tile.copy(alpha = 0.10f))))
+                .border(1.dp, androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tile.copy(alpha = 0.6f), tile.copy(alpha = 0.15f))), shape),
             contentAlignment = Alignment.Center,
         ) { GlyphContent(item, glyph, size, font) }
     }

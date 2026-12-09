@@ -73,6 +73,7 @@ import androidx.palette.graphics.Palette
 import cz.vanousek.skinr.data.ClockStyle
 import cz.vanousek.skinr.data.DockStyle
 import cz.vanousek.skinr.data.DrawerLayout
+import cz.vanousek.skinr.data.HomeLayout
 import cz.vanousek.skinr.data.IconMode
 import cz.vanousek.skinr.data.IconShape
 import cz.vanousek.skinr.data.OpenAnim
@@ -580,6 +581,13 @@ private fun WallpaperPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
 // ---------- Rozložení ----------
 @Composable
 private fun LayoutPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
+    SectionTitle("Rozložení plochy"); Spacer(Modifier.height(10.dp))
+    ChipRow(HomeLayout.entries.toList(), s.homeLayout, { it.label }) { up(s.copy(homeLayout = it)) }
+    Text(
+        if (s.homeLayout == HomeLayout.PAGES) "Všechny aplikace jsou na stránkách plochy jako na iPhonu. Tah dolů otevře hledání."
+        else "Na ploše jsou jen vybrané aplikace, ostatní najdeš v šuplíku (tah nahoru).",
+        style = T.body, modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+    )
     Box(Modifier.padding(horizontal = 20.dp)) {
         Card {
             SwitchRow("Textový seznam místo ikon", s.listLayout) { up(s.copy(listLayout = it)) }
@@ -587,7 +595,9 @@ private fun LayoutPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
             if (!s.listLayout) {
                 SliderRow("Sloupce", s.columns.toFloat(), 3f..6f, "${s.columns}", steps = 2) { up(s.copy(columns = it.toInt())) }
                 Divider()
-                SliderRow("Řádky na ploše", s.rows.toFloat(), 1f..6f, "${s.rows}", steps = 4) { up(s.copy(rows = it.toInt())) }
+                SliderRow("Řádky na první stránce", s.rows.toFloat(), 1f..6f, "${s.rows}", steps = 4) { up(s.copy(rows = it.toInt())) }
+                Divider()
+                SliderRow("Řádky na dalších stránkách", s.pageRows.toFloat(), 3f..7f, "${s.pageRows}", steps = 3) { up(s.copy(pageRows = it.toInt())) }
             } else {
                 SliderRow("Počet aplikací", (s.rows * s.columns.coerceAtLeast(1)).toFloat(), 3f..12f, "${s.rows * s.columns.coerceAtLeast(1)}", steps = 8) {
                     up(s.copy(rows = it.toInt(), columns = 1))
@@ -598,7 +608,7 @@ private fun LayoutPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
     Spacer(Modifier.height(16.dp))
     SectionTitle("Šuplík aplikací"); Spacer(Modifier.height(10.dp))
     ChipRow(DrawerLayout.entries.toList(), s.drawerLayout, { it.label }) { up(s.copy(drawerLayout = it)) }
-    Text("Aplikace na plochu a do docku přidáš podržením ikony v šuplíku.", style = T.body, modifier = Modifier.padding(20.dp))
+    Text("Podrž ikonu a můžeš ji přesunout na jinou stránku nebo do docku. Novou stránku přidáš podržením prázdného místa na ploše.", style = T.body, modifier = Modifier.padding(20.dp))
 }
 
 // ---------- Dock ----------

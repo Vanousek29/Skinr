@@ -192,7 +192,7 @@ object AppRepository {
     /** Při prvním spuštění vyplní plochu a dock výchozími aplikacemi. */
     private fun ensureLayout(list: List<AppInfo>) {
         val st = SkinrStore.state.value
-        if (st.home != null && st.dock != null) return
+        if ((st.home != null || st.pages != null) && st.dock != null) return
         fun pick(g: String, used: Set<String>): AppInfo? {
             val pkg = defaults[g]
             return list.firstOrNull { it.packageName == pkg && it.key !in used }
@@ -205,7 +205,7 @@ object AppRepository {
             if (home.size >= 8) break
             if (a.key !in used && a.packageName != appContext.packageName) { home += a.key; used += a.key }
         }
-        SkinrStore.edit { it.copy(home = it.home ?: home, dock = it.dock ?: dock) }
+        SkinrStore.edit { it.copy(pages = it.pages ?: listOf(it.home ?: home), home = null, dock = it.dock ?: dock) }
     }
 
     fun launch(context: Context, app: AppInfo, view: View?, rect: Rect?, anim: OpenAnim, animations: Boolean) {

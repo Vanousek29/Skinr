@@ -45,6 +45,11 @@ enum class OpenAnim(val label: String) {
 }
 
 @Serializable
+enum class HomeLayout(val label: String) {
+    DRAWER("Šuplík aplikací"), PAGES("Vše na plochách (iOS)")
+}
+
+@Serializable
 enum class DrawerLayout(val label: String) {
     GRID("Mřížka"), LIST("Seznam")
 }
@@ -86,6 +91,8 @@ data class SkinStyle(
     val columns: Int = 4,
     val rows: Int = 2,
     val listLayout: Boolean = false,
+    val homeLayout: HomeLayout = HomeLayout.DRAWER,
+    val pageRows: Int = 6,
     val drawerLayout: DrawerLayout = DrawerLayout.GRID,
 
     // dock

@@ -505,7 +505,7 @@ fun SettingsScreen(onBack: () -> Unit, onImported: (SkinStyle) -> Unit, onOnboar
                 }
                 Divider()
                 SettingsItem("Resetovat plochu", "Vrátí výchozí rozmístění ikon") {
-                    SkinrStore.edit { it.copy(home = null, dock = null) }
+                    SkinrStore.edit { it.copy(home = null, pages = null, dock = null) }
                     scope.launch { cz.vanousek.skinr.apps.AppRepository.reload() }
                     toast(context, "Plocha resetována")
                 }

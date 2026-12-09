@@ -1,0 +1,66 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Verze
+        id: ver
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "name=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+          else
+            echo "name=1.0.${GITHUB_RUN_NUMBER}-dev" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Podpisový klíč
+        env:
+          KEYSTORE_B64: ${{ secrets.SKINR_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/skinr.jks
+            echo "SKINR_KEYSTORE=$RUNNER_TEMP/skinr.jks" >> $GITHUB_ENV
+          fi
+
+      - name: Build
+        env:
+          SKINR_KEYSTORE_PASSWORD: ${{ secrets.SKINR_KEYSTORE_PASSWORD }}
+          SKINR_KEY_ALIAS: ${{ secrets.SKINR_KEY_ALIAS }}
+          SKINR_KEY_PASSWORD: ${{ secrets.SKINR_KEY_PASSWORD }}
+        run: gradle :app:assembleRelease --stacktrace -PskinrVersion=${{ steps.ver.outputs.name }} -PskinrVersionCode=${{ github.run_number }}
+
+      - name: Přejmenovat APK
+        run: cp app/build/outputs/apk/release/app-release.apk Skinr-${{ steps.ver.outputs.name }}.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Skinr-${{ steps.ver.outputs.name }}
+          path: Skinr-${{ steps.ver.outputs.name }}.apk
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Skinr ${{ steps.ver.outputs.name }}
+          files: Skinr-${{ steps.ver.outputs.name }}.apk
+          body_path: RELEASE_NOTES.md

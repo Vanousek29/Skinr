@@ -1,0 +1,297 @@
+{
+  "name": "Skinr",
+  "platform": "Android",
+  "locale": "cs-CZ",
+  "canvas": {
+    "widthPx": 1080,
+    "heightPx": 2400,
+    "widthDp": 360,
+    "heightDp": 800,
+    "density": 3,
+    "fontScale": 1
+  },
+  "color": {
+    "background": "#0D0E11",
+    "surface": "#1A1C21",
+    "control": "#272A31",
+    "divider": "#33363D",
+    "primary": "#CCFA62",
+    "onPrimary": "#11150D",
+    "text": "#F6F7F9",
+    "secondaryText": "#A8ACB7",
+    "selectedTile": "#313D20",
+    "disabledIcon": "#686C77"
+  },
+  "typography": {
+    "family": "Inter",
+    "styles": {
+      "display": {
+        "sizeSp": 37,
+        "lineHeightSp": 41,
+        "weight": 750
+      },
+      "pageTitle": {
+        "sizeSp": 31,
+        "lineHeightSp": 36,
+        "weight": 750
+      },
+      "section": {
+        "sizeSp": 21,
+        "lineHeightSp": 26,
+        "weight": 700
+      },
+      "button": {
+        "sizeSp": 16,
+        "lineHeightSp": 20,
+        "weight": 700
+      },
+      "setting": {
+        "sizeSp": 15,
+        "lineHeightSp": 21,
+        "weight": 550
+      },
+      "body": {
+        "sizeSp": 14,
+        "lineHeightSp": 21,
+        "weight": 450
+      },
+      "tab": {
+        "sizeSp": 11.8,
+        "lineHeightSp": 16,
+        "weight": 550
+      }
+    }
+  },
+  "spacingDp": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32
+  ],
+  "layout": {
+    "marginDp": 20,
+    "contentWidthDp": 320,
+    "galleryColumns": 2,
+    "galleryGapDp": 12,
+    "galleryCardWidthDp": 154,
+    "galleryCardHeightDp": 386,
+    "editorColumns": 4,
+    "editorRows": 2,
+    "editorGapDp": 8
+  },
+  "radiusDp": {
+    "palette": 12,
+    "tile": 16,
+    "preview": 20,
+    "card": 21,
+    "panel": 28,
+    "button": 27
+  },
+  "components": {
+    "button": {
+      "heightDp": 54,
+      "radiusDp": 27,
+      "primaryBg": "#CCFA62",
+      "primaryText": "#11150D",
+      "secondaryBg": "#272A31",
+      "secondaryText": "#F6F7F9"
+    },
+    "card": {
+      "paddingDp": 16,
+      "radiusDp": 21,
+      "background": "#1A1C21"
+    },
+    "slider": {
+      "trackDp": 5,
+      "thumbDp": 19,
+      "iconSizeMinDp": 40,
+      "iconSizeMaxDp": 56,
+      "iconSizeValueDp": 50
+    },
+    "switch": {
+      "widthDp": 43,
+      "heightDp": 24,
+      "thumbDp": 17
+    },
+    "tabs": {
+      "widthDp": 74,
+      "heightDp": 68,
+      "iconDp": 22,
+      "labels": [
+        "Ikony",
+        "Barvy",
+        "Tapeta",
+        "Rozložení",
+        "Dock",
+        "Widgety",
+        "Font",
+        "Animace"
+      ]
+    },
+    "filter": {
+      "heightDp": 34,
+      "labels": [
+        "Vše",
+        "Světlé",
+        "Tmavé",
+        "Minimal",
+        "Hravé"
+      ]
+    }
+  },
+  "launcher": {
+    "apps": [
+      "Fotky",
+      "Mapy",
+      "Hudba",
+      "Kalendář",
+      "Pošta",
+      "Hodiny",
+      "Poznámky",
+      "Nastavení"
+    ],
+    "dock": [
+      "Telefon",
+      "Zprávy",
+      "Web",
+      "Fotoaparát"
+    ],
+    "clock": "09:41",
+    "date": "Středa 9. prosince",
+    "temperature": "3°",
+    "presets": {
+      "Proud": {
+        "colors": [
+          "#080A07",
+          "#1B1E19",
+          "#CCFA62",
+          "#F8F9F4"
+        ],
+        "columns": 4,
+        "iconSizeDp": 50,
+        "labels": false,
+        "clockSizeSp": 94,
+        "dockWidthDp": 328
+      },
+      "iOS": {
+        "colors": [
+          "#063EB4",
+          "#58AFFF",
+          "#FF5C45",
+          "#FFFFFF"
+        ],
+        "columns": 4,
+        "iconSizeDp": 52,
+        "labels": true,
+        "clockSizeSp": 89,
+        "dockWidthDp": 336
+      },
+      "Dark": {
+        "colors": [
+          "#101116",
+          "#252833",
+          "#B1BFF5",
+          "#EEF0FF"
+        ],
+        "columns": 4,
+        "iconSizeDp": 51,
+        "labels": false,
+        "clockSizeSp": 89,
+        "dockWidthDp": 328
+      },
+      "AMOLED": {
+        "colors": [
+          "#000000",
+          "#FFFFFF"
+        ],
+        "columns": 4,
+        "iconSizeDp": 50,
+        "labels": false,
+        "clockSizeSp": 99,
+        "dockWidthDp": 328
+      },
+      "Pixel / Material": {
+        "colors": [
+          "#163F37",
+          "#BFDCC4",
+          "#FFDA87",
+          "#DEF0CF"
+        ],
+        "columns": 4,
+        "iconSizeDp": 52,
+        "labels": true,
+        "clockSizeSp": 48,
+        "dockWidthDp": 328
+      },
+      "Minimal": {
+        "colors": [
+          "#F4F1E9",
+          "#22221E",
+          "#FF582F",
+          "#6A665F"
+        ],
+        "columns": 1,
+        "iconSizeDp": null,
+        "labels": true,
+        "clockSizeSp": 101,
+        "dockWidthDp": 308
+      },
+      "Neon": {
+        "colors": [
+          "#061233",
+          "#00EEFF",
+          "#FF43BF",
+          "#F9D8F7"
+        ],
+        "columns": 4,
+        "iconSizeDp": 49,
+        "labels": false,
+        "clockSizeSp": 90,
+        "dockWidthDp": 328
+      },
+      "Pastel": {
+        "colors": [
+          "#FFD9EC",
+          "#FFDF94",
+          "#DAD3FF",
+          "#53374F"
+        ],
+        "columns": 4,
+        "iconSizeDp": 50,
+        "labels": true,
+        "clockSizeSp": 83,
+        "dockWidthDp": 328
+      },
+      "Retro pixel art": {
+        "colors": [
+          "#201845",
+          "#EE4A74",
+          "#FFD44E",
+          "#FFF7DE"
+        ],
+        "columns": 4,
+        "iconSizeDp": 48,
+        "labels": true,
+        "clockSizeSp": null,
+        "pixelClockHeightDp": 56,
+        "dockWidthDp": 330
+      },
+      "Glass": {
+        "colors": [
+          "#171457",
+          "#847CEC",
+          "#FBB4DE",
+          "#FFFFFF"
+        ],
+        "columns": 4,
+        "iconSizeDp": 50,
+        "labels": false,
+        "clockSizeSp": 77,
+        "dockWidthDp": 328
+      }
+    }
+  }
+}

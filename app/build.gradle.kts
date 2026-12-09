@@ -20,20 +20,16 @@ android {
         versionName = versionNameProp
     }
 
+    val ksPath = System.getenv("SKINR_KEYSTORE")
+    val hasKeystore = ksPath != null && file(ksPath).exists()
+
     signingConfigs {
-        create("release") {
-            val ks = System.getenv("SKINR_KEYSTORE")
-            if (ks != null && file(ks).exists()) {
-                storeFile = file(ks)
+        if (hasKeystore) {
+            create("release") {
+                storeFile = file(ksPath!!)
                 storePassword = System.getenv("SKINR_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("SKINR_KEY_ALIAS")
                 keyPassword = System.getenv("SKINR_KEY_PASSWORD")
-            } else {
-                val dbg = signingConfigs.getByName("debug")
-                storeFile = dbg.storeFile
-                storePassword = dbg.storePassword
-                keyAlias = dbg.keyAlias
-                keyPassword = dbg.keyPassword
             }
         }
     }
@@ -43,7 +39,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.getByName(if (hasKeystore) "release" else "debug")
         }
     }
     compileOptions {

@@ -152,7 +152,7 @@ private fun DrawScope.artMountains(c: List<Color>) {
     val rnd = Random(7)
     repeat(6) {
         val x = w * (0.25f + rnd.nextFloat() * 0.55f); val y = h * (0.32f + rnd.nextFloat() * 0.14f); val s = w * 0.025f
-        val p = Path(); p.moveTo(x - s, y); p.quadraticBezierTo(x - s / 2, y - s * 0.6f, x, y); p.quadraticBezierTo(x + s / 2, y - s * 0.6f, x + s, y)
+        val p = Path(); p.moveTo(x - s, y); p.quadraticTo(x - s / 2, y - s * 0.6f, x, y); p.quadraticTo(x + s / 2, y - s * 0.6f, x + s, y)
         drawPath(p, dark, style = Stroke(2f))
     }
     fun ridge(base: Float, amp: Float, col: Color, seed: Int, peaks: Int) {

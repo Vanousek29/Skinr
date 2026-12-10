@@ -12,6 +12,12 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Serializable
+data class Folder(val id: String, val name: String, val apps: List<String>)
+
+const val FOLDER = "folder:"
+fun String.isFolder() = startsWith(FOLDER)
+
+@Serializable
 data class SkinrState(
     val current: SkinStyle = Presets.proud,
     val custom: List<SkinStyle> = emptyList(),
@@ -21,7 +27,15 @@ data class SkinrState(
     val pages: List<List<String>>? = null,
     val dock: List<String>? = null,
     val hidden: Set<String> = emptySet(),
+    val folders: Map<String, Folder> = emptyMap(),
 )
+
+/** Kam se má přetahovaná ikona pustit. */
+sealed interface DropTarget {
+    data class OnItem(val key: String) : DropTarget
+    data class At(val page: Int, val index: Int) : DropTarget
+    data class Dock(val index: Int) : DropTarget
+}
 
 object SkinrStore {
     val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; prettyPrint = false; coerceInputValues = true }
@@ -130,6 +144,115 @@ object SkinrStore {
         val pages = pagesOf().toMutableList()
         val i = pages.indexOfFirst { key in it }
         if (i >= 0) { pages[i] = listOf(key) + (pages[i] - key); setPages(pages) }
+    }
+
+    // ---------- složky a přetahování ----------
+
+    /** Přetečení stránky přesune poslední ikony na další stránku. */
+    private fun normalize(pages: List<List<String>>): List<List<String>> {
+        val style = state.value.current
+        val l = pages.map { it.toMutableList() }.toMutableList()
+        var i = 0
+        while (i < l.size) {
+            val cap = capacity(style, i)
+            while (l[i].size > cap) {
+                val moved = l[i].removeAt(l[i].lastIndex)
+                if (i + 1 >= l.size) l.add(mutableListOf())
+                l[i + 1].add(0, moved)
+            }
+            i++
+        }
+        return l
+    }
+
+    private fun without(display: List<List<String>>, key: String) = display.map { it - key }
+
+    fun createFolder(display: List<List<String>>, key: String, name: String = "Složka") {
+        val id = FOLDER + newId()
+        val pages = display.map { p -> p.map { if (it == key) id else it } }
+        edit { it.copy(folders = it.folders + (id to Folder(id, name, listOf(key))), dock = it.dock?.map { d -> if (d == key) id else d }) }
+        setPages(pages)
+    }
+
+    fun addToFolder(display: List<List<String>>, folderKey: String, key: String) {
+        val f = state.value.folders[folderKey] ?: return
+        edit { it.copy(folders = it.folders + (folderKey to f.copy(apps = (f.apps - key) + key)), dock = it.dock?.minus(key)) }
+        setPages(normalize(without(display, key)))
+    }
+
+    fun removeFromFolder(display: List<List<String>>, folderKey: String, key: String) {
+        val f = state.value.folders[folderKey] ?: return
+        val rest = f.apps - key
+        val pages = display.map { p ->
+            p.flatMap { k ->
+                if (k != folderKey) listOf(k)
+                else if (rest.size <= 1) rest + key else listOf(k, key)
+            }
+        }
+        edit { s ->
+            val folders = if (rest.size <= 1) s.folders - folderKey else s.folders + (folderKey to f.copy(apps = rest))
+            s.copy(folders = folders, dock = s.dock?.flatMap { d -> if (d == folderKey && rest.size <= 1) rest else listOf(d) })
+        }
+        setPages(normalize(pages))
+    }
+
+    fun renameFolder(folderKey: String, name: String) {
+        val f = state.value.folders[folderKey] ?: return
+        edit { it.copy(folders = it.folders + (folderKey to f.copy(name = name.ifBlank { "Složka" }))) }
+    }
+
+    fun dissolveFolder(display: List<List<String>>, folderKey: String) {
+        val f = state.value.folders[folderKey] ?: return
+        val pages = display.map { p -> p.flatMap { if (it == folderKey) f.apps else listOf(it) } }
+        edit { s -> s.copy(folders = s.folders - folderKey, dock = s.dock?.flatMap { if (it == folderKey) f.apps else listOf(it) }) }
+        setPages(normalize(pages))
+    }
+
+    /** Pustí přetahovanou ikonu [key] na [target]. [display] = aktuálně zobrazené stránky (klíče). */
+    fun drop(display: List<List<String>>, key: String, target: DropTarget) {
+        val st = state.value
+        var dock = (st.dock ?: emptyList()) - key
+        var pages = without(display, key)
+        when (target) {
+            is DropTarget.OnItem -> {
+                val t = target.key
+                if (t == key) return
+                if (t.isFolder() && !key.isFolder()) {
+                    val f = st.folders[t] ?: return
+                    edit { it.copy(folders = it.folders + (t to f.copy(apps = (f.apps - key) + key)), dock = dock) }
+                    setPages(normalize(pages)); return
+                }
+                if (key.isFolder()) {
+                    // složku nejde dát do složky – vloží se před cíl
+                    pages = pages.map { p -> p.flatMap { if (it == t) listOf(key, it) else listOf(it) } }
+                    dock = dock.flatMap { if (it == t) listOf(key, it) else listOf(it) }
+                } else {
+                    val id = FOLDER + newId()
+                    pages = pages.map { p -> p.map { if (it == t) id else it } }
+                    dock = dock.map { if (it == t) id else it }
+                    edit { it.copy(folders = it.folders + (id to Folder(id, "Složka", listOf(t, key)))) }
+                }
+            }
+            is DropTarget.At -> {
+                val l = pages.toMutableList()
+                while (l.size <= target.page) l.add(emptyList())
+                val p = l[target.page].toMutableList()
+                p.add(target.index.coerceIn(0, p.size), key)
+                l[target.page] = p
+                pages = l
+            }
+            is DropTarget.Dock -> {
+                val d = dock.toMutableList()
+                d.add(target.index.coerceIn(0, d.size), key)
+                if (d.size > 6) {
+                    val out = d.removeAt(d.lastIndex)
+                    pages = pages.mapIndexed { i, p -> if (i == 0) p + out else p }
+                }
+                dock = d
+            }
+        }
+        edit { it.copy(dock = dock) }
+        setPages(normalize(pages))
     }
 
     fun addEmptyPage() = edit { it.copy(pages = pagesOf(it) + listOf(emptyList()), home = null) }

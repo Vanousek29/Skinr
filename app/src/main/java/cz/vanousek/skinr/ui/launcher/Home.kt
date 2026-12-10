@@ -1,6 +1,14 @@
 package cz.vanousek.skinr.ui.launcher
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import cz.vanousek.skinr.data.ClockStyle
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -61,7 +69,28 @@ class HomeCallbacks(
     val onAppLong: (IconItem, Rect?, Int) -> Unit = { _, _, _ -> },
     val onOpenDrawer: () -> Unit = {},
     val onClock: () -> Unit = {},
+    val onSearch: () -> Unit = {},
+    /** Podržení + tažení ikony. Když je null, přetahování je vypnuté (náhledy). */
+    val onDragStart: ((IconItem, Int, Offset) -> Unit)? = null,
+    val onDrag: (Offset) -> Unit = {},
+    val onDragEnd: () -> Unit = {},
 )
+
+/** Podržení otevře menu, tažení přesune ikonu. */
+fun Modifier.dragSource(item: IconItem, page: Int, rects: HashMap<String, Rect>, rectKey: String, cb: HomeCallbacks): Modifier {
+    val start = cb.onDragStart ?: return this
+    return this.pointerInput(item.key, page) {
+        detectDragGesturesAfterLongPress(
+            onDragStart = { off ->
+                val r = rects[rectKey]
+                start(item, page, Offset((r?.left ?: 0f) + off.x, (r?.top ?: 0f) + off.y))
+            },
+            onDrag = { change, delta -> change.consume(); cb.onDrag(delta) },
+            onDragEnd = { cb.onDragEnd() },
+            onDragCancel = { cb.onDragEnd() },
+        )
+    }
+}
 
 /**
  * Obsah plochy: stránky (hodiny jen na první), indikátor stránek a dock.
@@ -78,8 +107,10 @@ fun HomeContent(
     insets: PaddingValues,
     callbacks: HomeCallbacks = remember { HomeCallbacks() },
     pagerState: PagerState? = null,
+    rects: HashMap<String, Rect> = remember { HashMap() },
+    dragKey: String? = null,
+    hoverKey: String? = null,
 ) {
-    val rects = remember { HashMap<String, Rect>() }
     val safePages = pages.ifEmpty { listOf(emptyList()) }
     val count by rememberUpdatedState(safePages.size)
     val ps = pagerState ?: rememberPagerState { count }
@@ -91,7 +122,7 @@ fun HomeContent(
             beyondViewportPageCount = 1,
         ) { p ->
             val items = safePages.getOrElse(p) { emptyList() }
-            if (p == 0) {
+            if (p == 0 && style.clockStyle != ClockStyle.HIDDEN) {
                 Column(Modifier.fillMaxSize()) {
                     Box(
                         Modifier.padding(horizontal = 24.dp).padding(top = 28.dp).combinedClickable(
@@ -100,17 +131,19 @@ fun HomeContent(
                         )
                     ) { ClockWidget(style, now, battery) }
                     Spacer(Modifier.weight(1f))
-                    PageGrid(style, items, p, style.rows, rects, callbacks)
+                    PageGrid(style, items, p, style.rows, rects, callbacks, dragKey, hoverKey)
                 }
             } else {
                 Column(Modifier.fillMaxSize().padding(top = 24.dp)) {
-                    PageGrid(style, items, p, style.pageRows, rects, callbacks)
+                    PageGrid(style, items, p, if (p == 0) style.rows else style.pageRows, rects, callbacks, dragKey, hoverKey)
                     Spacer(Modifier.weight(1f))
                 }
             }
         }
 
-        if (safePages.size > 1) {
+        if (style.searchPill) {
+            SearchPill(style, callbacks.onSearch)
+        } else if (safePages.size > 1) {
             PageDots(style, ps, safePages.size)
         } else if (style.homeLayout == HomeLayout.DRAWER && !style.listLayout) {
             Box(
@@ -123,8 +156,25 @@ fun HomeContent(
             }
         } else Spacer(Modifier.height(16.dp))
 
-        Dock(style, dock, rects, callbacks)
+        Dock(style, dock, rects, callbacks, dragKey, hoverKey)
         Spacer(Modifier.height(10.dp))
+    }
+}
+
+@Composable
+private fun SearchPill(style: SkinStyle, onClick: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(40.dp), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.height(30.dp).clip(RoundedCornerShape(50))
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
+        ) {
+            Backdrop(style, RoundedCornerShape(50), Color.White.copy(alpha = 0.22f), Modifier.matchParentSize())
+            Row(Modifier.padding(horizontal = 14.dp).height(30.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(SkinrIcons["hledat"], null, Modifier.size(13.dp), tint = style.txt)
+                Spacer(Modifier.width(5.dp))
+                Text("Hledat", style = TextStyle(fontFamily = style.font.family(), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = style.txt))
+            }
+        }
     }
 }
 
@@ -154,6 +204,8 @@ private fun PageGrid(
     rows: Int,
     rects: HashMap<String, Rect>,
     callbacks: HomeCallbacks,
+    dragKey: String?,
+    hoverKey: String?,
 ) {
     val font = style.font.family()
     val haptic = LocalHapticFeedback.current
@@ -212,12 +264,15 @@ private fun PageGrid(
         shown.chunked(cols).forEachIndexed { r, row ->
             Row(Modifier.fillMaxWidth()) {
                 row.forEachIndexed { c, item ->
+                    val hover by animateFloatAsState(if (hoverKey == item.key) 1.12f else 1f, spring(dampingRatio = 0.6f, stiffness = 500f), label = "hover")
                     Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
                         AppIcon(
                             item, style, r * cols + c,
-                            Modifier.onGloballyPositioned { rects[item.key] = it.boundsInWindow() },
+                            Modifier.onGloballyPositioned { rects[item.key] = it.boundsInWindow() }
+                                .graphicsLayer { alpha = if (dragKey == item.key) 0.25f else 1f; scaleX = hover; scaleY = hover }
+                                .dragSource(item, page, rects, item.key, callbacks),
                             onClick = { callbacks.onApp(item, rects[item.key]) },
-                            onLongClick = { callbacks.onAppLong(item, rects[item.key], page) },
+                            onLongClick = if (callbacks.onDragStart == null) ({ callbacks.onAppLong(item, rects[item.key], page) }) else null,
                         )
                     }
                 }
@@ -229,9 +284,9 @@ private fun PageGrid(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Dock(style: SkinStyle, dock: List<IconItem>, rects: HashMap<String, Rect>, callbacks: HomeCallbacks) {
+private fun Dock(style: SkinStyle, dock: List<IconItem>, rects: HashMap<String, Rect>, callbacks: HomeCallbacks, dragKey: String?, hoverKey: String?) {
     val items = dock.take(style.dockCount.coerceIn(0, 6))
-    if (items.isEmpty()) return
+    if (items.isEmpty() && callbacks.onDragStart == null) return
     val shape = if (style.dockRadius == 0) RectangleShape else RoundedCornerShape(style.dockRadius.dp)
     val font = style.font.family()
     val haptic = LocalHapticFeedback.current
@@ -240,7 +295,6 @@ private fun Dock(style: SkinStyle, dock: List<IconItem>, rects: HashMap<String, 
         DockStyle.NONE, DockStyle.TEXT, DockStyle.LINE -> base
         DockStyle.SOLID -> base.background(style.surf.copy(alpha = style.dockAlpha), shape)
         DockStyle.GLASS -> base
-            .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = style.dockAlpha * 0.55f), Color.White.copy(alpha = style.dockAlpha * 0.30f))), shape)
             .border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.White.copy(alpha = 0.08f))), shape)
         DockStyle.OUTLINE -> base.background(style.bg.copy(alpha = style.dockAlpha * 0.6f), shape).border(2.dp, style.acc.copy(alpha = 0.8f), shape)
     }
@@ -249,10 +303,21 @@ private fun Dock(style: SkinStyle, dock: List<IconItem>, rects: HashMap<String, 
             Box(Modifier.fillMaxWidth().padding(horizontal = 26.dp).height(1.dp).background(style.txt.copy(alpha = 0.2f)))
             Spacer(Modifier.height(4.dp))
         }
-        Row(deco.padding(vertical = 12.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(deco.onGloballyPositioned { rects["dock_area"] = it.boundsInWindow() }) {
+        if (style.dockStyle == DockStyle.GLASS) {
+            Backdrop(
+                style, shape,
+                Color.White.copy(alpha = style.dockAlpha * 0.45f),
+                Modifier.matchParentSize(),
+            )
+        }
+        Row(Modifier.fillMaxWidth().heightIn(min = style.iconSize.dp + 24.dp).padding(vertical = 12.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             items.forEachIndexed { i, item ->
+                val hover by animateFloatAsState(if (hoverKey == item.key) 1.12f else 1f, label = "dhover")
                 Box(
-                    Modifier.weight(1f).onGloballyPositioned { rects["d_" + item.key] = it.boundsInWindow() },
+                    Modifier.weight(1f).onGloballyPositioned { rects["d_" + item.key] = it.boundsInWindow() }
+                        .graphicsLayer { alpha = if (dragKey == item.key) 0.25f else 1f; scaleX = hover; scaleY = hover }
+                        .dragSource(item, -1, rects, "d_" + item.key, callbacks),
                     contentAlignment = Alignment.Center,
                 ) {
                     if (style.dockStyle == DockStyle.TEXT) {
@@ -272,11 +337,12 @@ private fun Dock(style: SkinStyle, dock: List<IconItem>, rects: HashMap<String, 
                         AppIcon(
                             item, style, i + 3, showLabel = false,
                             onClick = { callbacks.onApp(item, rects["d_" + item.key]) },
-                            onLongClick = { callbacks.onAppLong(item, rects["d_" + item.key], -1) },
+                            onLongClick = if (callbacks.onDragStart == null) ({ callbacks.onAppLong(item, rects["d_" + item.key], -1) }) else null,
                         )
                     }
                 }
             }
+        }
         }
     }
 }

@@ -38,6 +38,16 @@ val previewHome = listOf(
     "posta" to "Pošta", "hodiny" to "Hodiny", "poznamky" to "Poznámky", "nastaveni" to "Nastavení",
 ).map { IconItem(null, it.first, it.second, "p_" + it.first) }
 
+/** Plná první stránka (pro styly bez hodin, např. iOS) včetně jedné složky. */
+val previewFull: List<IconItem> by lazy {
+    val extra = listOf(
+        "web" to "Safari", "zpravy" to "Zprávy", "slunce" to "Počasí", "hledat" to "Hledat",
+        "kopirovat" to "Soubory", "widgety" to "Widgety", "paleta_z_tapety" to "Motivy",
+    ).map { IconItem(null, it.first, it.second, "x_" + it.first) }
+    val folder = IconItem(null, null, "Nástroje", "p_folder", folder = (previewHome.take(6) + extra.take(3)).map { it.copy(key = "f_" + it.key) })
+    previewHome + extra + folder + previewHome.take(3).map { it.copy(key = "y_" + it.key) }
+}
+
 val previewDock = listOf(
     "telefon" to "Telefon", "zpravy" to "Zprávy", "web" to "Web", "fotoaparat" to "Fotoaparát",
 ).map { IconItem(null, it.first, it.second, "p_" + it.first) }
@@ -62,6 +72,7 @@ fun PhonePreview(
         contentAlignment = Alignment.Center,
     ) {
         val scale = maxWidth / 360.dp
+        androidx.compose.runtime.CompositionLocalProvider(LocalIsPreview provides true) {
         Box(Modifier.requiredSize(360.dp, 800.dp).graphicsLayer { scaleX = scale; scaleY = scale }) {
             SkinWallpaper(style, preview = true)
             Row(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -69,11 +80,13 @@ fun PhonePreview(
                 Spacer(Modifier.weight(1f))
                 BatteryGlyph(style.txt, 80)
             }
-            HomeContent(style, listOf(previewHome), previewDock, now, 80, PaddingValues(top = 22.dp, bottom = 10.dp))
+            val home = if (style.clockStyle == cz.vanousek.skinr.data.ClockStyle.HIDDEN) previewFull else previewHome
+            HomeContent(style, listOf(home), previewDock, now, 80, PaddingValues(top = 22.dp, bottom = 10.dp))
             Box(
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp).width(110.dp).height(4.dp)
                     .background(style.txt.copy(alpha = 0.8f), RoundedCornerShape(50))
             )
+        }
         }
     }
 }

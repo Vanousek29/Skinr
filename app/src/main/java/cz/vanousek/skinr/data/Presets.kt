@@ -14,16 +14,19 @@ object Presets {
         font = SkinFont.INTER,
     )
 
+    /** Co nejvěrnější iOS: žádné hodiny na ploše, 4×6 mřížka, popisky, skleněný dock, pole Hledat, složky 3×3. */
     val ios = SkinStyle(
         id = "ios", name = "iOS", category = "Světlé", builtIn = true,
-        description = "Squircle ikony · popisky · skleněný dock",
-        background = "#063EB4", surface = "#58AFFF", accent = "#FF5C45", text = "#FFFFFF",
-        tileColors = listOf("#FFFFFF"), glyphColors = listOf("#063EB4"),
+        description = "Jako iPhone · vše na plochách · složky 3×3",
+        background = "#0B2A6B", surface = "#1C1C1E", accent = "#0A84FF", text = "#FFFFFF",
+        tileColors = listOf("#FFFFFF"), glyphColors = listOf("#0A84FF"),
         wallColors = listOf("#063EB4", "#58AFFF", "#FF5C45", "#FFFFFF"),
-        art = WallArt.IOS, iconShape = IconShape.SQUIRCLE, iconMode = IconMode.ORIGINAL, iconSize = 52,
-        iconShadow = true, labels = true, clockStyle = ClockStyle.IOS, clockSize = 89,
-        homeLayout = HomeLayout.PAGES, rows = 2, pageRows = 6,
-        dockStyle = DockStyle.GLASS, dockAlpha = 0.35f, dockRadius = 32, font = SkinFont.INTER,
+        art = WallArt.IOS, iconShape = IconShape.SQUIRCLE, iconMode = IconMode.ORIGINAL, iconSize = 60,
+        iconShadow = false, labels = true, clockStyle = ClockStyle.HIDDEN, clockSize = 89,
+        homeLayout = HomeLayout.PAGES, columns = 4, rows = 6, pageRows = 6,
+        searchPill = true, folderGrid = 3, backdropBlur = true,
+        dockStyle = DockStyle.GLASS, dockAlpha = 0.42f, dockRadius = 34, dockCount = 4,
+        font = SkinFont.INTER, openAnim = OpenAnim.ZOOM,
     )
 
     val dark = SkinStyle(

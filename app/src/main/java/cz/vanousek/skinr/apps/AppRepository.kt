@@ -149,11 +149,10 @@ object AppRepository {
                 val d = runCatching { info.getIcon(dpi) }.getOrNull() ?: continue
                 val adaptive = d is AdaptiveIconDrawable
                 val icon = drawIcon(d, size)
-                val mono = if (Build.VERSION.SDK_INT >= 33 && d is AdaptiveIconDrawable && d.monochrome != null) {
+                val sysMono = if (Build.VERSION.SDK_INT >= 33 && d is AdaptiveIconDrawable && d.monochrome != null) {
                     runCatching { drawLayer(d.monochrome!!, size) }.getOrNull()
-                } else if (d is AdaptiveIconDrawable && d.foreground != null) {
-                    runCatching { drawLayer(d.foreground!!, size) }.getOrNull()
                 } else null
+                val mono = sysMono ?: runCatching { autoMono(icon) }.getOrNull()
                 val key = info.componentName.flattenToShortString() + "#" + user.hashCode()
                 out += AppInfo(
                     key = key, label = label, packageName = info.componentName.packageName,
@@ -165,6 +164,53 @@ object AppRepository {
         }
         val coll = Collator.getInstance(Locale("cs"))
         return out.sortedWith { a, b -> coll.compare(a.label, b.label) }
+    }
+
+    /**
+     * Vyrobí jednobarevnou masku z libovolné ikony: zjistí barvu pozadí (okraj ikony)
+     * a všechno, co se od ní liší, se stane symbolem. Funguje i pro ikony bez „themed“ verze.
+     */
+    private fun autoMono(src: Bitmap): Bitmap {
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h)
+        src.getPixels(px, 0, w, 0, 0, w, h)
+        // barva pozadí = medián neprůhledných pixelů v okrajovém prstenci
+        val ring = ArrayList<Int>()
+        val inset = (w * 0.10f).toInt()
+        val band = (w * 0.06f).toInt().coerceAtLeast(2)
+        for (y in inset until h - inset) for (x in inset until w - inset) {
+            val edge = x < inset + band || x >= w - inset - band || y < inset + band || y >= h - inset - band
+            if (!edge) continue
+            val c = px[y * w + x]
+            if ((c ushr 24) > 200) ring += c
+        }
+        val out = IntArray(w * h)
+        if (ring.size < 20) {
+            // průhledné pozadí – symbol je samotný tvar ikony
+            for (i in px.indices) out[i] = (px[i] ushr 24) shl 24 or 0xFFFFFF
+        } else {
+            fun med(sh: Int) = ring.map { (it shr sh) and 0xFF }.sorted()[ring.size / 2]
+            val br = med(16); val bgc = med(8); val bb = med(0)
+            for (i in px.indices) {
+                val c = px[i]
+                val a = c ushr 24
+                if (a == 0) continue
+                val dr = ((c shr 16) and 0xFF) - br
+                val dg = ((c shr 8) and 0xFF) - bgc
+                val db = (c and 0xFF) - bb
+                val dist = kotlin.math.sqrt((dr * dr + dg * dg + db * db).toFloat())
+                val k = ((dist - 38f) / 55f).coerceIn(0f, 1f)
+                val alpha = (a * k).toInt()
+                out[i] = (alpha shl 24) or 0xFFFFFF
+            }
+        }
+        // zmenšit symbol na střed, ať sedí s ostatními
+        val full = Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888)
+        val res = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(res)
+        val m = (w * 0.16f)
+        c.drawBitmap(full, null, android.graphics.RectF(m, m, w - m, h - m), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+        return res
     }
 
     private fun drawIcon(d: Drawable, size: Int): Bitmap {

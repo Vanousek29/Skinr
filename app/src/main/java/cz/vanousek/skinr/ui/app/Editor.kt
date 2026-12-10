@@ -292,6 +292,10 @@ private fun IconsPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
             SwitchRow("Popisky velkými písmeny", s.uppercaseLabels) { up(s.copy(uppercaseLabels = it)) }
         }
     }
+    Spacer(Modifier.height(18.dp))
+    SectionTitle("Složky"); Spacer(Modifier.height(10.dp))
+    ChipRow(listOf(2, 3), s.folderGrid, { if (it == 2) "Náhled 2×2" else "Náhled 3×3 (iOS)" }) { up(s.copy(folderGrid = it)) }
+    Text("Tónované: barví originální ikony všech aplikací. Dlaždice/Obrys/Sklo: z každé ikony se udělá jednobarevný symbol.", style = T.body, modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp))
 }
 
 // ---------- Barvy ----------
@@ -635,6 +639,10 @@ private fun DockPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
             SliderRow("Zaoblení", s.dockRadius.toFloat(), 0f..40f, "${s.dockRadius} dp") { up(s.copy(dockRadius = it.toInt())) }
             Divider()
             SliderRow("Neprůhlednost", s.dockAlpha, 0f..1f, "${(s.dockAlpha * 100).toInt()} %") { up(s.copy(dockAlpha = it)) }
+            Divider()
+            SwitchRow("Rozmazané sklo (dock, složky)", s.backdropBlur) { up(s.copy(backdropBlur = it)) }
+            Divider()
+            SwitchRow("Pole Hledat místo teček stránek", s.searchPill) { up(s.copy(searchPill = it)) }
         }
     }
 }

@@ -39,6 +39,20 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.draw.blur
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import android.os.Build
+import cz.vanousek.skinr.data.WallpaperKind
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
@@ -67,7 +81,88 @@ import kotlin.math.pow
 import kotlin.math.sign
 
 /** Položka na ploše – buď skutečná aplikace, nebo ukázková (v náhledech). */
-data class IconItem(val app: AppInfo?, val glyph: String?, val label: String, val key: String)
+data class IconItem(
+    val app: AppInfo?,
+    val glyph: String?,
+    val label: String,
+    val key: String,
+    val folder: List<IconItem>? = null,
+)
+
+/** true uvnitř zmenšených náhledů (galerie, editor) – vypne efekty závislé na poloze v okně. */
+val LocalIsPreview = staticCompositionLocalOf { false }
+
+/**
+ * „Matné sklo“: vykreslí tapetu za prvkem rozmazanou a zarovnanou s tapetou plochy.
+ * Na Androidu < 12 nebo v náhledech jen průsvitná výplň.
+ */
+@Composable
+fun Backdrop(style: SkinStyle, shape: Shape, tint: Color, modifier: Modifier = Modifier) {
+    val preview = LocalIsPreview.current
+    val canBlur = Build.VERSION.SDK_INT >= 31 && !preview && style.backdropBlur && style.wallpaper != WallpaperKind.SYSTEM
+    if (!canBlur) {
+        Box(modifier.clip(shape).background(tint))
+        return
+    }
+    val root = LocalView.current.rootView
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    Layout(
+        content = {
+            Box(Modifier.blur(28.dp)) { SkinWallpaper(style) }
+            Box(Modifier.background(tint))
+        },
+        modifier = modifier.clip(shape).onGloballyPositioned { origin = it.positionInWindow() },
+    ) { m, c ->
+        val rw = root.width.coerceAtLeast(1); val rh = root.height.coerceAtLeast(1)
+        val wall = m[0].measure(Constraints.fixed(rw, rh))
+        val tintP = m[1].measure(Constraints.fixed(c.maxWidth, c.maxHeight))
+        layout(c.maxWidth, c.maxHeight) {
+            wall.place(-origin.x.toInt(), -origin.y.toInt())
+            tintP.place(0, 0)
+        }
+    }
+}
+
+/** Ikona složky – mini ikony 2×2 nebo 3×3 uvnitř. */
+@Composable
+fun FolderTile(item: IconItem, style: SkinStyle, size: Dp) {
+    val shape = style.iconShape.shape()
+    val n = if (style.folderGrid >= 3) 3 else 2
+    val apps = item.folder.orEmpty().take(n * n)
+    val light = style.iconMode == IconMode.ORIGINAL || style.iconMode == IconMode.GLASS || style.iconMode == IconMode.TINTED
+    val tint = if (light) Color.White.copy(alpha = 0.28f) else style.surface.toColor().copy(alpha = 0.85f)
+    Box(Modifier.size(size)) {
+        Backdrop(style, shape, tint, Modifier.matchParentSize())
+        Column(
+            Modifier.matchParentSize().padding(size * 0.14f),
+            verticalArrangement = Arrangement.spacedBy(size * 0.06f),
+        ) {
+            for (r in 0 until n) {
+                Row(horizontalArrangement = Arrangement.spacedBy(size * 0.06f)) {
+                    for (c in 0 until n) {
+                        val i = r * n + c
+                        val mini = (size * (1f - 0.28f - 0.06f * (n - 1))) / n
+                        if (i < apps.size) IconTile(apps[i], style.copy(iconShadow = false, iconGlow = false), i, mini)
+                        else Spacer(Modifier.size(mini))
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun tintMatrix(dark: Color, light: Color): ColorMatrix {
+    val dr = dark.red * 255; val dg = dark.green * 255; val db = dark.blue * 255
+    val lr = light.red - dark.red; val lg = light.green - dark.green; val lb = light.blue - dark.blue
+    return ColorMatrix(
+        floatArrayOf(
+            0.299f * lr, 0.587f * lr, 0.114f * lr, 0f, dr,
+            0.299f * lg, 0.587f * lg, 0.114f * lg, 0f, dg,
+            0.299f * lb, 0.587f * lb, 0.114f * lb, 0f, db,
+            0f, 0f, 0f, 1f, 0f,
+        )
+    )
+}
 
 val SquircleShape: Shape = GenericShape { size, _ ->
     val n = 4.2
@@ -166,6 +261,7 @@ fun AppIcon(
 
 @Composable
 fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
+    if (item.folder != null) { FolderTile(item, style, size); return }
     val shape = if (style.iconMode == IconMode.PIXEL) RectangleShape else style.iconShape.shape()
     val tiles = style.tileColors.ifEmpty { listOf("#FFFFFF") }
     val glyphs = style.glyphColors.ifEmpty { listOf("#000000") }
@@ -190,6 +286,22 @@ fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
             } else {
                 Box(m.clip(shape).background(Color.White), contentAlignment = Alignment.Center) {
                     Image(app.icon, null, Modifier.size(size * 0.82f))
+                }
+            }
+        }
+        IconMode.TINTED -> {
+            val app = item.app
+            val dark = style.background.toColor()
+            val light = tile
+            val filter = remember(dark, light) { ColorFilter.colorMatrix(tintMatrix(dark, light)) }
+            if (app != null) {
+                if (app.adaptive) Image(app.icon, null, m.clip(shape), colorFilter = filter)
+                else Box(m.clip(shape).background(dark), contentAlignment = Alignment.Center) {
+                    Image(app.icon, null, Modifier.size(size * 0.82f), colorFilter = filter)
+                }
+            } else {
+                Box(m.clip(shape).background(androidx.compose.ui.graphics.lerp(dark, light, 0.25f)), contentAlignment = Alignment.Center) {
+                    GlyphContent(item, light, size, font)
                 }
             }
         }

@@ -10,7 +10,7 @@ enum class IconShape(val label: String) {
 
 @Serializable
 enum class IconMode(val label: String) {
-    ORIGINAL("Originál"), TILE("Dlaždice"), OUTLINE("Obrys"), GLYPH("Jen symbol"), GLASS("Sklo"), PIXEL("Pixel")
+    ORIGINAL("Originál"), TINTED("Tónované"), TILE("Dlaždice"), OUTLINE("Obrys"), GLYPH("Jen symbol"), GLASS("Sklo"), PIXEL("Pixel")
 }
 
 @Serializable
@@ -93,6 +93,9 @@ data class SkinStyle(
     val listLayout: Boolean = false,
     val homeLayout: HomeLayout = HomeLayout.DRAWER,
     val pageRows: Int = 6,
+    val searchPill: Boolean = false,
+    val folderGrid: Int = 2,
+    val backdropBlur: Boolean = true,
     val drawerLayout: DrawerLayout = DrawerLayout.GRID,
 
     // dock

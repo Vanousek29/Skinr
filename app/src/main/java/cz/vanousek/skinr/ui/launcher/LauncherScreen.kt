@@ -92,6 +92,9 @@ import cz.vanousek.skinr.data.HomeLayout
 import cz.vanousek.skinr.data.SkinStyle
 import cz.vanousek.skinr.data.SkinrState
 import cz.vanousek.skinr.data.SkinrStore
+import cz.vanousek.skinr.data.DropTarget
+import cz.vanousek.skinr.data.isFolder
+import androidx.compose.ui.platform.LocalDensity
 import cz.vanousek.skinr.data.WallpaperKind
 import cz.vanousek.skinr.data.bg
 import cz.vanousek.skinr.data.surf
@@ -122,18 +125,31 @@ fun openSkinr(context: Context, target: String? = null) {
 class MenuItem(val icon: String, val label: String, val danger: Boolean = false, val action: () -> Unit)
 private class Menu(val title: String, val anchor: Rect?, val items: List<MenuItem>)
 
+/** Převede klíč (aplikace nebo složka) na položku plochy. */
+fun resolveItem(key: String, state: SkinrState, byKey: Map<String, AppInfo>): IconItem? {
+    if (key.isFolder()) {
+        val f = state.folders[key] ?: return null
+        val apps = f.apps.filter { it !in state.hidden }.mapNotNull { byKey[it]?.toItem() }
+        if (apps.isEmpty()) return null
+        return IconItem(null, null, f.name, key, folder = apps)
+    }
+    if (key in state.hidden) return null
+    return byKey[key]?.toItem()
+}
+
 /** Rozloží aplikace na stránky podle stylu (v režimu iOS se zbylé appky dosypou na další stránky). */
 fun buildPages(state: SkinrState, apps: List<AppInfo>): List<List<IconItem>> {
     val style = state.current
     val byKey = apps.associateBy { it.key }
     val stored = SkinrStore.pagesOf(state)
-    val pages = stored.mapIndexed { i, keys -> keys.mapNotNull { byKey[it] }.take(SkinrStore.capacity(style, i)) }.toMutableList()
+    val pages = stored.mapIndexed { i, keys -> keys.mapNotNull { resolveItem(it, state, byKey) }.take(SkinrStore.capacity(style, i)) }.toMutableList()
     if (style.homeLayout == HomeLayout.PAGES) {
-        val used = stored.flatten().toSet() + (state.dock ?: emptyList())
-        var rest = apps.filter { it.key !in used && it.key !in state.hidden && it.packageName != "cz.vanousek.skinr" }
-        // nejdřív doplnit volná místa na stránkách 1+, pak přidávat nové
+        val inFolders = state.folders.values.flatMap { it.apps }.toSet()
+        val used = stored.flatten().toSet() + (state.dock ?: emptyList()) + inFolders
+        var rest = apps.filter { it.key !in used && it.key !in state.hidden && it.packageName != "cz.vanousek.skinr" }.map { it.toItem() }
         for (i in pages.indices) {
-            if (i == 0 || rest.isEmpty()) continue
+            if (rest.isEmpty()) break
+            if (i == 0 && pages.size > 1) continue
             val free = SkinrStore.capacity(style, i) - pages[i].size
             if (free > 0) { pages[i] = pages[i] + rest.take(free); rest = rest.drop(free) }
         }
@@ -142,8 +158,14 @@ fun buildPages(state: SkinrState, apps: List<AppInfo>): List<List<IconItem>> {
             pages += rest.take(cap); rest = rest.drop(cap)
         }
     }
-    while (pages.size > 1 && pages.last().isEmpty()) pages.removeAt(pages.lastIndex)
-    return pages.map { p -> p.map { it.toItem() } }.ifEmpty { listOf(emptyList()) }
+    return pages.ifEmpty { mutableListOf(emptyList()) }
+}
+
+private class DragState(val item: IconItem, val page: Int) {
+    var pos by mutableStateOf(Offset.Zero)
+    var moved by mutableFloatStateOf(0f)
+    var active by mutableStateOf(false)
+    var target by mutableStateOf<DropTarget?>(null)
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -152,6 +174,7 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
     val style = state.current
     val context = LocalContext.current
     val view = LocalView.current
+    val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     var menu by remember { mutableStateOf<Menu?>(null) }
@@ -159,7 +182,11 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
     var progress by remember { mutableFloatStateOf(0f) }
     var searchMode by remember { mutableStateOf(false) }
     var settleJob by remember { mutableStateOf<Job?>(null) }
+    var openFolder by remember { mutableStateOf<String?>(null) }
+    var renameFolder by remember { mutableStateOf<String?>(null) }
+    var drag by remember { mutableStateOf<DragState?>(null) }
     val pagesMode = style.homeLayout == HomeLayout.PAGES
+    val rects = remember { HashMap<String, Rect>() }
 
     fun settle(target: Float) {
         settleJob?.cancel()
@@ -181,47 +208,74 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
 
     val pages = remember(state, apps) { buildPages(state, apps) }
     val byKey = remember(apps) { apps.associateBy { it.key } }
-    val dock = (state.dock ?: emptyList()).mapNotNull { byKey[it]?.toItem() }
+    val dock = remember(state, apps) { (state.dock ?: emptyList()).mapNotNull { resolveItem(it, state, byKey) } }
     val pageCount by rememberUpdatedState(pages.size)
     val pager = rememberPagerState { pageCount }
+    val display = pages.map { p -> p.map { it.key } }
+
+    // nejnovější hodnoty pro dlouho žijící gesta
+    val stateRef by rememberUpdatedState(state)
+    val displayRef by rememberUpdatedState(display)
+    val pagesRef by rememberUpdatedState(pages)
+    val dockRef by rememberUpdatedState(dock)
 
     LaunchedEffect(homeEvents) {
-        menu = null
+        menu = null; openFolder = null
         if (progress > 0f) settle(0f) else if (homeEvents > 0) pager.animateScrollToPage(0)
     }
 
     fun launch(app: AppInfo, rect: Rect?) {
         val r = rect?.let { android.graphics.Rect(it.left.toInt(), it.top.toInt(), it.right.toInt(), it.bottom.toInt()) }
-        AppRepository.launch(context, app, view, r, style.openAnim, style.animations)
+        AppRepository.launch(context, app, view, r, stateRef.current.openAnim, stateRef.current.animations)
     }
 
-    fun appMenu(app: AppInfo, rect: Rect?, page: Int) {
-        val stored = SkinrStore.pagesOf()
-        val storedPage = stored.indexOfFirst { app.key in it }
-        val onHome = storedPage >= 0
-        val inDock = app.key in (state.dock ?: emptyList())
+    fun appMenu(item: IconItem, rect: Rect?, page: Int, inFolder: String? = null) {
+        val st = stateRef
+        val disp = displayRef
+        val pm = st.current.homeLayout == HomeLayout.PAGES
+        val key = item.key
+        val onHome = disp.any { key in it }
+        val inDock = key in (st.dock ?: emptyList())
         val items = mutableListOf<MenuItem>()
-        if (!pagesMode) {
-            items += if (onHome) MenuItem("odebrat", "Odebrat z plochy") { SkinrStore.removeFromHome(app.key) }
-            else MenuItem("pridat", "Přidat na plochu") { SkinrStore.addToHome(app.key, pager.currentPage) }
+        val app = item.app
+        if (item.folder != null) {
+            items += MenuItem("upravit", "Přejmenovat složku") { renameFolder = key }
+            items += MenuItem("vrstvy", "Rozpustit složku") { SkinrStore.dissolveFolder(disp, key) }
         }
-        if (page >= 0) {
-            if (page > 0) items += MenuItem("zpet", "Předchozí stránka") { SkinrStore.moveToPage(app.key, page - 1) }
-            items += MenuItem("dale", "Další stránka") { SkinrStore.moveToPage(app.key, (page + 1).coerceAtMost(stored.size)) }
-            if (onHome) items += MenuItem("krok_zpet", "Na začátek stránky") { SkinrStore.moveFirst(app.key) }
+        if (inFolder != null) {
+            items += MenuItem("dale", "Vyjmout ze složky") { SkinrStore.removeFromFolder(disp, inFolder, key) }
+        } else {
+            if (!pm && item.folder == null) {
+                items += if (onHome) MenuItem("odebrat", "Odebrat z plochy") { SkinrStore.setPages(disp.map { it - key }) }
+                else MenuItem("pridat", "Přidat na plochu") { SkinrStore.addToHome(key, pager.currentPage) }
+            }
+            if (item.folder == null && page >= -1 && (onHome || inDock || pm)) {
+                items += MenuItem("pridat", "Vytvořit složku") { SkinrStore.createFolder(disp, key) }
+            }
+            if (item.folder == null) {
+                st.folders.values.take(3).forEach { f ->
+                    items += MenuItem("vrstvy", "Do složky „${f.name}“") { SkinrStore.addToFolder(disp, f.id, key) }
+                }
+            }
+            if (page >= 0) {
+                if (page > 0) items += MenuItem("zpet", "Předchozí stránka") {
+                    SkinrStore.drop(disp, key, DropTarget.At(page - 1, Int.MAX_VALUE))
+                }
+                items += MenuItem("dale", "Další stránka") { SkinrStore.drop(disp, key, DropTarget.At(page + 1, Int.MAX_VALUE)) }
+            }
+            items += if (inDock) MenuItem("dock", "Odebrat z docku") {
+                SkinrStore.drop(disp, key, DropTarget.At(0, Int.MAX_VALUE))
+            } else MenuItem("dock", "Přidat do docku") { SkinrStore.drop(disp, key, DropTarget.Dock(Int.MAX_VALUE)) }
         }
-        items += if (inDock) MenuItem("dock", "Odebrat z docku") { SkinrStore.setDock((state.dock ?: emptyList()) - app.key) }
-        else MenuItem("dock", "Přidat do docku") {
-            SkinrStore.setDock(((state.dock ?: emptyList()) + app.key).takeLast(6))
-            if (pagesMode) SkinrStore.removeFromHome(app.key)
+        if (app != null) {
+            items += MenuItem("zavrit", "Skrýt aplikaci") {
+                SkinrStore.edit { it.copy(hidden = it.hidden + key) }
+                SkinrStore.setPages(disp.map { it - key })
+            }
+            items += MenuItem("nahled", "Informace o aplikaci") { AppRepository.openInfo(context, app) }
+            items += MenuItem("odebrat", "Odinstalovat", danger = true) { AppRepository.uninstall(context, app) }
         }
-        items += MenuItem("zavrit", "Skrýt aplikaci") {
-            SkinrStore.edit { it.copy(hidden = it.hidden + app.key) }
-            SkinrStore.removeFromHome(app.key)
-        }
-        items += MenuItem("nahled", "Informace o aplikaci") { AppRepository.openInfo(context, app) }
-        items += MenuItem("odebrat", "Odinstalovat", danger = true) { AppRepository.uninstall(context, app) }
-        menu = Menu(app.label, rect, items)
+        menu = Menu(item.label, rect, items)
     }
 
     fun homeMenu(at: Offset) {
@@ -231,29 +285,140 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
                 MenuItem("vrstvy", "Galerie stylů") { openSkinr(context, "gallery") },
                 MenuItem("fotky", "Tapeta") { openSkinr(context, "wallpaper") },
                 MenuItem("pridat", "Přidat stránku") {
+                    SkinrStore.setPages(displayRef)
                     SkinrStore.addEmptyPage()
-                    scope.launch { delay(120); pager.animateScrollToPage(pageCount - 1) }
+                    scope.launch { delay(150); pager.animateScrollToPage(pageCount - 1) }
                 },
                 MenuItem("nastaveni", "Nastavení") { openSkinr(context, "settings") },
             )
         )
     }
 
+    // ---------- přetahování ----------
+    fun computeTarget(d: DragState): DropTarget {
+        val p = d.pos
+        val dockArea = rects["dock_area"]
+        val dockKeys = dockRef.map { it.key }
+        if (dockArea != null && p.y >= dockArea.top - 8f) {
+            val centers = dockKeys.filter { it != d.item.key }.mapNotNull { k -> rects["d_$k"]?.let { k to it } }
+            val hit = centers.firstOrNull { (_, r) -> r.contains(p) }
+            if (hit != null && !d.item.key.isFolder()) {
+                val r = hit.second
+                val inner = Rect(r.left + r.width * 0.25f, r.top + r.height * 0.2f, r.right - r.width * 0.25f, r.bottom - r.height * 0.2f)
+                if (inner.contains(p)) return DropTarget.OnItem(hit.first)
+            }
+            return DropTarget.Dock(centers.count { it.second.center.x < p.x })
+        }
+        val page = pager.currentPage
+        val keys = pagesRef.getOrNull(page).orEmpty().map { it.key }
+        val cells = keys.mapIndexedNotNull { i, k -> rects[k]?.let { Triple(i, k, it) } }
+            .filter { it.third.center.x in 0f..view.width.toFloat() }
+        val hit = cells.firstOrNull { it.third.contains(p) && it.second != d.item.key }
+        if (hit != null) {
+            val r = hit.third
+            val inner = Rect(r.left + r.width * 0.22f, r.top + r.height * 0.12f, r.right - r.width * 0.22f, r.top + r.width * 0.78f)
+            if (inner.contains(p) && !d.item.key.isFolder()) return DropTarget.OnItem(hit.second)
+            val idx = hit.first + if (p.x > r.center.x) 1 else 0
+            val removedBefore = keys.indexOf(d.item.key).let { if (it in 0 until idx) 1 else 0 }
+            return DropTarget.At(page, idx - removedBefore)
+        }
+        // nejbližší ikona, jinak konec stránky
+        val nearest = cells.filter { it.second != d.item.key }.minByOrNull { (it.third.center - p).getDistance() }
+        if (nearest != null && (nearest.third.center - p).getDistance() < nearest.third.width * 1.2f) {
+            val idx = nearest.first + if (p.x > nearest.third.center.x || p.y > nearest.third.bottom) 1 else 0
+            val removedBefore = keys.indexOf(d.item.key).let { if (it in 0 until idx) 1 else 0 }
+            return DropTarget.At(page, idx - removedBefore)
+        }
+        return DropTarget.At(page, Int.MAX_VALUE)
+    }
+
+    val callbacks = remember {
+        HomeCallbacks(
+            onApp = { item, rect ->
+                if (item.folder != null) openFolder = item.key
+                else item.app?.let { launch(it, rect) }
+            },
+            onAppLong = { item, rect, page -> appMenu(item, rect, page) },
+            onOpenDrawer = { openDrawer(search = false) },
+            onSearch = { openDrawer(search = true) },
+            onClock = {
+                runCatching {
+                    context.startActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            },
+            onDragStart = { item, page, pos ->
+                view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+                val d = DragState(item, page)
+                d.pos = pos
+                drag = d
+                appMenu(item, rects[if (page == -1) "d_" + item.key else item.key], page)
+            },
+            onDrag = { delta ->
+                drag?.let { d ->
+                    d.pos += delta
+                    d.moved += delta.getDistance()
+                    if (!d.active && d.moved > with(density) { 12.dp.toPx() }) { d.active = true; menu = null }
+                    if (d.active) d.target = computeTarget(d)
+                }
+            },
+            onDragEnd = {
+                val d = drag
+                drag = null
+                if (d != null && d.active) {
+                    val t = d.target ?: computeTarget(d)
+                    SkinrStore.drop(displayRef, d.item.key, t)
+                    view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                }
+            },
+        )
+    }
+
+    // posouvání stránek při tažení k okraji
+    val dragging = drag?.active == true
+    LaunchedEffect(dragging) {
+        if (!dragging) return@LaunchedEffect
+        val edge = with(density) { 28.dp.toPx() }
+        while (true) {
+            delay(420)
+            val d = drag ?: break
+            if (!d.active) break
+            val w = view.width
+            if (d.pos.x < edge && pager.currentPage > 0) {
+                pager.animateScrollToPage(pager.currentPage - 1); delay(350)
+            } else if (d.pos.x > w - edge) {
+                if (pager.currentPage >= pageCount - 1) { SkinrStore.setPages(displayRef); SkinrStore.addEmptyPage() }
+                delay(60)
+                pager.animateScrollToPage((pager.currentPage + 1).coerceAtMost(pageCount - 1)); delay(350)
+            }
+        }
+    }
+
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     val menuAnim = remember { Animatable(0f) }
     LaunchedEffect(menu) { if (menu != null) { menuAnim.snapTo(0f); menuAnim.animateTo(1f, spring(dampingRatio = 0.75f, stiffness = 600f)) } }
+    val folderAnim = remember { Animatable(0f) }
+    var shownFolder by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(openFolder) {
+        if (openFolder != null) {
+            shownFolder = openFolder
+            folderAnim.animateTo(1f, spring(dampingRatio = 0.82f, stiffness = 520f))
+        } else if (shownFolder != null) {
+            folderAnim.animateTo(0f, spring(dampingRatio = 1f, stiffness = 700f))
+            shownFolder = null
+        }
+    }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val h = constraints.maxHeight.toFloat()
         val w = constraints.maxWidth.toFloat()
-        val blurAmount = (progress * 26f + (if (menu != null) menuAnim.value * 14f else 0f))
+        val overlay = maxOf(if (menu != null) menuAnim.value else 0f, folderAnim.value)
+        val blurAmount = progress * 26f + overlay * 18f
         val canBlur = Build.VERSION.SDK_INT >= 31
 
-        // tapeta s jemnou paralaxou
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer {
-                    if (pages.size > 1 && style.wallpaper != WallpaperKind.SYSTEM) {
+                    if (pages.size > 1 && style.wallpaper != WallpaperKind.SYSTEM && !style.backdropBlur) {
                         val pos = pager.currentPage + pager.currentPageOffsetFraction
                         val center = (pages.size - 1) / 2f
                         scaleX = 1.08f; scaleY = 1.08f
@@ -263,20 +428,19 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
                 .then(if (canBlur && blurAmount > 0.5f && style.wallpaper != WallpaperKind.SYSTEM) Modifier.blur(blurAmount.dp) else Modifier)
         ) { SkinWallpaper(style) }
 
-        // ztmavení pod šuplíkem / menu
-        val scrim = (progress * 0.55f).coerceAtLeast(if (menu != null) menuAnim.value * 0.3f else 0f)
+        val scrim = maxOf(progress * 0.55f, overlay * 0.3f)
         if (scrim > 0f) Box(Modifier.fillMaxSize().background(style.bg.copy(alpha = if (canBlur) scrim else scrim * 1.5f)))
 
-        // plocha
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer {
                     val p = progress
-                    alpha = 1f - p
-                    scaleX = 1f - 0.07f * p; scaleY = 1f - 0.07f * p
+                    alpha = (1f - p) * (1f - folderAnim.value * 0.85f)
+                    val s = 1f - 0.07f * p - 0.04f * folderAnim.value
+                    scaleX = s; scaleY = s
                     translationY = -h * 0.03f * p
                 }
-                .then(if (canBlur && menu != null) Modifier.blur((menuAnim.value * 10f).dp) else Modifier)
+                .then(if (canBlur && overlay > 0.01f) Modifier.blur((overlay * 12f).dp) else Modifier)
                 .pointerInput(pagesMode, style.animations) {
                     val tracker = VelocityTracker()
                     var total = 0f
@@ -306,23 +470,16 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
                     detectTapGestures(onLongPress = { homeMenu(it) })
                 }
         ) {
+            val t = drag?.target
             HomeContent(
-                style, pages, dock, now, battery, insets,
-                HomeCallbacks(
-                    onApp = { item, rect -> item.app?.let { launch(it, rect) } },
-                    onAppLong = { item, rect, page -> item.app?.let { appMenu(it, rect, page) } },
-                    onOpenDrawer = { openDrawer(search = false) },
-                    onClock = {
-                        runCatching {
-                            context.startActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                        }
-                    },
-                ),
+                style, pages, dock, now, battery, insets, callbacks,
                 pagerState = pager,
+                rects = rects,
+                dragKey = drag?.takeIf { it.active }?.item?.key,
+                hoverKey = (t as? DropTarget.OnItem)?.key,
             )
         }
 
-        // šuplík / hledání
         if (progress > 0.001f) {
             val nested = remember(h) {
                 object : NestedScrollConnection {
@@ -366,10 +523,39 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
                     }
                     .nestedScroll(nested),
                 onLaunch = { app, rect -> launch(app, rect) },
-                onLong = { app, rect -> appMenu(app, rect, -2) },
+                onLong = { app, rect -> appMenu(app.toItem(), rect, -2) },
                 onClose = { settle(0f) },
                 hiddenCount = state.hidden.size,
             )
+        }
+
+        // otevřená složka
+        val fKey = shownFolder
+        val fItem = fKey?.let { k -> pages.flatten().firstOrNull { it.key == k } ?: dock.firstOrNull { it.key == k } }
+        if (fItem != null) {
+            FolderOverlay(
+                style, fItem, folderAnim.value,
+                onDismiss = { openFolder = null },
+                onRename = { renameFolder = fItem.key },
+                onLaunch = { app, rect -> launch(app, rect) },
+                onLong = { item, rect -> appMenu(item, rect, -3, inFolder = fItem.key) },
+            )
+        } else if (fKey != null && openFolder != null) {
+            LaunchedEffect(fKey) { openFolder = null }
+        }
+
+        // přetahovaná ikona
+        drag?.takeIf { it.active }?.let { d ->
+            val sz = style.iconSize.dp
+            val half = with(density) { (sz / 2).toPx() }
+            Box(
+                Modifier.graphicsLayer {
+                    translationX = d.pos.x - half
+                    translationY = d.pos.y - half
+                    scaleX = 1.12f; scaleY = 1.12f
+                    shadowElevation = 18f
+                }
+            ) { IconTile(d.item, style, 0, sz) }
         }
 
         menu?.let { m ->
@@ -377,8 +563,98 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
         }
     }
 
-    BackHandler(enabled = progress > 0f || menu != null) {
-        if (menu != null) menu = null else settle(0f)
+    renameFolder?.let { k ->
+        val f = state.folders[k]
+        if (f == null) renameFolder = null else RenameDialog(f.name, onDismiss = { renameFolder = null }) { name ->
+            SkinrStore.renameFolder(k, name); renameFolder = null
+        }
+    }
+
+    BackHandler(enabled = progress > 0f || menu != null || openFolder != null) {
+        when {
+            menu != null -> menu = null
+            openFolder != null -> openFolder = null
+            else -> settle(0f)
+        }
+    }
+}
+
+@Composable
+private fun RenameDialog(initial: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
+    var name by remember { mutableStateOf(initial) }
+    cz.vanousek.skinr.ui.theme.SkinrTheme {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text("Název složky") },
+            text = {
+                androidx.compose.material3.OutlinedTextField(name, { name = it }, singleLine = true)
+            },
+            confirmButton = { androidx.compose.material3.TextButton({ onSave(name) }) { Text("Uložit") } },
+            dismissButton = { androidx.compose.material3.TextButton(onDismiss) { Text("Zrušit") } },
+        )
+    }
+}
+
+/** Otevřená složka uprostřed obrazovky. */
+@Composable
+fun FolderOverlay(
+    style: SkinStyle,
+    folder: IconItem,
+    appear: Float,
+    onDismiss: () -> Unit,
+    onRename: () -> Unit,
+    onLaunch: (AppInfo, Rect?) -> Unit,
+    onLong: (IconItem, Rect?) -> Unit,
+) {
+    val font = style.font.family()
+    val apps = folder.folder.orEmpty()
+    val cols = if (style.folderGrid >= 3) 3 else 4
+    val rects = remember { HashMap<String, Rect>() }
+    val shape = RoundedCornerShape(if (style.folderGrid >= 3) 38.dp else 30.dp)
+    val light = style.iconMode == cz.vanousek.skinr.data.IconMode.ORIGINAL || style.iconMode == cz.vanousek.skinr.data.IconMode.GLASS
+    Box(
+        Modifier.fillMaxSize().graphicsLayer { alpha = appear.coerceIn(0f, 1f) }
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onDismiss() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                folder.label,
+                style = TextStyle(fontFamily = font, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = style.txt),
+                modifier = Modifier.padding(bottom = 18.dp)
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onRename() },
+            )
+            Box(
+                Modifier.width(if (cols == 3) 300.dp else 330.dp)
+                    .graphicsLayer { val s = 0.7f + 0.3f * appear; scaleX = s; scaleY = s }
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
+            ) {
+                Backdrop(
+                    style, shape,
+                    if (light) Color.White.copy(alpha = 0.22f) else style.surf.copy(alpha = 0.9f),
+                    Modifier.matchParentSize(),
+                )
+                Column(Modifier.padding(horizontal = 12.dp, vertical = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                    apps.chunked(cols).forEach { row ->
+                        Row(Modifier.fillMaxWidth()) {
+                            row.forEachIndexed { i, item ->
+                                Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
+                                    AppIcon(
+                                        item, style, i,
+                                        Modifier.onGloballyPositioned { rects[item.key] = it.boundsInWindow() },
+                                        showLabel = true,
+                                        sizeOverride = style.iconSize.coerceAtMost(62).dp,
+                                        onClick = { item.app?.let { onLaunch(it, rects[item.key]) } },
+                                        onLongClick = { onLong(item, rects[item.key]) },
+                                    )
+                                }
+                            }
+                            repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

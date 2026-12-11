@@ -9,6 +9,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import cz.vanousek.skinr.data.ClockStyle
+import cz.vanousek.skinr.data.SearchBar
+import cz.vanousek.skinr.data.searchMode
+import cz.vanousek.skinr.data.showPill
+import cz.vanousek.skinr.data.toColor
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -122,30 +126,44 @@ fun HomeContent(
             beyondViewportPageCount = 1,
         ) { p ->
             val items = safePages.getOrElse(p) { emptyList() }
+            val geo = style.edgeDp > 0
+            val topPad = if (geo) (style.topDp - 34).coerceAtLeast(4).dp else 28.dp
+            val sidePad = if (geo) style.edgeDp.dp else 24.dp
             if (p == 0 && style.clockStyle != ClockStyle.HIDDEN) {
+                val topFlow = style.clockStyle == ClockStyle.IOS_WIDGETS
                 Column(Modifier.fillMaxSize()) {
                     Box(
-                        Modifier.padding(horizontal = 24.dp).padding(top = 28.dp).combinedClickable(
+                        Modifier.padding(horizontal = sidePad).padding(top = topPad).combinedClickable(
                             interactionSource = remember { MutableInteractionSource() }, indication = null,
                             onClick = callbacks.onClock,
                         )
                     ) { ClockWidget(style, now, battery) }
-                    Spacer(Modifier.weight(1f))
-                    PageGrid(style, items, p, style.rows, rects, callbacks, dragKey, hoverKey)
+                    if (topFlow) {
+                        Spacer(Modifier.height(18.dp))
+                        PageGrid(style, items, p, style.rows, rects, callbacks, dragKey, hoverKey)
+                        Spacer(Modifier.weight(1f))
+                    } else {
+                        Spacer(Modifier.weight(1f))
+                        if (style.searchMode == SearchBar.MIDDLE) {
+                            SearchField(style, 44.dp, Modifier.padding(horizontal = if (geo) (style.edgeDp - 6).coerceAtLeast(8).dp else 18.dp), callbacks.onSearch)
+                            Spacer(Modifier.height(if (geo) 28.dp else 20.dp))
+                        }
+                        PageGrid(style, items, p, style.rows, rects, callbacks, dragKey, hoverKey)
+                    }
                 }
             } else {
-                Column(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                Column(Modifier.fillMaxSize().padding(top = if (geo) topPad else 24.dp)) {
                     PageGrid(style, items, p, if (p == 0) style.rows else style.pageRows, rects, callbacks, dragKey, hoverKey)
                     Spacer(Modifier.weight(1f))
                 }
             }
         }
 
-        if (style.searchPill) {
+        if (style.showPill) {
             SearchPill(style, callbacks.onSearch)
         } else if (safePages.size > 1) {
             PageDots(style, ps, safePages.size)
-        } else if (style.homeLayout == HomeLayout.DRAWER && !style.listLayout) {
+        } else if (style.homeLayout == HomeLayout.DRAWER && !style.listLayout && style.searchMode != SearchBar.BOTTOM) {
             Box(
                 Modifier.fillMaxWidth().height(30.dp).clickable(
                     interactionSource = remember { MutableInteractionSource() }, indication = null,
@@ -157,7 +175,46 @@ fun HomeContent(
         } else Spacer(Modifier.height(16.dp))
 
         Dock(style, dock, rects, callbacks, dragKey, hoverKey)
-        Spacer(Modifier.height(10.dp))
+        if (style.searchMode == SearchBar.BOTTOM) {
+            Spacer(Modifier.height(6.dp))
+            SearchField(style, 46.dp, Modifier.padding(horizontal = 16.dp), callbacks.onSearch)
+            Spacer(Modifier.height(8.dp))
+        } else Spacer(Modifier.height(10.dp))
+    }
+}
+
+/** Vyhledávací pole Androidu (Pixel, One UI, HyperOS…). */
+@Composable
+fun SearchField(style: SkinStyle, height: androidx.compose.ui.unit.Dp, modifier: Modifier, onClick: () -> Unit) {
+    val ink = style.searchText.toColor()
+    Row(
+        modifier.fillMaxWidth().height(height)
+            .clip(RoundedCornerShape(50))
+            .background(style.searchBg.toColor().copy(alpha = style.searchAlpha))
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(SkinrIcons["hledat"], null, Modifier.size(18.dp), tint = ink)
+        Spacer(Modifier.weight(1f))
+        androidx.compose.foundation.Canvas(Modifier.size(18.dp)) {
+            val w = size.width; val h = size.height
+            val sw = w * 0.1f
+            drawRoundRect(ink, topLeft = Offset(w * 0.36f, h * 0.08f), size = androidx.compose.ui.geometry.Size(w * 0.28f, h * 0.52f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.14f))
+            drawArc(ink, 0f, 180f, false, topLeft = Offset(w * 0.22f, h * 0.22f), size = androidx.compose.ui.geometry.Size(w * 0.56f, h * 0.52f), style = androidx.compose.ui.graphics.drawscope.Stroke(sw))
+            drawLine(ink, Offset(w * 0.5f, h * 0.74f), Offset(w * 0.5f, h * 0.92f), sw)
+        }
+        Spacer(Modifier.width(16.dp))
+        androidx.compose.foundation.Canvas(Modifier.size(18.dp)) {
+            val w = size.width; val h = size.height
+            val sw = w * 0.1f
+            val st = androidx.compose.ui.graphics.drawscope.Stroke(sw, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawArc(ink, 180f, 90f, false, topLeft = Offset(sw, sw), size = androidx.compose.ui.geometry.Size(w * 0.6f, h * 0.6f), style = st)
+            drawArc(ink, 270f, 90f, false, topLeft = Offset(w * 0.4f - sw, sw), size = androidx.compose.ui.geometry.Size(w * 0.6f, h * 0.6f), style = st)
+            drawArc(ink, 90f, 90f, false, topLeft = Offset(sw, h * 0.4f - sw), size = androidx.compose.ui.geometry.Size(w * 0.6f, h * 0.6f), style = st)
+            drawCircle(ink, w * 0.13f, Offset(w * 0.5f, h * 0.5f))
+            drawCircle(ink, w * 0.08f, Offset(w * 0.82f, h * 0.82f))
+        }
     }
 }
 
@@ -173,6 +230,26 @@ private fun SearchPill(style: SkinStyle, onClick: () -> Unit) {
                 Icon(SkinrIcons["hledat"], null, Modifier.size(13.dp), tint = style.txt)
                 Spacer(Modifier.width(5.dp))
                 Text("Hledat", style = TextStyle(fontFamily = style.font.family(), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = style.txt))
+            }
+        }
+    }
+}
+
+/** Řada ikon s přesnými rozestupy podle předlohy (okraj + rozteč). */
+@Composable
+private fun GeoRow(style: SkinStyle, cols: Int, content: @Composable () -> Unit) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.ui.layout.Layout(content = content, modifier = Modifier.fillMaxWidth().height(style.pitchYDp.coerceAtLeast(60).dp)) { ms, c ->
+        val w = c.maxWidth
+        val edge = with(density) { style.edgeDp.dp.toPx() }
+        val icon = with(density) { style.iconSize.dp.toPx() }
+        val pitch = if (cols > 1) (w - 2 * edge - icon) / (cols - 1) else 0f
+        val cellW = pitch.coerceAtLeast(icon).toInt()
+        val placeables = ms.map { it.measure(androidx.compose.ui.unit.Constraints(maxWidth = cellW, maxHeight = c.maxHeight)) }
+        layout(w, c.maxHeight) {
+            placeables.forEachIndexed { i, pl ->
+                val cx = edge + icon / 2 + i * pitch
+                pl.place((cx - pl.width / 2f).toInt(), 0)
             }
         }
     }
@@ -257,6 +334,26 @@ private fun PageGrid(
     }
     val cols = style.columns.coerceIn(2, 7)
     val shown = items.take(rows.coerceAtLeast(1) * cols)
+    if (style.edgeDp > 0) {
+        Column(Modifier.fillMaxWidth()) {
+            shown.chunked(cols).forEachIndexed { r, row ->
+                GeoRow(style, cols) {
+                    row.forEachIndexed { c, item ->
+                        val hover by animateFloatAsState(if (hoverKey == item.key) 1.12f else 1f, spring(dampingRatio = 0.6f, stiffness = 500f), label = "hover")
+                        AppIcon(
+                            item, style, r * cols + c,
+                            Modifier.onGloballyPositioned { rects[item.key] = it.boundsInWindow() }
+                                .graphicsLayer { alpha = if (dragKey == item.key) 0.25f else 1f; scaleX = hover; scaleY = hover }
+                                .dragSource(item, page, rects, item.key, callbacks),
+                            onClick = { callbacks.onApp(item, rects[item.key]) },
+                            onLongClick = if (callbacks.onDragStart == null) ({ callbacks.onAppLong(item, rects[item.key], page) }) else null,
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp),
         verticalArrangement = Arrangement.spacedBy(if (style.labels) 16.dp else 22.dp),
@@ -290,12 +387,14 @@ private fun Dock(style: SkinStyle, dock: List<IconItem>, rects: HashMap<String, 
     val shape = if (style.dockRadius == 0) RectangleShape else RoundedCornerShape(style.dockRadius.dp)
     val font = style.font.family()
     val haptic = LocalHapticFeedback.current
-    val base = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+    val base = Modifier.fillMaxWidth().padding(horizontal = if (style.edgeDp > 0) 10.dp else 12.dp)
     val deco = when (style.dockStyle) {
         DockStyle.NONE, DockStyle.TEXT, DockStyle.LINE -> base
         DockStyle.SOLID -> base.background(style.surf.copy(alpha = style.dockAlpha), shape)
-        DockStyle.GLASS -> base
-            .border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.45f), Color.White.copy(alpha = 0.08f))), shape)
+        DockStyle.GLASS -> {
+            val bw = if (style.dockStroke > 0f) style.dockStroke.dp else if (style.edgeDp == 0) 1.dp else 0.dp
+            if (bw > 0.dp) base.border(bw, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.75f), Color.White.copy(alpha = 0.15f), Color.White.copy(alpha = 0.6f))), shape) else base
+        }
         DockStyle.OUTLINE -> base.background(style.bg.copy(alpha = style.dockAlpha * 0.6f), shape).border(2.dp, style.acc.copy(alpha = 0.8f), shape)
     }
     Column {
@@ -307,7 +406,7 @@ private fun Dock(style: SkinStyle, dock: List<IconItem>, rects: HashMap<String, 
         if (style.dockStyle == DockStyle.GLASS) {
             Backdrop(
                 style, shape,
-                Color.White.copy(alpha = style.dockAlpha * 0.45f),
+                style.dockTint.toColor().copy(alpha = style.dockAlpha),
                 Modifier.matchParentSize(),
             )
         }

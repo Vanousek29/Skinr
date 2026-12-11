@@ -36,16 +36,24 @@ import kotlin.random.Random
 
 private val imageCache = HashMap<String, ImageBitmap?>()
 
-fun loadWallImage(path: String): ImageBitmap? = imageCache.getOrPut(path) {
-    runCatching {
-        val f = File(path)
-        if (!f.exists()) return@runCatching null
-        val opts = BitmapFactory.Options().apply { inSampleSize = 1 }
-        BitmapFactory.decodeFile(f.absolutePath, opts)?.asImageBitmap()
-    }.getOrNull()
+/** Načte tapetu ze souboru nebo z assets („asset:walls/x.webp“). [sample] zmenší obrázek (náhledy). */
+fun loadWallImage(path: String, sample: Int = 1): ImageBitmap? = synchronized(imageCache) {
+    imageCache.getOrPut("$path@$sample") {
+        runCatching {
+            val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+            if (path.startsWith("asset:")) {
+                cz.vanousek.skinr.data.SkinrStore.appContext.assets.open(path.removePrefix("asset:")).use {
+                    BitmapFactory.decodeStream(it, null, opts)
+                }?.asImageBitmap()
+            } else {
+                val f = File(path)
+                if (!f.exists()) null else BitmapFactory.decodeFile(f.absolutePath, opts)?.asImageBitmap()
+            }
+        }.getOrNull()
+    }
 }
 
-fun forgetWallImage(path: String) { imageCache.remove(path) }
+fun forgetWallImage(path: String) { synchronized(imageCache) { imageCache.keys.filter { it.startsWith(path) }.forEach { imageCache.remove(it) } } }
 
 /**
  * Tapeta plochy. [preview] = v náhledech (galerie, editor) – systémová tapeta se nahradí přechodem.
@@ -63,7 +71,7 @@ fun SkinWallpaper(style: SkinStyle, modifier: Modifier = Modifier, preview: Bool
                 Box(inner.background(Brush.linearGradient(listOf(Color(0xFF3A3F4B), Color(0xFF15171C)))))
             }
             WallpaperKind.IMAGE -> {
-                val img = remember(style.imagePath) { style.imagePath?.let { loadWallImage(it) } }
+                val img = remember(style.imagePath, preview) { style.imagePath?.let { loadWallImage(it, if (preview) 4 else 1) } }
                 if (img != null) Image(img, null, inner, contentScale = ContentScale.Crop)
                 else Box(inner.background(Brush.verticalGradient(cols)))
             }

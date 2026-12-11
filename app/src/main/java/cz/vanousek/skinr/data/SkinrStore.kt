@@ -46,7 +46,11 @@ object SkinrStore {
     val state: StateFlow<SkinrState> = _state.asStateFlow()
     private var loaded = false
 
+    lateinit var appContext: Context
+        private set
+
     fun init(context: Context) {
+        if (!::appContext.isInitialized) appContext = context.applicationContext
         if (loaded) return
         prefs = context.applicationContext.getSharedPreferences("skinr", Context.MODE_PRIVATE)
         val raw = prefs.getString("state", null)
@@ -94,8 +98,11 @@ object SkinrStore {
         return "Můj styl $n"
     }
 
-    fun export(style: SkinStyle): String = pretty.encodeToString(style.copy(builtIn = false, imagePath = null,
-        wallpaper = if (style.wallpaper == WallpaperKind.IMAGE) WallpaperKind.ART else style.wallpaper))
+    fun export(style: SkinStyle): String {
+        val keep = style.imagePath?.startsWith("asset:") == true
+        return pretty.encodeToString(style.copy(builtIn = false, imagePath = if (keep) style.imagePath else null,
+            wallpaper = if (style.wallpaper == WallpaperKind.IMAGE && !keep) WallpaperKind.ART else style.wallpaper))
+    }
 
     fun import(text: String): SkinStyle? = runCatching {
         val s = json.decodeFromString<SkinStyle>(text.trim())

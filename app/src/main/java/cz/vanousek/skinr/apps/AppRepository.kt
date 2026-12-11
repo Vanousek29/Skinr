@@ -46,6 +46,8 @@ data class AppInfo(
     val adaptive: Boolean,
     val mono: ImageBitmap?,
     val glyph: String?,
+    val symbol: String? = null,
+    val category: Int = -1,
 )
 
 object AppRepository {
@@ -73,6 +75,69 @@ object AppRepository {
         "kopirovat" to listOf("files", "documents", "filemanager"),
         "slunce" to listOf("weather", "pocasi"),
     )
+
+    /** Klíčová slova pro plné symboly (pořadí = priorita). */
+    private val symbolKeywords = linkedMapOf(
+        "phone" to listOf("dialer", "phone", "telecom"),
+        "contacts" to listOf("contacts", "kontakty"),
+        "chat" to listOf("messag", "mms", "sms", "whatsapp", "telegram", "signal", "messenger", "discord", "chat"),
+        "browser" to listOf("chrome", "browser", "firefox", "opera", "brave", "edge", "duckduckgo", "vivaldi", "safari"),
+        "camera" to listOf("camera", "kamera", "gcam"),
+        "photos" to listOf("photos", "album", "lightroom"),
+        "gallery" to listOf("gallery", "galerie"),
+        "maps" to listOf("maps", "waze", "mapy", "navigation"),
+        "music" to listOf("music", "spotify", "deezer", "tidal", "soundcloud", "shazam"),
+        "podcast" to listOf("podcast"),
+        "radio" to listOf("radio"),
+        "video" to listOf("youtube", "video", "netflix", "tiktok", "twitch", "disney", "hbo", "prime", "voyo", "oneplay"),
+        "calendar" to listOf("calendar", "kalendar"),
+        "mail" to listOf("gmail", "mail", "outlook", "email"),
+        "alarm" to listOf("alarm"),
+        "clock" to listOf("deskclock", "clock"),
+        "timer" to listOf("timer", "stopwatch"),
+        "note" to listOf("keep", "notes", "notebook", "memo", "obsidian", "notion"),
+        "tasks" to listOf("tasks", "todo", "todoist", "ukoly"),
+        "docs" to listOf("docs", "office", "word", "sheets", "excel", "drive", "pdf", "acrobat"),
+        "files" to listOf("files", "documentsui", "filemanager", "fileexplorer"),
+        "settings" to listOf("com.android.settings", "settings"),
+        "store" to listOf("vending", "store", "galaxy.store", "appmarket"),
+        "wallet" to listOf("wallet", "pay", "bank", "revolut", "george", "csob", "airbank", "kb.mobile", "moneta"),
+        "fitness" to listOf("fit", "health", "strava", "garmin", "samsung.android.app.shealth"),
+        "weather" to listOf("weather", "pocasi"),
+        "calculator" to listOf("calculator", "kalkulack"),
+        "translate" to listOf("translate", "deepl"),
+        "news" to listOf("news", "zpravy", "novinky", "idnes", "seznam"),
+        "books" to listOf("books", "kindle", "audible"),
+        "reader" to listOf("reader", "readera", "moon+"),
+        "security" to listOf("security", "vpn", "authenticator", "password", "bitwarden", "antivirus"),
+        "scan" to listOf("scan", "lens", "qr"),
+        "compass" to listOf("compass"),
+        "flash" to listOf("flashlight", "torch"),
+        "rec" to listOf("recorder", "soundrecorder", "voice"),
+        "measure" to listOf("measure"),
+        "food" to listOf("food", "wolt", "bolt.deliveryclient", "foodora", "damejidlo", "recipe"),
+        "travel" to listOf("travel", "booking", "airbnb", "flight", "idos", "cd.cz", "regiojet", "uber", "bolt"),
+        "buy" to listOf("shop", "alza", "amazon", "temu", "aliexpress", "shein", "vinted", "mall", "rohlik"),
+        "paint" to listOf("paint", "draw", "sketch", "canva", "procreate", "ibis"),
+        "games" to listOf("game", "roblox", "minecraft", "supercell", "brawl", "clash", "pubg", "fortnite"),
+    )
+
+    private fun symbolFor(pkg: String, label: String, glyph: String?, category: Int): String? {
+        val hay = (pkg + " " + label).lowercase(Locale.ROOT)
+        glyph?.let { g -> cz.vanousek.skinr.ui.theme.SkinrSymbols.fromLine[g]?.let { return it } }
+        for ((sym, kws) in symbolKeywords) if (kws.any { hay.contains(it) }) return sym
+        return when (category) {
+            android.content.pm.ApplicationInfo.CATEGORY_GAME -> "games"
+            android.content.pm.ApplicationInfo.CATEGORY_AUDIO -> "music"
+            android.content.pm.ApplicationInfo.CATEGORY_VIDEO -> "video"
+            android.content.pm.ApplicationInfo.CATEGORY_IMAGE -> "photos"
+            android.content.pm.ApplicationInfo.CATEGORY_SOCIAL -> "chat"
+            android.content.pm.ApplicationInfo.CATEGORY_NEWS -> "news"
+            android.content.pm.ApplicationInfo.CATEGORY_MAPS -> "maps"
+            android.content.pm.ApplicationInfo.CATEGORY_PRODUCTIVITY -> "docs"
+            else -> null
+        }
+    }
 
     val homeGlyphs = listOf("fotky", "mapy", "hudba", "kalendar", "posta", "hodiny", "poznamky", "nastaveni")
     val dockGlyphs = listOf("telefon", "zpravy", "web", "fotoaparat")
@@ -154,11 +219,14 @@ object AppRepository {
                 } else null
                 val mono = sysMono ?: runCatching { autoMono(icon) }.getOrNull()
                 val key = info.componentName.flattenToShortString() + "#" + user.hashCode()
+                val glyph = glyphFor(info.componentName.packageName, label)
+                val cat = runCatching { info.applicationInfo.category }.getOrDefault(-1)
                 out += AppInfo(
                     key = key, label = label, packageName = info.componentName.packageName,
                     component = info.componentName, user = user,
                     icon = icon.asImageBitmap(), adaptive = adaptive,
-                    mono = mono?.asImageBitmap(), glyph = glyphFor(info.componentName.packageName, label),
+                    mono = mono?.asImageBitmap(), glyph = glyph,
+                    symbol = symbolFor(info.componentName.packageName, label, glyph, cat), category = cat,
                 )
             }
         }

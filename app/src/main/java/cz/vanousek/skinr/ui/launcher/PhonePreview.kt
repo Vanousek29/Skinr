@@ -80,7 +80,7 @@ fun PhonePreview(
                 Spacer(Modifier.weight(1f))
                 BatteryGlyph(style.txt, 80)
             }
-            val home = if (style.clockStyle == cz.vanousek.skinr.data.ClockStyle.HIDDEN) previewFull else previewHome
+            val home = if (style.clockStyle == cz.vanousek.skinr.data.ClockStyle.HIDDEN || style.clockStyle == cz.vanousek.skinr.data.ClockStyle.IOS_WIDGETS) previewFull else previewHome
             HomeContent(style, listOf(home), previewDock, now, 80, PaddingValues(top = 22.dp, bottom = 10.dp))
             Box(
                 Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp).width(110.dp).height(4.dp)

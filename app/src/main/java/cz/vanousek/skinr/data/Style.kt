@@ -31,7 +31,9 @@ enum class DockStyle(val label: String) {
 
 @Serializable
 enum class ClockStyle(val label: String) {
-    BIG("Velké"), CENTER("Na střed"), IOS("iOS"), ANALOG("Ručičky"), NEON("Neon"), PIXEL("Pixel"), GLASS("Skleněné"), HIDDEN("Skryté")
+    BIG("Velké"), CENTER("Na střed"), IOS("iOS"), ANALOG("Ručičky"), NEON("Neon"), PIXEL("Pixel"), GLASS("Skleněné"),
+    IOS_WIDGETS("iOS widgety"), GLANCE("Přehled (Pixel)"), ONEUI("One UI"), HYPER("HyperOS"), NOTHING("Nothing"), OXYGEN("OxygenOS"),
+    HIDDEN("Skryté")
 }
 
 @Serializable
@@ -45,13 +47,28 @@ enum class OpenAnim(val label: String) {
 }
 
 @Serializable
+enum class SearchBar(val label: String) {
+    NONE("Žádné"), PILL("Kapsle Hledat"), BOTTOM("Pod dockem"), MIDDLE("Nad ikonami")
+}
+
+@Serializable
+enum class FolderOpen(val label: String) {
+    PANEL("Panel uprostřed"), POPUP("Okénko u ikony"), FULLSCREEN("Celá obrazovka")
+}
+
+@Serializable
+enum class GlyphSet(val label: String) {
+    LINE("Čárové"), SOLID("Plné")
+}
+
+@Serializable
 enum class HomeLayout(val label: String) {
     DRAWER("Šuplík aplikací"), PAGES("Vše na plochách (iOS)")
 }
 
 @Serializable
 enum class DrawerLayout(val label: String) {
-    GRID("Mřížka"), LIST("Seznam")
+    GRID("Mřížka"), LIST("Seznam"), LIBRARY("Kategorie")
 }
 
 @Serializable
@@ -96,6 +113,43 @@ data class SkinStyle(
     val searchPill: Boolean = false,
     val folderGrid: Int = 2,
     val backdropBlur: Boolean = true,
+
+    // přesná geometrie (0 = automaticky)
+    val edgeDp: Int = 0,
+    val pitchYDp: Int = 0,
+    val topDp: Int = 24,
+    val iconRadiusPct: Float = 0f,
+    val glyphSet: GlyphSet = GlyphSet.LINE,
+
+    // popisky
+    val labelColor: String? = null,
+    val labelSize: Float = 11.5f,
+    val labelWeight: Int = 500,
+    val labelShadow: Float = 0.35f,
+
+    // dock a hledání
+    val dockTint: String = "#FFFFFF",
+    val dockStroke: Float = 0f,
+    val searchBar: SearchBar = SearchBar.NONE,
+    val searchBg: String = "#FFFFFF",
+    val searchAlpha: Float = 0.85f,
+    val searchText: String = "#202124",
+
+    // složky
+    val folderTint: String? = null,
+    val folderAlpha: Float = 0.28f,
+    val folderOpen: FolderOpen = FolderOpen.PANEL,
+    val folderFill: String? = null,
+    val folderFillAlpha: Float = 0.26f,
+    val folderRadiusDp: Int = 32,
+    val folderTitleColor: String? = null,
+
+    // šuplík
+    val drawerBg: String? = null,
+    val drawerBgAlpha: Float = 1f,
+    val drawerText: String? = null,
+    val drawerSuggest: Boolean = false,
+    val drawerSearchBottom: Boolean = false,
     val drawerLayout: DrawerLayout = DrawerLayout.GRID,
 
     // dock
@@ -145,3 +199,8 @@ fun SkinStyle.isLight(): Boolean {
     val c = if (wallpaper == WallpaperKind.ART || wallpaper == WallpaperKind.GRADIENT) wallColors.firstOrNull()?.toColor() ?: bg else bg
     return (0.299f * c.red + 0.587f * c.green + 0.114f * c.blue) > 0.62f
 }
+
+/** Skutečný režim hledání (starší styly používaly jen přepínač searchPill). */
+val SkinStyle.searchMode: SearchBar get() = if (searchBar == SearchBar.NONE && searchPill) SearchBar.PILL else searchBar
+val SkinStyle.showPill: Boolean get() = searchPill || searchBar == SearchBar.PILL
+val SkinStyle.labelCol get() = labelColor?.toColor() ?: text.toColor()

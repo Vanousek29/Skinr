@@ -98,6 +98,12 @@ fun ClockWidget(style: SkinStyle, now: Long, battery: Int, modifier: Modifier = 
 
     when (style.clockStyle) {
         ClockStyle.HIDDEN -> Spacer(modifier.height(8.dp))
+        ClockStyle.IOS_WIDGETS -> Box(modifier.fillMaxWidth()) { IosWidgets(style, now, battery) }
+        ClockStyle.GLANCE -> Box(modifier.fillMaxWidth()) { GlanceWidget(style, now, battery) }
+        ClockStyle.ONEUI -> Box(modifier.fillMaxWidth()) { OneUiWidget(style, now, battery) }
+        ClockStyle.HYPER -> Box(modifier.fillMaxWidth()) { HyperWidget(style, now, battery) }
+        ClockStyle.NOTHING -> Box(modifier.fillMaxWidth()) { NothingWidget(style, now, battery) }
+        ClockStyle.OXYGEN -> Box(modifier.fillMaxWidth()) { OxygenWidget(style, now, battery) }
         ClockStyle.BIG -> Column(modifier.fillMaxWidth()) {
             if (style.showWeekStrip) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

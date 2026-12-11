@@ -74,6 +74,9 @@ import cz.vanousek.skinr.data.ClockStyle
 import cz.vanousek.skinr.data.DockStyle
 import cz.vanousek.skinr.data.DrawerLayout
 import cz.vanousek.skinr.data.HomeLayout
+import cz.vanousek.skinr.data.GlyphSet
+import cz.vanousek.skinr.data.FolderOpen
+import cz.vanousek.skinr.data.SearchBar
 import cz.vanousek.skinr.data.IconMode
 import cz.vanousek.skinr.data.IconShape
 import cz.vanousek.skinr.data.OpenAnim
@@ -293,8 +296,13 @@ private fun IconsPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
         }
     }
     Spacer(Modifier.height(18.dp))
+    SectionTitle("Symboly"); Spacer(Modifier.height(10.dp))
+    ChipRow(GlyphSet.entries.toList(), s.glyphSet, { it.label }) { up(s.copy(glyphSet = it)) }
+    Spacer(Modifier.height(18.dp))
     SectionTitle("Složky"); Spacer(Modifier.height(10.dp))
     ChipRow(listOf(2, 3), s.folderGrid, { if (it == 2) "Náhled 2×2" else "Náhled 3×3 (iOS)" }) { up(s.copy(folderGrid = it)) }
+    Spacer(Modifier.height(10.dp))
+    ChipRow(FolderOpen.entries.toList(), s.folderOpen, { it.label }) { up(s.copy(folderOpen = it)) }
     Text("Tónované: barví originální ikony všech aplikací. Dlaždice/Obrys/Sklo: z každé ikony se udělá jednobarevný symbol.", style = T.body, modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp))
 }
 
@@ -428,7 +436,7 @@ fun paletteFromWallpaper(context: Context, s: SkinStyle): List<String> {
     runCatching {
         when (s.wallpaper) {
             WallpaperKind.IMAGE -> {
-                val img = s.imagePath?.let { loadWallImage(it) }
+                val img = s.imagePath?.let { loadWallImage(it, 4) }
                 if (img != null) {
                     val p = Palette.from(img.asAndroidBitmap()).maximumColorCount(16).generate()
                     listOfNotNull(p.darkMutedSwatch, p.darkVibrantSwatch, p.mutedSwatch, p.vibrantSwatch, p.lightVibrantSwatch, p.lightMutedSwatch, p.dominantSwatch)
@@ -642,9 +650,12 @@ private fun DockPanel(s: SkinStyle, up: (SkinStyle) -> Unit) {
             Divider()
             SwitchRow("Rozmazané sklo (dock, složky)", s.backdropBlur) { up(s.copy(backdropBlur = it)) }
             Divider()
-            SwitchRow("Pole Hledat místo teček stránek", s.searchPill) { up(s.copy(searchPill = it)) }
+            SwitchRow("Kapsle Hledat nad dockem", s.searchPill) { up(s.copy(searchPill = it)) }
         }
     }
+    Spacer(Modifier.height(16.dp))
+    SectionTitle("Vyhledávací pole"); Spacer(Modifier.height(10.dp))
+    ChipRow(SearchBar.entries.toList(), s.searchBar, { it.label }) { up(s.copy(searchBar = it)) }
 }
 
 // ---------- Widgety ----------

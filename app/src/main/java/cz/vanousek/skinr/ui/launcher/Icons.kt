@@ -53,6 +53,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import android.os.Build
 import cz.vanousek.skinr.data.WallpaperKind
+import cz.vanousek.skinr.data.GlyphSet
+import cz.vanousek.skinr.data.labelCol
+import cz.vanousek.skinr.ui.theme.SkinrSymbols
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
@@ -87,6 +90,7 @@ data class IconItem(
     val label: String,
     val key: String,
     val folder: List<IconItem>? = null,
+    val symbol: String? = null,
 )
 
 /** true uvnitř zmenšených náhledů (galerie, editor) – vypne efekty závislé na poloze v okně. */
@@ -126,11 +130,12 @@ fun Backdrop(style: SkinStyle, shape: Shape, tint: Color, modifier: Modifier = M
 /** Ikona složky – mini ikony 2×2 nebo 3×3 uvnitř. */
 @Composable
 fun FolderTile(item: IconItem, style: SkinStyle, size: Dp) {
-    val shape = style.iconShape.shape()
+    val shape = style.tileShape()
     val n = if (style.folderGrid >= 3) 3 else 2
     val apps = item.folder.orEmpty().take(n * n)
     val light = style.iconMode == IconMode.ORIGINAL || style.iconMode == IconMode.GLASS || style.iconMode == IconMode.TINTED
-    val tint = if (light) Color.White.copy(alpha = 0.28f) else style.surface.toColor().copy(alpha = 0.85f)
+    val tint = style.folderTint?.toColor()?.copy(alpha = style.folderAlpha)
+        ?: if (light) Color.White.copy(alpha = 0.28f) else style.surface.toColor().copy(alpha = 0.85f)
     Box(Modifier.size(size)) {
         Backdrop(style, shape, tint, Modifier.matchParentSize())
         Column(
@@ -178,6 +183,30 @@ val SquircleShape: Shape = GenericShape { size, _ ->
     close()
 }
 
+private val continuousCache = HashMap<Float, Shape>()
+
+/** Plynulý roh podle předlohy: k = min(1.5 r, strana/2), c = 0.28 k. */
+fun continuousShape(pct: Float): Shape = continuousCache.getOrPut(pct) {
+    GenericShape { size, _ ->
+        val w = size.width; val h = size.height
+        val r = minOf(w, h) * pct / 100f
+        val k = minOf(1.5f * r, minOf(w, h) / 2f)
+        val c = 0.28f * k
+        moveTo(k, 0f)
+        lineTo(w - k, 0f); cubicTo(w - c, 0f, w, c, w, k)
+        lineTo(w, h - k); cubicTo(w, h - c, w - c, h, w - k, h)
+        lineTo(k, h); cubicTo(c, h, 0f, h - c, 0f, h - k)
+        lineTo(0f, k); cubicTo(0f, c, c, 0f, k, 0f)
+        close()
+    }
+}
+
+fun SkinStyle.tileShape(): Shape = when {
+    iconRadiusPct > 0f && iconShape == IconShape.SQUIRCLE -> continuousShape(iconRadiusPct)
+    iconRadiusPct > 0f && iconShape == IconShape.SQUARE -> RoundedCornerShape(iconRadiusPct.toInt().coerceIn(0, 50))
+    else -> iconShape.shape()
+}
+
 fun IconShape.shape(): Shape = when (this) {
     IconShape.CIRCLE -> CircleShape
     IconShape.SQUIRCLE -> SquircleShape
@@ -196,10 +225,22 @@ private val fakeColors = mapOf(
 private val pixelCache = HashMap<String, androidx.compose.ui.graphics.ImageBitmap>()
 
 @Composable
-fun GlyphContent(item: IconItem, color: Color, box: Dp, font: androidx.compose.ui.text.font.FontFamily) {
+fun GlyphContent(
+    item: IconItem,
+    color: Color,
+    box: Dp,
+    font: androidx.compose.ui.text.font.FontFamily,
+    style: SkinStyle? = null,
+    detail: Color = Color.Transparent,
+) {
     val app = item.app
+    val sym = item.symbol ?: item.glyph
+    if (style?.glyphSet == GlyphSet.SOLID && SkinrSymbols.has(sym)) {
+        Image(SkinrSymbols.vector(sym!!, color, color.copy(alpha = 0.62f), detail), null, Modifier.size(box * 0.6f))
+        return
+    }
     when {
-        item.glyph != null -> Icon(SkinrIcons[item.glyph], null, Modifier.size(box * 0.5f), tint = color)
+        item.glyph != null && item.glyph in SkinrIcons.names -> Icon(SkinrIcons[item.glyph], null, Modifier.size(box * 0.5f), tint = color)
         app?.mono != null -> Image(
             app.mono, null, Modifier.size(box),
             colorFilter = ColorFilter.tint(color, BlendMode.SrcIn),
@@ -220,7 +261,7 @@ fun AppIcon(
     modifier: Modifier = Modifier,
     showLabel: Boolean = style.labels,
     sizeOverride: Dp? = null,
-    labelColor: Color = style.txt,
+    labelColor: Color = style.labelCol,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
 ) {
@@ -245,13 +286,14 @@ fun AppIcon(
             IconTile(item, style, index, size)
         }
         if (showLabel) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(4.dp))
             Text(
                 if (style.uppercaseLabels) item.label.uppercase() else item.label,
                 style = TextStyle(
-                    fontFamily = font, fontSize = if (style.uppercaseLabels) 8.sp else 11.5.sp, color = labelColor,
-                    fontWeight = FontWeight.Medium, textAlign = TextAlign.Center, letterSpacing = 0.1.sp,
-                    shadow = if (lightLabel && style.wallpaper != cz.vanousek.skinr.data.WallpaperKind.SOLID) Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1.5f), 6f) else null,
+                    fontFamily = font, fontSize = if (style.uppercaseLabels) 8.sp else style.labelSize.sp, color = labelColor,
+                    fontWeight = FontWeight(style.labelWeight.coerceIn(100, 900)), textAlign = TextAlign.Center, letterSpacing = (-0.12).sp,
+                    shadow = if (style.wallpaper != cz.vanousek.skinr.data.WallpaperKind.SOLID && style.labelShadow > 0.05f && (lightLabel || style.labelShadow < 0.3f))
+                        Shadow(Color.Black.copy(alpha = style.labelShadow), Offset(0f, 2.5f), 6f) else null,
                 ),
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(size + 24.dp),
             )
@@ -262,7 +304,7 @@ fun AppIcon(
 @Composable
 fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
     if (item.folder != null) { FolderTile(item, style, size); return }
-    val shape = if (style.iconMode == IconMode.PIXEL) RectangleShape else style.iconShape.shape()
+    val shape = if (style.iconMode == IconMode.PIXEL) RectangleShape else style.tileShape()
     val tiles = style.tileColors.ifEmpty { listOf("#FFFFFF") }
     val glyphs = style.glyphColors.ifEmpty { listOf("#000000") }
     val tile = tiles[index % tiles.size].toColor()
@@ -276,10 +318,18 @@ fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
         IconMode.ORIGINAL -> {
             val app = item.app
             if (app == null) {
-                val c = fakeColors[item.glyph] ?: style.tileColors.first().toColor()
-                val fg = if (c.luminance() > 0.7f) Color(0xFFFF3B30) else Color.White
-                Box(m.clip(shape).background(Brush4(c)), contentAlignment = Alignment.Center) {
-                    GlyphContent(item, fg, size, font)
+                val sym = item.symbol ?: item.glyph
+                if (SkinrSymbols.has(sym)) {
+                    val (a, b) = SkinrSymbols.gradient(sym!!)
+                    Box(m.clip(shape).background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(a, b))), contentAlignment = Alignment.Center) {
+                        Image(SkinrSymbols.vector(sym, Color.White, Color.White.copy(alpha = 0.72f), b), null, Modifier.size(size * 0.62f))
+                    }
+                } else {
+                    val c = fakeColors[item.glyph] ?: style.tileColors.first().toColor()
+                    val fg = if (c.luminance() > 0.7f) Color(0xFFFF3B30) else Color.White
+                    Box(m.clip(shape).background(Brush4(c)), contentAlignment = Alignment.Center) {
+                        GlyphContent(item, fg, size, font)
+                    }
                 }
             } else if (app.adaptive) {
                 Image(app.icon, null, m.clip(shape))
@@ -301,7 +351,7 @@ fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
                 }
             } else {
                 Box(m.clip(shape).background(androidx.compose.ui.graphics.lerp(dark, light, 0.25f)), contentAlignment = Alignment.Center) {
-                    GlyphContent(item, light, size, font)
+                    GlyphContent(item, light, size, font, style, dark)
                 }
             }
         }
@@ -332,21 +382,21 @@ fun IconTile(item: IconItem, style: SkinStyle, index: Int, size: Dp) {
                 .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.10f), Color.Transparent))),
             contentAlignment = Alignment.Center,
         ) {
-            GlyphContent(item, glyph, size, font)
+            GlyphContent(item, glyph, size, font, style, tile)
         }
         IconMode.OUTLINE -> Box(
             m.clip(shape).background(tile.copy(alpha = 0.55f)).border(1.6.dp, glyph, shape),
             contentAlignment = Alignment.Center,
-        ) { GlyphContent(item, glyph, size, font) }
+        ) { GlyphContent(item, glyph, size, font, style, tile.copy(alpha = 0.55f)) }
         IconMode.GLYPH -> Box(Modifier.size(size), contentAlignment = Alignment.Center) {
-            GlyphContent(item, glyph, size * 1.15f, font)
+            GlyphContent(item, glyph, size * 1.15f, font, style, Color.Black)
         }
         IconMode.GLASS -> Box(
             m.clip(shape)
                 .background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tile.copy(alpha = 0.24f), tile.copy(alpha = 0.10f))))
                 .border(1.dp, androidx.compose.ui.graphics.Brush.verticalGradient(listOf(tile.copy(alpha = 0.6f), tile.copy(alpha = 0.15f))), shape),
             contentAlignment = Alignment.Center,
-        ) { GlyphContent(item, glyph, size, font) }
+        ) { GlyphContent(item, glyph, size, font, style, Color.Black.copy(alpha = 0.25f)) }
     }
 }
 

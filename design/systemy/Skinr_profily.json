@@ -1,0 +1,6741 @@
+{
+  "schemaVersion": 1,
+  "language": "cs-CZ",
+  "canvas": {
+    "logicalDp": [
+      360,
+      800
+    ],
+    "exportPx": [
+      1080,
+      2400
+    ],
+    "density": 3,
+    "fontScale": 1,
+    "origin": "top-left",
+    "rectOrder": [
+      "x",
+      "y",
+      "width",
+      "height"
+    ],
+    "percentRadiusMeaning": "r / icon side × 100",
+    "insetOrder": [
+      "left",
+      "top",
+      "right",
+      "bottom"
+    ],
+    "shadowOrder": [
+      "xDp",
+      "yDp",
+      "blurDp",
+      "opacity0to1"
+    ],
+    "blur": "Gaussian sigma in logical dp for glass",
+    "color": "#RRGGBB; #RRGGBBAA in gradient stops"
+  },
+  "provenance": "Popisy chování se opírají o uvedené zdroje. Rozměry, fonty náhrad, výplně, průhlednosti a časy jsou deterministické parametry předlohy Skinr pro zvolené modely a režimy. Nejde o měření zařízení.",
+  "rendering": {
+    "backgrounds": "Originální tapety inspirované charakterem jednotlivých systémů.",
+    "glyphFiles": "Symboly/*.svg mají viewBox 0 0 32 32. Barvy #F6F7FA, #B4CBE8 a #38506C označují hlavní tah, doplněk a detail.",
+    "iconMask": {
+      "continuousCorner": "k = min(1.50 × r, side/2), c = 0.28 × k. Horní pravý roh má start (side−k,0), control1 (side−c,0), control2 (side,c), end (side,k). Zbývající rohy se otočí o 90°; r = side × radiusPct / 100.",
+      "roundRect": "Kruhový oblouk s uvedeným r.",
+      "circle": "r = side/2."
+    },
+    "label": "Popisek má optický střed v y = dolní hranice ikony + 4 dp + 0.5 × velikost písma; kreslená účaří = tento střed + 0.35 × velikost písma."
+  },
+  "profiles": [
+    {
+      "grid": {
+        "columns": 4,
+        "rows": 6,
+        "iconDp": 54,
+        "radiusPct": 22.5,
+        "shape": "plynulý roh",
+        "firstCenter": [
+          51,
+          96
+        ],
+        "pitch": [
+          86,
+          96
+        ],
+        "topDp": 69,
+        "edgeDp": 24,
+        "gapDp": [
+          32,
+          42
+        ],
+        "insetsDp": [
+          24,
+          69,
+          24.0,
+          197.0
+        ]
+      },
+      "label": {
+        "reference": "SF Pro Text",
+        "fallback": "Inter",
+        "weight": 500,
+        "sizeSp": 11.5,
+        "color": "#FFFFFF",
+        "shadow": [
+          0,
+          1,
+          2.4,
+          0.58
+        ],
+        "labelGapDp": 4,
+        "baselineFromIconBottomDpAtFontScale1": 13.775,
+        "trackingSp": -0.12,
+        "shadowColor": "#000000"
+      },
+      "dock": {
+        "rect": [
+          11,
+          696,
+          338,
+          84
+        ],
+        "radiusDp": 30,
+        "tint": "#FFFFFF",
+        "opacity": 0.25,
+        "blurDp": 22,
+        "stroke": [
+          0,
+          "#FFFFFF",
+          0
+        ],
+        "count": 4,
+        "transparency": 0.75,
+        "material": "Mléčné sklo, ikony bez popisků."
+      },
+      "folder": {
+        "name": "Nástroje",
+        "preview": [
+          3,
+          3
+        ],
+        "closedRadiusPct": 22.5,
+        "previewTint": "#FFFFFF",
+        "closedAlpha": 0.28,
+        "openRect": [
+          36,
+          250,
+          288,
+          290
+        ],
+        "openRadiusDp": 32,
+        "columns": 3,
+        "rows": 3,
+        "fill": "#FFFFFF",
+        "opacity": 0.26,
+        "blurDp": 23,
+        "veil": 0.19,
+        "backdropBlurDp": 11,
+        "firstCenter": [
+          88,
+          298
+        ],
+        "pitch": [
+          92,
+          90
+        ],
+        "titleCenter": [
+          180,
+          211
+        ],
+        "titleSizeSp": 28,
+        "titleWeight": 600,
+        "titleInk": "#FFFFFF",
+        "titleFaceInMockup": "Inter",
+        "closedSizeDp": [
+          54,
+          54
+        ],
+        "closedTintBlurDp": 0,
+        "previewPaddingDp": 6.48,
+        "previewGapDp": 2.376,
+        "visibleApps": 9,
+        "mode": "floatingPanel"
+      },
+      "search": {
+        "kind": "Hledat",
+        "home": [
+          142,
+          653,
+          76,
+          26
+        ],
+        "homeRadiusDp": 13,
+        "third": [
+          16,
+          55,
+          328,
+          40
+        ],
+        "thirdRadiusDp": 12,
+        "indicator": "Po posunu dvě tečky místo kapsle."
+      },
+      "widget": {
+        "kind": "Dvojice widgetů Počasí a Kalendář",
+        "rect": [
+          24,
+          69,
+          312,
+          145
+        ],
+        "sizeSp": null,
+        "clock": "Čas jen ve stavovém řádku, 14 sp.",
+        "specification": "Počasí (24, 69) a Kalendář (196, 69), každý 140 × 145 dp, r 23 dp. Teplota 37 sp a den 32 sp, Inter 450. Čas ve stavovém řádku 14 sp."
+      },
+      "colors": [
+        "#391750",
+        "#FFFFFF",
+        "#FFFFFF",
+        "#1976FF"
+      ],
+      "wall": "Široké korálové a švestkové oblouky, vlastní varianta systémové tapety iOS 18.",
+      "appearance": "Pestrobarevné ikony s českými názvy. Dva čtvercové widgety zabírají horní dvě řady mřížky.",
+      "source": [
+        "A1",
+        "A2",
+        "A5"
+      ],
+      "mode": "Malé ikony s názvy",
+      "motion": {
+        "openAppMs": 440,
+        "openFolderMs": 330,
+        "swipeUpMs": 320,
+        "swipeDownMs": 280,
+        "easing": [
+          0.22,
+          0.72,
+          0.16,
+          1
+        ],
+        "upAction": "Od spodní hrany z aplikace domů. Podržení otevře přepínač.",
+        "downAction": "Z plochy hledání Spotlight.",
+        "libraryMs": 340,
+        "libraryGesture": "Tahem doleva za poslední stránkou otevřít knihovnu.",
+        "upStart": "systemBottomEdge",
+        "downStart": "insideWorkspace",
+        "swipeDisplacementDp": 18,
+        "iconMorph": {
+          "from": "tappedIcon.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "contentAlpha": [
+            0,
+            1
+          ],
+          "contentFadeStartFraction": 0.12
+        },
+        "folderMorph": {
+          "from": "folder-closed.rectDp",
+          "to": [
+            36,
+            250,
+            288,
+            290
+          ],
+          "backgroundProgress": [
+            0,
+            1
+          ],
+          "iconsAlpha": [
+            0,
+            1
+          ]
+        }
+      },
+      "id": "ios18",
+      "name": "iOS 18",
+      "short": "iOS 18",
+      "device": "iPhone 16",
+      "version": "iOS 18 · malé světlé ikony",
+      "thirdName": "Knihovna aplikací",
+      "wallpaper": "Tapety/ios18.webp",
+      "unit": "dp",
+      "deviceArtPresentation": "iPhone sensor island inside system inset",
+      "views": {
+        "home": {
+          "file": "Mockupy/ios18/01_ios18_1_plocha.png",
+          "layers": [
+            {
+              "role": "widget",
+              "rectDp": [
+                24,
+                69,
+                140,
+                145
+              ],
+              "kind": "weather"
+            },
+            {
+              "role": "widget",
+              "rectDp": [
+                196,
+                69,
+                140,
+                145
+              ],
+              "kind": "calendar"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                261,
+                54,
+                54
+              ],
+              "app": "mail",
+              "label": "Pošta",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                261,
+                54,
+                54
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                261,
+                54,
+                54
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                261,
+                54,
+                54
+              ],
+              "app": "clock",
+              "label": "Hodiny",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                357,
+                54,
+                54
+              ],
+              "app": "maps",
+              "label": "Mapy",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                357,
+                54,
+                54
+              ],
+              "app": "contacts",
+              "label": "Kontakty",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                357,
+                54,
+                54
+              ],
+              "app": "note",
+              "label": "Poznámky",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                357,
+                54,
+                54
+              ],
+              "app": "tasks",
+              "label": "Úkoly",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                453,
+                54,
+                54
+              ],
+              "app": "video",
+              "label": "Video",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                453,
+                54,
+                54
+              ],
+              "app": "books",
+              "label": "Knihy",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                453,
+                54,
+                54
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                453,
+                54,
+                54
+              ],
+              "app": "podcast",
+              "label": "Podcasty",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                549,
+                54,
+                54
+              ],
+              "app": "wallet",
+              "label": "Peněženka",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                549,
+                54,
+                54
+              ],
+              "app": "fitness",
+              "label": "Aktivita",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                549,
+                54,
+                54
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "grid"
+            },
+            {
+              "role": "folder-closed",
+              "rectDp": [
+                282,
+                549,
+                54,
+                54
+              ],
+              "preview": [
+                3,
+                3
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                142,
+                653,
+                76,
+                26
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 13
+            },
+            {
+              "role": "dock",
+              "rectDp": [
+                11,
+                696,
+                338,
+                84
+              ],
+              "apps": [
+                "phone",
+                "browser",
+                "chat",
+                "music"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                711,
+                54,
+                54
+              ],
+              "app": "phone",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                711,
+                54,
+                54
+              ],
+              "app": "browser",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                711,
+                54,
+                54
+              ],
+              "app": "chat",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                711,
+                54,
+                54
+              ],
+              "app": "music",
+              "label": null,
+              "zone": "dock"
+            }
+          ]
+        },
+        "folder": {
+          "file": "Mockupy/ios18/01_ios18_2_slozka.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                61,
+                271,
+                54,
+                54
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                153,
+                271,
+                54,
+                54
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                245,
+                271,
+                54,
+                54
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                61,
+                361,
+                54,
+                54
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                153,
+                361,
+                54,
+                54
+              ],
+              "app": "flash",
+              "label": "Svítilna",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                245,
+                361,
+                54,
+                54
+              ],
+              "app": "scan",
+              "label": "Skener",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                61,
+                451,
+                54,
+                54
+              ],
+              "app": "timer",
+              "label": "Stopky",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                153,
+                451,
+                54,
+                54
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                245,
+                451,
+                54,
+                54
+              ],
+              "app": "translate",
+              "label": "Překladač",
+              "zone": "folder-open"
+            },
+            {
+              "role": "folder-open",
+              "rectDp": [
+                36,
+                250,
+                288,
+                290
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ],
+              "title": "Nástroje"
+            }
+          ]
+        },
+        "third": {
+          "file": "Mockupy/ios18/01_ios18_3_aplikace.png",
+          "layers": [
+            {
+              "role": "search",
+              "rectDp": [
+                16,
+                55,
+                328,
+                40
+              ],
+              "label": "Knihovna aplikací",
+              "cornerRadiusDp": 12
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                110,
+                153,
+                144
+              ],
+              "title": "Návrhy",
+              "apps": [
+                "photos",
+                "chat",
+                "calendar",
+                "music"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                110,
+                153,
+                144
+              ],
+              "title": "Nedávno přidané",
+              "apps": [
+                "reader",
+                "scan",
+                "games",
+                "food",
+                "clock",
+                "buy",
+                "radio"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                281,
+                153,
+                144
+              ],
+              "title": "Sociální sítě",
+              "apps": [
+                "chat",
+                "phone",
+                "contacts",
+                "mail",
+                "video",
+                "rec",
+                "camera"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                281,
+                153,
+                144
+              ],
+              "title": "Produktivita a finance",
+              "apps": [
+                "mail",
+                "note",
+                "wallet",
+                "files",
+                "docs",
+                "calendar",
+                "tasks"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                452,
+                153,
+                144
+              ],
+              "title": "Kreativita",
+              "apps": [
+                "camera",
+                "photos",
+                "paint",
+                "gallery",
+                "video",
+                "music",
+                "rec"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                452,
+                153,
+                144
+              ],
+              "title": "Zábava",
+              "apps": [
+                "music",
+                "games",
+                "video",
+                "radio",
+                "podcast",
+                "books",
+                "photos"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                623,
+                153,
+                144
+              ],
+              "title": "Nástroje",
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                623,
+                153,
+                144
+              ],
+              "title": "Cestování",
+              "apps": [
+                "maps",
+                "travel",
+                "compass",
+                "weather",
+                "wallet",
+                "translate",
+                "camera"
+              ]
+            }
+          ]
+        }
+      },
+      "title": "iOS 18",
+      "abbr": "iOS 18",
+      "fact": "Knihovna aplikací leží za poslední stránkou plochy. Malé ikony ponechávají místo pro názvy. iOS 18 umožňuje umístit widgety a aplikace i s prázdnými místy.",
+      "folderLook": "Uprostřed rozostřené plochy se rozbalí tónovaný panel. Název leží nad ním. Strana složky pojme devět položek.",
+      "drawer": "Dva sloupce kategorií. Návrhy mají čtyři velké ikony. Další kategorie ukazují tři velké ikony a čtyři menší v pravém dolním poli. Klepnutí na vyhledávání přepne knihovnu na abecední seznam.",
+      "drawerGrid": "2 sloupce karet 153 × 144. Levé horní rohy od (19, 110), krok 169 × 171 dp.",
+      "clockShort": "Bez samostatných hodin. Stavový čas 14 sp.",
+      "widgetSpec": "Počasí (24, 69) a Kalendář (196, 69), každý 140 × 145 dp, r 23 dp. Teplota 37 sp a den 32 sp, Inter 450. Čas ve stavovém řádku 14 sp.",
+      "folderTitleSp": 28,
+      "folderTitleWeight": 600,
+      "dockKind": "Mléčné sklo, ikony bez popisků.",
+      "drawerFill": "Tapeta + #1E092A / 38 %",
+      "libraryGest": "Tahem doleva za poslední stránkou otevřít knihovnu.",
+      "dcol": "#FFFFFF",
+      "wallShort": "Korálové oblouky",
+      "widgetFontDisplay": "Inter 450 · 37 a 32 sp",
+      "statusClock": {
+        "text": "10:18",
+        "fontSizeSp": 14,
+        "faceInMockup": "Inter",
+        "weight": 650,
+        "leftX": 31,
+        "opticalCenterY": 25
+      }
+    },
+    {
+      "grid": {
+        "columns": 4,
+        "rows": 6,
+        "iconDp": 54,
+        "radiusPct": 22.5,
+        "shape": "plynulý roh",
+        "firstCenter": [
+          51,
+          96
+        ],
+        "pitch": [
+          86,
+          96
+        ],
+        "topDp": 69,
+        "edgeDp": 24,
+        "gapDp": [
+          32,
+          42
+        ],
+        "insetsDp": [
+          24,
+          69,
+          24.0,
+          197.0
+        ]
+      },
+      "label": {
+        "reference": "SF Pro Text",
+        "fallback": "Inter",
+        "weight": 500,
+        "sizeSp": 11.5,
+        "color": "#FFFFFF",
+        "shadow": [
+          0,
+          1,
+          2.4,
+          0.58
+        ],
+        "labelGapDp": 4,
+        "baselineFromIconBottomDpAtFontScale1": 13.775,
+        "trackingSp": -0.12,
+        "shadowColor": "#000000"
+      },
+      "dock": {
+        "rect": [
+          10,
+          696,
+          340,
+          84
+        ],
+        "radiusDp": 35,
+        "tint": "#E7F2FF",
+        "opacity": 0.15,
+        "blurDp": 12,
+        "stroke": [
+          0.8,
+          "#FFFFFF",
+          0.73
+        ],
+        "count": 4,
+        "transparency": 0.85,
+        "material": "Liquid Glass s proměnlivým odleskem, ikony bez popisků.",
+        "strokeNominalNote": "Šířka je stálá. Krytí obrysu kolísá podle směru světla od 25 % do 92 %. Hodnota 0.73 je orientační."
+      },
+      "folder": {
+        "name": "Nástroje",
+        "preview": [
+          3,
+          3
+        ],
+        "closedRadiusPct": 22.5,
+        "previewTint": "#E7F2FF",
+        "closedAlpha": 0.15,
+        "openRect": [
+          36,
+          250,
+          288,
+          290
+        ],
+        "openRadiusDp": 36,
+        "columns": 3,
+        "rows": 3,
+        "fill": "#E7F2FF",
+        "opacity": 0.22,
+        "blurDp": 17,
+        "veil": 0.21,
+        "backdropBlurDp": 10,
+        "firstCenter": [
+          88,
+          298
+        ],
+        "pitch": [
+          92,
+          90
+        ],
+        "titleCenter": [
+          180,
+          211
+        ],
+        "titleSizeSp": 28,
+        "titleWeight": 600,
+        "titleInk": "#FFFFFF",
+        "titleFaceInMockup": "Inter",
+        "closedSizeDp": [
+          54,
+          54
+        ],
+        "closedTintBlurDp": 6,
+        "previewPaddingDp": 6.48,
+        "previewGapDp": 2.376,
+        "visibleApps": 9,
+        "mode": "floatingPanel"
+      },
+      "search": {
+        "kind": "Hledat",
+        "home": [
+          141,
+          651,
+          78,
+          28
+        ],
+        "homeRadiusDp": 14,
+        "third": [
+          15,
+          54,
+          330,
+          42
+        ],
+        "thirdRadiusDp": 21,
+        "indicator": "Po posunu dvě tečky místo kapsle."
+      },
+      "widget": {
+        "kind": "Průhledné widgety Počasí a Kalendář",
+        "rect": [
+          24,
+          69,
+          312,
+          145
+        ],
+        "sizeSp": null,
+        "clock": "Čas jen ve stavovém řádku, 14 sp.",
+        "specification": "Počasí (24, 69) a Kalendář (196, 69), každý 140 × 145 dp, r 23 dp. Průhledné sklo. Teplota 37 sp a den 32 sp, Inter 450. Stavový čas 14 sp."
+      },
+      "colors": [
+        "#3254AA",
+        "#E7F2FF",
+        "#FFFFFF",
+        "#78BCFF"
+      ],
+      "wall": "Přes sebe položené modré a fialové optické plochy s azurovým lomem světla.",
+      "appearance": "Zvolený vzhled Průhledné propouští tapetu i skrz ikony. Stejná optická hrana se opakuje na docku a složce.",
+      "source": [
+        "A1",
+        "A3",
+        "A4"
+      ],
+      "mode": "Průhledné ikony s názvy",
+      "motion": {
+        "openAppMs": 440,
+        "openFolderMs": 360,
+        "swipeUpMs": 320,
+        "swipeDownMs": 290,
+        "easing": [
+          0.18,
+          0.78,
+          0.18,
+          1
+        ],
+        "upAction": "Od spodní hrany z aplikace domů. Podržení otevře přepínač.",
+        "downAction": "Z plochy hledání Spotlight.",
+        "libraryMs": 350,
+        "libraryGesture": "Tahem doleva za poslední stránkou otevřít knihovnu.",
+        "upStart": "systemBottomEdge",
+        "downStart": "insideWorkspace",
+        "swipeDisplacementDp": 18,
+        "iconMorph": {
+          "from": "tappedIcon.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "contentAlpha": [
+            0,
+            1
+          ],
+          "contentFadeStartFraction": 0.12
+        },
+        "folderMorph": {
+          "from": "folder-closed.rectDp",
+          "to": [
+            36,
+            250,
+            288,
+            290
+          ],
+          "backgroundProgress": [
+            0,
+            1
+          ],
+          "iconsAlpha": [
+            0,
+            1
+          ]
+        }
+      },
+      "id": "ios26",
+      "name": "iOS 26",
+      "short": "iOS 26",
+      "device": "iPhone 16",
+      "version": "iOS 26 · Liquid Glass, vzhled Průhledné",
+      "thirdName": "Knihovna aplikací",
+      "wallpaper": "Tapety/ios26.webp",
+      "unit": "dp",
+      "deviceArtPresentation": "iPhone sensor island inside system inset",
+      "views": {
+        "home": {
+          "file": "Mockupy/ios26/02_ios26_1_plocha.png",
+          "layers": [
+            {
+              "role": "widget",
+              "rectDp": [
+                24,
+                69,
+                140,
+                145
+              ],
+              "kind": "weather"
+            },
+            {
+              "role": "widget",
+              "rectDp": [
+                196,
+                69,
+                140,
+                145
+              ],
+              "kind": "calendar"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                261,
+                54,
+                54
+              ],
+              "app": "mail",
+              "label": "Pošta",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                261,
+                54,
+                54
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                261,
+                54,
+                54
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                261,
+                54,
+                54
+              ],
+              "app": "clock",
+              "label": "Hodiny",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                357,
+                54,
+                54
+              ],
+              "app": "maps",
+              "label": "Mapy",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                357,
+                54,
+                54
+              ],
+              "app": "contacts",
+              "label": "Kontakty",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                357,
+                54,
+                54
+              ],
+              "app": "note",
+              "label": "Poznámky",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                357,
+                54,
+                54
+              ],
+              "app": "tasks",
+              "label": "Úkoly",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                453,
+                54,
+                54
+              ],
+              "app": "video",
+              "label": "Video",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                453,
+                54,
+                54
+              ],
+              "app": "books",
+              "label": "Knihy",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                453,
+                54,
+                54
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                453,
+                54,
+                54
+              ],
+              "app": "podcast",
+              "label": "Podcasty",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                549,
+                54,
+                54
+              ],
+              "app": "wallet",
+              "label": "Peněženka",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                549,
+                54,
+                54
+              ],
+              "app": "fitness",
+              "label": "Aktivita",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                549,
+                54,
+                54
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "grid"
+            },
+            {
+              "role": "folder-closed",
+              "rectDp": [
+                282,
+                549,
+                54,
+                54
+              ],
+              "preview": [
+                3,
+                3
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                141,
+                651,
+                78,
+                28
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 14
+            },
+            {
+              "role": "dock",
+              "rectDp": [
+                10,
+                696,
+                340,
+                84
+              ],
+              "apps": [
+                "phone",
+                "browser",
+                "chat",
+                "music"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                711,
+                54,
+                54
+              ],
+              "app": "phone",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                711,
+                54,
+                54
+              ],
+              "app": "browser",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                196,
+                711,
+                54,
+                54
+              ],
+              "app": "chat",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                282,
+                711,
+                54,
+                54
+              ],
+              "app": "music",
+              "label": null,
+              "zone": "dock"
+            }
+          ]
+        },
+        "folder": {
+          "file": "Mockupy/ios26/02_ios26_2_slozka.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                61,
+                271,
+                54,
+                54
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                153,
+                271,
+                54,
+                54
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                245,
+                271,
+                54,
+                54
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                61,
+                361,
+                54,
+                54
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                153,
+                361,
+                54,
+                54
+              ],
+              "app": "flash",
+              "label": "Svítilna",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                245,
+                361,
+                54,
+                54
+              ],
+              "app": "scan",
+              "label": "Skener",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                61,
+                451,
+                54,
+                54
+              ],
+              "app": "timer",
+              "label": "Stopky",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                153,
+                451,
+                54,
+                54
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                245,
+                451,
+                54,
+                54
+              ],
+              "app": "translate",
+              "label": "Překladač",
+              "zone": "folder-open"
+            },
+            {
+              "role": "folder-open",
+              "rectDp": [
+                36,
+                250,
+                288,
+                290
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ],
+              "title": "Nástroje"
+            }
+          ]
+        },
+        "third": {
+          "file": "Mockupy/ios26/02_ios26_3_aplikace.png",
+          "layers": [
+            {
+              "role": "search",
+              "rectDp": [
+                15,
+                54,
+                330,
+                42
+              ],
+              "label": "Knihovna aplikací",
+              "cornerRadiusDp": 21
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                110,
+                153,
+                144
+              ],
+              "title": "Návrhy",
+              "apps": [
+                "photos",
+                "chat",
+                "calendar",
+                "music"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                110,
+                153,
+                144
+              ],
+              "title": "Nedávno přidané",
+              "apps": [
+                "reader",
+                "scan",
+                "games",
+                "food",
+                "clock",
+                "buy",
+                "radio"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                281,
+                153,
+                144
+              ],
+              "title": "Sociální sítě",
+              "apps": [
+                "chat",
+                "phone",
+                "contacts",
+                "mail",
+                "video",
+                "rec",
+                "camera"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                281,
+                153,
+                144
+              ],
+              "title": "Produktivita a finance",
+              "apps": [
+                "mail",
+                "note",
+                "wallet",
+                "files",
+                "docs",
+                "calendar",
+                "tasks"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                452,
+                153,
+                144
+              ],
+              "title": "Kreativita",
+              "apps": [
+                "camera",
+                "photos",
+                "paint",
+                "gallery",
+                "video",
+                "music",
+                "rec"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                452,
+                153,
+                144
+              ],
+              "title": "Zábava",
+              "apps": [
+                "music",
+                "games",
+                "video",
+                "radio",
+                "podcast",
+                "books",
+                "photos"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                623,
+                153,
+                144
+              ],
+              "title": "Nástroje",
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                623,
+                153,
+                144
+              ],
+              "title": "Cestování",
+              "apps": [
+                "maps",
+                "travel",
+                "compass",
+                "weather",
+                "wallet",
+                "translate",
+                "camera"
+              ]
+            }
+          ]
+        }
+      },
+      "title": "iOS 26 · Liquid Glass",
+      "abbr": "iOS 26",
+      "fact": "Průhledné ikony a widgety jsou jednou z voleb iOS 26. Knihovna dál třídí aplikace do kategorií a ze svého vyhledávacího pole nabízí abecední seznam.",
+      "folderLook": "Průhledný panel nad rozostřenou plochou. Optická hrana lomí tapetu a název je nad panelem. Uvnitř zůstávají průhledné i ikony.",
+      "drawer": "Stejná skladba kategorií jako v iOS 18. Povrch karet a ikon přebírá tapetu. Uvnitř knihovny přepne klepnutí na horní pole do hledání.",
+      "drawerGrid": "2 sloupce karet 153 × 144. Levé horní rohy od (19, 110), krok 169 × 171 dp.",
+      "clockShort": "Bez samostatných hodin. Stavový čas 14 sp.",
+      "widgetSpec": "Počasí (24, 69) a Kalendář (196, 69), každý 140 × 145 dp, r 23 dp. Průhledné sklo. Teplota 37 sp a den 32 sp, Inter 450. Stavový čas 14 sp.",
+      "folderTitleSp": 28,
+      "folderTitleWeight": 600,
+      "dockKind": "Liquid Glass s proměnlivým odleskem, ikony bez popisků.",
+      "drawerFill": "Tapeta + #122650 / 36 %",
+      "libraryGest": "Tahem doleva za poslední stránkou otevřít knihovnu.",
+      "dcol": "#FFFFFF",
+      "wallShort": "Modré optické plochy",
+      "widgetFontDisplay": "Inter 450 · 37 a 32 sp",
+      "liquidGlass": {
+        "edgeWidthRatio": 0.044,
+        "minEdgeWidthDp": 0.7,
+        "wallpaperMagnificationAtEdge": 1.12,
+        "rim": [
+          [
+            0,
+            "#FFFFFFEB"
+          ],
+          [
+            0.28,
+            "#FFFFFF91"
+          ],
+          [
+            0.52,
+            "#EAF4FF40"
+          ],
+          [
+            0.78,
+            "#6F7F9B8A"
+          ],
+          [
+            1,
+            "#FFFFFFE0"
+          ]
+        ],
+        "iconBlurDp": 6,
+        "iconRimDp": 0.9,
+        "iconFill": "#E7F2FF",
+        "iconOpacity": 0.15,
+        "folderRimDp": 0.9,
+        "closedFolderRimDp": 0.8,
+        "folderTint": "#E7F2FF"
+      },
+      "statusClock": {
+        "text": "10:18",
+        "fontSizeSp": 14,
+        "faceInMockup": "Inter",
+        "weight": 650,
+        "leftX": 31,
+        "opticalCenterY": 25
+      }
+    },
+    {
+      "grid": {
+        "columns": 4,
+        "rows": 5,
+        "iconDp": 52,
+        "radiusPct": 50,
+        "shape": "kruh",
+        "firstCenter": [
+          48,
+          111
+        ],
+        "pitch": [
+          88,
+          112
+        ],
+        "topDp": 85,
+        "edgeDp": 22,
+        "gapDp": [
+          36,
+          60
+        ],
+        "insetsDp": [
+          22,
+          85,
+          22.0,
+          215.0
+        ]
+      },
+      "label": {
+        "reference": "Google Sans / systémový sans",
+        "fallback": "Roboto",
+        "weight": 400,
+        "sizeSp": 12,
+        "color": "#202124",
+        "shadow": [
+          0,
+          1,
+          1.6,
+          0.18
+        ],
+        "labelGapDp": 4,
+        "baselineFromIconBottomDpAtFontScale1": 14.2,
+        "trackingSp": -0.12,
+        "shadowColor": "#000000"
+      },
+      "dock": {
+        "rect": [
+          10,
+          626,
+          340,
+          70
+        ],
+        "radiusDp": 0,
+        "tint": "#000000",
+        "opacity": 0,
+        "blurDp": 0,
+        "stroke": [
+          0,
+          "#000000",
+          0
+        ],
+        "count": 4,
+        "transparency": 1,
+        "material": "Průhledný pás nad stálým hledáním."
+      },
+      "folder": {
+        "name": "Nástroje",
+        "preview": [
+          2,
+          2
+        ],
+        "closedRadiusPct": 50,
+        "previewTint": "#F9DDE6",
+        "closedAlpha": 1,
+        "openRect": [
+          19,
+          350,
+          260,
+          300
+        ],
+        "openRadiusDp": 28,
+        "columns": 3,
+        "rows": 3,
+        "fill": "#FBEAF0",
+        "opacity": 1,
+        "blurDp": 0,
+        "veil": 0.13,
+        "backdropBlurDp": 0,
+        "firstCenter": [
+          66,
+          397
+        ],
+        "pitch": [
+          83,
+          75
+        ],
+        "titleCenter": [
+          149,
+          626
+        ],
+        "titleSizeSp": 15,
+        "titleWeight": 500,
+        "titleInk": "#342D37",
+        "titleFaceInMockup": "Inter",
+        "closedSizeDp": [
+          52,
+          52
+        ],
+        "closedTintBlurDp": 0,
+        "previewPaddingDp": 8.32,
+        "previewGapDp": 2.288,
+        "visibleApps": 9,
+        "mode": "anchoredPopup"
+      },
+      "search": {
+        "kind": "Stálé hledání",
+        "home": [
+          16,
+          712,
+          328,
+          46
+        ],
+        "homeRadiusDp": 23,
+        "third": [
+          16,
+          48,
+          328,
+          48
+        ],
+        "thirdRadiusDp": 24,
+        "indicator": "Bez trvalé řady teček v klidovém stavu."
+      },
+      "widget": {
+        "kind": "Stručný přehled s datem a počasím",
+        "rect": [
+          22,
+          74,
+          306,
+          57
+        ],
+        "sizeSp": 19,
+        "clock": "Čas jen ve stavovém řádku, 14 sp.",
+        "specification": "Stručný přehled (22, 74), 306 × 57 dp. Datum má 19 sp / 600, počasí 16 sp / 500, obojí Inter. Čas je ve stavovém řádku, 14 sp."
+      },
+      "colors": [
+        "#F4B6D1",
+        "#FBEAF0",
+        "#202124",
+        "#75475A"
+      ],
+      "wall": "Růžové průsvitné záhyby ve stylu tapety Peony pro Pixel 9.",
+      "appearance": "Stručný přehled je vlevo nahoře. Tónované kruhy na ploše přebírají barvu tapety. V seznamu se vracejí plnobarevné symboly.",
+      "source": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "mode": "Tematické ikony, světlý šuplík",
+      "motion": {
+        "openAppMs": 320,
+        "openFolderMs": 260,
+        "swipeUpMs": 270,
+        "swipeDownMs": 240,
+        "easing": [
+          0.2,
+          0.82,
+          0.22,
+          1
+        ],
+        "upAction": "Z plochy seznam aplikací.",
+        "downAction": "Z plochy oznámení, ze seznamu zpět.",
+        "libraryMs": 0,
+        "libraryGesture": null,
+        "upStart": "withinWorkspace",
+        "downStart": "insideWorkspace",
+        "swipeDisplacementDp": 24,
+        "iconMorph": {
+          "from": "tappedIcon.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "contentAlpha": [
+            0,
+            1
+          ],
+          "contentFadeStartFraction": 0.12
+        },
+        "folderMorph": {
+          "from": "folder-closed.rectDp",
+          "to": [
+            19,
+            350,
+            260,
+            300
+          ],
+          "backgroundProgress": [
+            0,
+            1
+          ],
+          "iconsAlpha": [
+            0,
+            1
+          ]
+        }
+      },
+      "id": "pixel16",
+      "name": "Google Pixel",
+      "short": "Pixel 16",
+      "device": "Pixel 9",
+      "version": "Android 16 QPR1 · Material 3 Expressive",
+      "thirdName": "Všechny aplikace",
+      "wallpaper": "Tapety/pixel16.webp",
+      "unit": "dp",
+      "deviceArtPresentation": "native screenshot, no camera drawing",
+      "views": {
+        "home": {
+          "file": "Mockupy/pixel16/03_pixel16_1_plocha.png",
+          "layers": [
+            {
+              "role": "widget",
+              "rectDp": [
+                22,
+                74,
+                306,
+                57
+              ],
+              "kind": "at-a-glance"
+            },
+            {
+              "role": "folder-closed",
+              "rectDp": [
+                22,
+                533,
+                52,
+                52
+              ],
+              "preview": [
+                2,
+                2
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                533,
+                52,
+                52
+              ],
+              "app": "mail",
+              "label": "Pošta",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198,
+                533,
+                52,
+                52
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                286,
+                533,
+                52,
+                52
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "grid"
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                16,
+                712,
+                328,
+                46
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 23
+            },
+            {
+              "role": "dock",
+              "rectDp": [
+                10,
+                626,
+                340,
+                70
+              ],
+              "apps": [
+                "phone",
+                "chat",
+                "browser",
+                "camera"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                635,
+                52,
+                52
+              ],
+              "app": "phone",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                110,
+                635,
+                52,
+                52
+              ],
+              "app": "chat",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198,
+                635,
+                52,
+                52
+              ],
+              "app": "browser",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                286,
+                635,
+                52,
+                52
+              ],
+              "app": "camera",
+              "label": null,
+              "zone": "dock"
+            }
+          ]
+        },
+        "folder": {
+          "file": "Mockupy/pixel16/03_pixel16_2_slozka.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                40,
+                371,
+                52,
+                52
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                123,
+                371,
+                52,
+                52
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                206,
+                371,
+                52,
+                52
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                40,
+                446,
+                52,
+                52
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                123,
+                446,
+                52,
+                52
+              ],
+              "app": "flash",
+              "label": "Svítilna",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                206,
+                446,
+                52,
+                52
+              ],
+              "app": "scan",
+              "label": "Skener",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                40,
+                521,
+                52,
+                52
+              ],
+              "app": "timer",
+              "label": "Stopky",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                123,
+                521,
+                52,
+                52
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                206,
+                521,
+                52,
+                52
+              ],
+              "app": "translate",
+              "label": "Překladač",
+              "zone": "folder-open"
+            },
+            {
+              "role": "folder-open",
+              "rectDp": [
+                19,
+                350,
+                260,
+                300
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ],
+              "title": "Nástroje"
+            }
+          ]
+        },
+        "third": {
+          "file": "Mockupy/pixel16/03_pixel16_3_aplikace.png",
+          "layers": [
+            {
+              "role": "search",
+              "rectDp": [
+                16,
+                48,
+                328,
+                48
+              ],
+              "label": "Hledat v telefonu",
+              "cornerRadiusDp": 24
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                126,
+                50,
+                50
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                126,
+                50,
+                50
+              ],
+              "app": "mail",
+              "label": "Pošta",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                126,
+                50,
+                50
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                126,
+                50,
+                50
+              ],
+              "app": "clock",
+              "label": "Hodiny",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                226,
+                50,
+                50
+              ],
+              "app": "fitness",
+              "label": "Aktivita",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                226,
+                50,
+                50
+              ],
+              "app": "alarm",
+              "label": "Budík",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                226,
+                50,
+                50
+              ],
+              "app": "travel",
+              "label": "Cestování",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                226,
+                50,
+                50
+              ],
+              "app": "reader",
+              "label": "Čtečka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                319,
+                50,
+                50
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                319,
+                50,
+                50
+              ],
+              "app": "docs",
+              "label": "Dokumenty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                319,
+                50,
+                50
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                319,
+                50,
+                50
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                412,
+                50,
+                50
+              ],
+              "app": "gallery",
+              "label": "Galerie",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                412,
+                50,
+                50
+              ],
+              "app": "clock",
+              "label": "Hodiny",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                412,
+                50,
+                50
+              ],
+              "app": "games",
+              "label": "Hry",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                412,
+                50,
+                50
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                505,
+                50,
+                50
+              ],
+              "app": "calendar",
+              "label": "Kalendář",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                505,
+                50,
+                50
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                505,
+                50,
+                50
+              ],
+              "app": "books",
+              "label": "Knihy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                505,
+                50,
+                50
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                598,
+                50,
+                50
+              ],
+              "app": "contacts",
+              "label": "Kontakty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                598,
+                50,
+                50
+              ],
+              "app": "paint",
+              "label": "Kreslení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                598,
+                50,
+                50
+              ],
+              "app": "maps",
+              "label": "Mapy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                598,
+                50,
+                50
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                691,
+                50,
+                50
+              ],
+              "app": "buy",
+              "label": "Nákupy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                691,
+                50,
+                50
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                691,
+                50,
+                50
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                691,
+                50,
+                50
+              ],
+              "app": "security",
+              "label": "Ochrana",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app-list",
+              "rectDp": [
+                0,
+                0,
+                360,
+                800
+              ],
+              "order": "cs-CZ alphabetical",
+              "appIds": [
+                "fitness",
+                "alarm",
+                "travel",
+                "reader",
+                "rec",
+                "docs",
+                "photos",
+                "camera",
+                "gallery",
+                "clock",
+                "games",
+                "music",
+                "calendar",
+                "calculator",
+                "books",
+                "compass",
+                "contacts",
+                "paint",
+                "maps",
+                "measure",
+                "buy",
+                "settings",
+                "store",
+                "security",
+                "wallet",
+                "weather",
+                "podcast",
+                "mail",
+                "note",
+                "browser",
+                "translate",
+                "radio",
+                "food",
+                "scan",
+                "files",
+                "timer",
+                "flash",
+                "phone",
+                "tasks",
+                "video",
+                "chat",
+                "news"
+              ]
+            }
+          ]
+        }
+      },
+      "title": "Google Pixel · Android 16",
+      "abbr": "Pixel / Android 16",
+      "fact": "Stručný přehled a spodní vyhledávací pole jsou součástí plochy Pixelu. Tah nahoru otevře seznam aplikací. Předloha odpovídá období po zářijové aktualizaci Material 3 Expressive.",
+      "folderLook": "Kompaktní panel zůstává u ikony složky. Za ním je vidět plocha. Název je dole pod třetí řadou ikon.",
+      "drawer": "Nahoře je stálé vyhledávání, pod ním jedna řada doporučení. Oddělovač rozlišuje doporučení a svislý abecední seznam.",
+      "drawerGrid": "4 sloupce, ikona 50 dp. První střed (48, 251), krok 88 × 93 dp. Doporučení v y = 151.",
+      "clockShort": "Stručný přehled. Stavový čas 14 sp.",
+      "widgetSpec": "Stručný přehled (22, 74), 306 × 57 dp. Datum má 19 sp / 600, počasí 16 sp / 500, obojí Inter. Čas je ve stavovém řádku, 14 sp.",
+      "folderTitleSp": 15,
+      "folderTitleWeight": 500,
+      "dockKind": "Průhledný pás nad stálým hledáním.",
+      "drawerFill": "#FAF3F6",
+      "dcol": "#342D37",
+      "wallShort": "Růžové záhyby Peony",
+      "widgetFontDisplay": "Inter 600 · 19 sp",
+      "statusClock": {
+        "text": "10:18",
+        "fontSizeSp": 14,
+        "faceInMockup": "Inter",
+        "weight": 500,
+        "leftX": 17,
+        "opticalCenterY": 16
+      }
+    },
+    {
+      "grid": {
+        "columns": 4,
+        "rows": 6,
+        "iconDp": 49,
+        "radiusPct": 32,
+        "shape": "plynulý roh",
+        "firstCenter": [
+          49.5,
+          94
+        ],
+        "pitch": [
+          87,
+          101
+        ],
+        "topDp": 69.5,
+        "edgeDp": 25,
+        "gapDp": [
+          38,
+          52
+        ],
+        "insetsDp": [
+          25,
+          69.5,
+          25.0,
+          176.5
+        ]
+      },
+      "label": {
+        "reference": "Výchozí písmo One UI",
+        "fallback": "Roboto",
+        "weight": 400,
+        "sizeSp": 12,
+        "color": "#FFFFFF",
+        "shadow": [
+          0,
+          1,
+          2.5,
+          0.57
+        ],
+        "labelGapDp": 4,
+        "baselineFromIconBottomDpAtFontScale1": 14.2,
+        "trackingSp": -0.12,
+        "shadowColor": "#000000"
+      },
+      "dock": {
+        "rect": [
+          12,
+          686,
+          336,
+          74
+        ],
+        "radiusDp": 0,
+        "tint": "#000000",
+        "opacity": 0,
+        "blurDp": 0,
+        "stroke": [
+          0,
+          "#000000",
+          0
+        ],
+        "count": 4,
+        "transparency": 1,
+        "material": "Samostatný průhledný pás s ikonami bez popisků."
+      },
+      "folder": {
+        "name": "Nástroje",
+        "preview": [
+          3,
+          3
+        ],
+        "closedRadiusPct": 32,
+        "previewTint": "#ECF4FF",
+        "closedAlpha": 0.59,
+        "openRect": [
+          23,
+          264,
+          314,
+          346
+        ],
+        "openRadiusDp": 32,
+        "columns": 3,
+        "rows": 4,
+        "fill": "#DCE7FA",
+        "opacity": 0.28,
+        "blurDp": 21,
+        "veil": 0.3,
+        "backdropBlurDp": 13,
+        "firstCenter": [
+          83,
+          315
+        ],
+        "pitch": [
+          97,
+          79
+        ],
+        "titleCenter": [
+          112,
+          227
+        ],
+        "titleSizeSp": 24,
+        "titleWeight": 500,
+        "titleInk": "#FFFFFF",
+        "titleFaceInMockup": "Inter",
+        "closedSizeDp": [
+          49,
+          49
+        ],
+        "closedTintBlurDp": 0,
+        "previewPaddingDp": 5.88,
+        "previewGapDp": 2.156,
+        "visibleApps": 9,
+        "mode": "floatingPanel"
+      },
+      "search": {
+        "kind": "Vyhledávací widget",
+        "home": [
+          17,
+          476,
+          326,
+          44
+        ],
+        "homeRadiusDp": 22,
+        "third": [
+          14,
+          712,
+          332,
+          47
+        ],
+        "thirdRadiusDp": 23.5,
+        "indicator": "Domeček a tečka · střed (180, 662)."
+      },
+      "widget": {
+        "kind": "Počasí a denní přehled",
+        "rect": [
+          20,
+          177,
+          320,
+          110
+        ],
+        "sizeSp": 34,
+        "clock": "Čas jen ve stavovém řádku, 14 sp.",
+        "specification": "Počasí (20, 177), 154 × 110 dp, r 24 dp. Teplota 34 sp / 500 Inter. Denní přehled (187, 231), 153 × 56 dp. Čas je ve stavovém řádku, 14 sp."
+      },
+      "colors": [
+        "#233A65",
+        "#DCE7FA",
+        "#FFFFFF",
+        "#75AEFF"
+      ],
+      "wall": "Dvě měkké ocelově modré křivky inspirované tapetou řady Galaxy S25.",
+      "appearance": "Předloha spojuje počasí, denní přehled a samostatný řádek oblíbených aplikací. Zobrazený šuplík používá abecední řazení.",
+      "source": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "mode": "Mřížka 4 × 6, abecední pořadí",
+      "motion": {
+        "openAppMs": 340,
+        "openFolderMs": 300,
+        "swipeUpMs": 285,
+        "swipeDownMs": 250,
+        "easing": [
+          0.2,
+          0.76,
+          0.22,
+          1
+        ],
+        "upAction": "Otevření seznamu aplikací.",
+        "downAction": "Z plochy oznámení při zapnuté volbě.",
+        "libraryMs": 0,
+        "libraryGesture": null,
+        "upStart": "withinWorkspace",
+        "downStart": "insideWorkspace",
+        "swipeDisplacementDp": 24,
+        "iconMorph": {
+          "from": "tappedIcon.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "contentAlpha": [
+            0,
+            1
+          ],
+          "contentFadeStartFraction": 0.12
+        },
+        "folderMorph": {
+          "from": "folder-closed.rectDp",
+          "to": [
+            23,
+            264,
+            314,
+            346
+          ],
+          "backgroundProgress": [
+            0,
+            1
+          ],
+          "iconsAlpha": [
+            0,
+            1
+          ]
+        }
+      },
+      "id": "oneui7",
+      "name": "Samsung One UI 7",
+      "short": "One UI 7",
+      "device": "Galaxy S25 Ultra",
+      "version": "Android 15 · abecední řazení",
+      "thirdName": "Aplikace podle abecedy",
+      "wallpaper": "Tapety/oneui7.webp",
+      "unit": "dp",
+      "deviceArtPresentation": "native screenshot, no camera drawing",
+      "views": {
+        "home": {
+          "file": "Mockupy/oneui7/04_oneui7_1_plocha.png",
+          "layers": [
+            {
+              "role": "widget",
+              "rectDp": [
+                20,
+                177,
+                154,
+                110
+              ],
+              "kind": "weather"
+            },
+            {
+              "role": "widget",
+              "rectDp": [
+                187,
+                231,
+                153,
+                56
+              ],
+              "kind": "brief"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                25,
+                574.5,
+                49,
+                49
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                112,
+                574.5,
+                49,
+                49
+              ],
+              "app": "gallery",
+              "label": "Galerie",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                574.5,
+                49,
+                49
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "grid"
+            },
+            {
+              "role": "folder-closed",
+              "rectDp": [
+                286,
+                574.5,
+                49,
+                49
+              ],
+              "preview": [
+                3,
+                3
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                17,
+                476,
+                326,
+                44
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 22
+            },
+            {
+              "role": "dock",
+              "rectDp": [
+                12,
+                686,
+                336,
+                74
+              ],
+              "apps": [
+                "phone",
+                "chat",
+                "browser",
+                "camera"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                25,
+                698.5,
+                49,
+                49
+              ],
+              "app": "phone",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                112,
+                698.5,
+                49,
+                49
+              ],
+              "app": "chat",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                698.5,
+                49,
+                49
+              ],
+              "app": "browser",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                286,
+                698.5,
+                49,
+                49
+              ],
+              "app": "camera",
+              "label": null,
+              "zone": "dock"
+            }
+          ]
+        },
+        "folder": {
+          "file": "Mockupy/oneui7/04_oneui7_2_slozka.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                58.5,
+                290.5,
+                49,
+                49
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                155.5,
+                290.5,
+                49,
+                49
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                252.5,
+                290.5,
+                49,
+                49
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                58.5,
+                369.5,
+                49,
+                49
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                155.5,
+                369.5,
+                49,
+                49
+              ],
+              "app": "flash",
+              "label": "Svítilna",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                252.5,
+                369.5,
+                49,
+                49
+              ],
+              "app": "scan",
+              "label": "Skener",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                58.5,
+                448.5,
+                49,
+                49
+              ],
+              "app": "timer",
+              "label": "Stopky",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                155.5,
+                448.5,
+                49,
+                49
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                252.5,
+                448.5,
+                49,
+                49
+              ],
+              "app": "translate",
+              "label": "Překladač",
+              "zone": "folder-open"
+            },
+            {
+              "role": "folder-open",
+              "rectDp": [
+                23,
+                264,
+                314,
+                346
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ],
+              "title": "Nástroje"
+            }
+          ]
+        },
+        "third": {
+          "file": "Mockupy/oneui7/04_oneui7_3_aplikace.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                24.5,
+                56.5,
+                49,
+                49
+              ],
+              "app": "fitness",
+              "label": "Aktivita",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111.5,
+                56.5,
+                49,
+                49
+              ],
+              "app": "alarm",
+              "label": "Budík",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198.5,
+                56.5,
+                49,
+                49
+              ],
+              "app": "travel",
+              "label": "Cestování",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                285.5,
+                56.5,
+                49,
+                49
+              ],
+              "app": "reader",
+              "label": "Čtečka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24.5,
+                149.5,
+                49,
+                49
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111.5,
+                149.5,
+                49,
+                49
+              ],
+              "app": "docs",
+              "label": "Dokumenty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198.5,
+                149.5,
+                49,
+                49
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                285.5,
+                149.5,
+                49,
+                49
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24.5,
+                242.5,
+                49,
+                49
+              ],
+              "app": "gallery",
+              "label": "Galerie",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111.5,
+                242.5,
+                49,
+                49
+              ],
+              "app": "clock",
+              "label": "Hodiny",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198.5,
+                242.5,
+                49,
+                49
+              ],
+              "app": "games",
+              "label": "Hry",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                285.5,
+                242.5,
+                49,
+                49
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24.5,
+                335.5,
+                49,
+                49
+              ],
+              "app": "calendar",
+              "label": "Kalendář",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111.5,
+                335.5,
+                49,
+                49
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198.5,
+                335.5,
+                49,
+                49
+              ],
+              "app": "books",
+              "label": "Knihy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                285.5,
+                335.5,
+                49,
+                49
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24.5,
+                428.5,
+                49,
+                49
+              ],
+              "app": "contacts",
+              "label": "Kontakty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111.5,
+                428.5,
+                49,
+                49
+              ],
+              "app": "paint",
+              "label": "Kreslení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198.5,
+                428.5,
+                49,
+                49
+              ],
+              "app": "maps",
+              "label": "Mapy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                285.5,
+                428.5,
+                49,
+                49
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24.5,
+                521.5,
+                49,
+                49
+              ],
+              "app": "buy",
+              "label": "Nákupy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111.5,
+                521.5,
+                49,
+                49
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198.5,
+                521.5,
+                49,
+                49
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                285.5,
+                521.5,
+                49,
+                49
+              ],
+              "app": "security",
+              "label": "Ochrana",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24.5,
+                614.5,
+                49,
+                49
+              ],
+              "app": "wallet",
+              "label": "Peněženka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111.5,
+                614.5,
+                49,
+                49
+              ],
+              "app": "weather",
+              "label": "Počasí",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                198.5,
+                614.5,
+                49,
+                49
+              ],
+              "app": "podcast",
+              "label": "Podcasty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                285.5,
+                614.5,
+                49,
+                49
+              ],
+              "app": "mail",
+              "label": "Pošta",
+              "zone": "all-apps"
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                14,
+                712,
+                332,
+                47
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 23.5
+            },
+            {
+              "role": "app-list",
+              "rectDp": [
+                0,
+                0,
+                360,
+                800
+              ],
+              "order": "cs-CZ alphabetical",
+              "appIds": [
+                "fitness",
+                "alarm",
+                "travel",
+                "reader",
+                "rec",
+                "docs",
+                "photos",
+                "camera",
+                "gallery",
+                "clock",
+                "games",
+                "music",
+                "calendar",
+                "calculator",
+                "books",
+                "compass",
+                "contacts",
+                "paint",
+                "maps",
+                "measure",
+                "buy",
+                "settings",
+                "store",
+                "security",
+                "wallet",
+                "weather",
+                "podcast",
+                "mail",
+                "note",
+                "browser",
+                "translate",
+                "radio",
+                "food",
+                "scan",
+                "files",
+                "timer",
+                "flash",
+                "phone",
+                "tasks",
+                "video",
+                "chat",
+                "news"
+              ]
+            }
+          ]
+        }
+      },
+      "title": "Samsung One UI 7",
+      "abbr": "One UI 7",
+      "fact": "One UI 7 nabízí mřížku 4 × 6. Abecední řazení posouvá obrazovku aplikací svisle a ponechává hledání dole. Vlastní pořadí používá vodorovné stránky.",
+      "folderLook": "Nad prostorným panelem jsou název, tlačítko plus a volba barvy. Předloha má tři obsazené řady a jednu volnou.",
+      "drawer": "Svislý abecední seznam přes rozostřenou tapetu. Hledání je u palce při spodní hraně. Nahoře se nezařazuje žádná zvláštní řada doporučení.",
+      "drawerGrid": "4 sloupce, ikona 49 dp. První střed (49, 81), krok 87 × 93 dp.",
+      "clockShort": "Počasí a Denní přehled. Stavový čas 14 sp.",
+      "widgetSpec": "Počasí (20, 177), 154 × 110 dp, r 24 dp. Teplota 34 sp / 500 Inter. Denní přehled (187, 231), 153 × 56 dp. Čas je ve stavovém řádku, 14 sp.",
+      "folderTitleSp": 24,
+      "folderTitleWeight": 500,
+      "dockKind": "Samostatný průhledný pás s ikonami bez popisků.",
+      "drawerFill": "Tapeta + #13213A / 49 %",
+      "dcol": "#FFFFFF",
+      "wallShort": "Ocelově modré křivky",
+      "widgetFontDisplay": "Inter 500 · 34 sp",
+      "statusClock": {
+        "text": "10:18",
+        "fontSizeSp": 14,
+        "faceInMockup": "Inter",
+        "weight": 500,
+        "leftX": 17,
+        "opticalCenterY": 16
+      }
+    },
+    {
+      "grid": {
+        "columns": 4,
+        "rows": 7,
+        "iconDp": 48,
+        "radiusPct": 24,
+        "shape": "zaoblený čtverec",
+        "firstCenter": [
+          48,
+          82
+        ],
+        "pitch": [
+          88,
+          84
+        ],
+        "topDp": 58,
+        "edgeDp": 24,
+        "gapDp": [
+          40,
+          36
+        ],
+        "insetsDp": [
+          24,
+          58,
+          24.0,
+          190.0
+        ]
+      },
+      "label": {
+        "reference": "MiSans",
+        "fallback": "Noto Sans",
+        "weight": 400,
+        "sizeSp": 12,
+        "color": "#172D4F",
+        "shadow": [
+          0,
+          1,
+          1.7,
+          0.12
+        ],
+        "labelGapDp": 4,
+        "baselineFromIconBottomDpAtFontScale1": 14.2,
+        "trackingSp": -0.12,
+        "shadowColor": "#000000"
+      },
+      "dock": {
+        "rect": [
+          12,
+          684,
+          336,
+          74
+        ],
+        "radiusDp": 0,
+        "tint": "#000000",
+        "opacity": 0,
+        "blurDp": 0,
+        "stroke": [
+          0,
+          "#000000",
+          0
+        ],
+        "count": 4,
+        "transparency": 1,
+        "material": "Průhledný pás pod indikátorem šuplíku."
+      },
+      "folder": {
+        "name": "Nástroje",
+        "preview": [
+          3,
+          3
+        ],
+        "closedRadiusPct": 24,
+        "previewTint": "#F1F6FF",
+        "closedAlpha": 0.62,
+        "openRect": [
+          0,
+          0,
+          360,
+          800
+        ],
+        "openRadiusDp": 0,
+        "columns": 3,
+        "rows": 3,
+        "fill": "#E2EEFF",
+        "opacity": 0.24,
+        "blurDp": 22,
+        "veil": 0.05,
+        "backdropBlurDp": 22,
+        "firstCenter": [
+          80,
+          286
+        ],
+        "pitch": [
+          100,
+          91
+        ],
+        "titleCenter": [
+          180,
+          208
+        ],
+        "titleSizeSp": 26,
+        "titleWeight": 500,
+        "titleInk": "#213859",
+        "titleFaceInMockup": "Inter",
+        "closedSizeDp": [
+          48,
+          48
+        ],
+        "closedTintBlurDp": 0,
+        "previewPaddingDp": 5.76,
+        "previewGapDp": 2.112,
+        "visibleApps": 9,
+        "mode": "fullScreen"
+      },
+      "search": {
+        "kind": "Widget hledání",
+        "home": [
+          19,
+          396,
+          322,
+          43
+        ],
+        "homeRadiusDp": 21.5,
+        "third": [
+          17,
+          712,
+          326,
+          44
+        ],
+        "thirdRadiusDp": 22,
+        "indicator": "Šipka nahoru · střed (180, 659)."
+      },
+      "widget": {
+        "kind": "Digitální hodiny s datem a počasím",
+        "rect": [
+          23,
+          67,
+          314,
+          80
+        ],
+        "sizeSp": 49,
+        "clock": "Hodiny vlevo (23, 67), 49 sp / 400.",
+        "specification": "Hodiny, datum a počasí v bloku (23, 67), 314 × 80 dp. Čas zarovnaný vlevo, optický střed řádku y = 91. MiSans → Noto Sans 49 sp / 400, prostrkání −2 sp."
+      },
+      "colors": [
+        "#B9D7FD",
+        "#E2EEFF",
+        "#172D4F",
+        "#257AF4"
+      ],
+      "wall": "Ledově modré vrstvené plochy s jasným horizontem ve stylu Xiaomi 15.",
+      "appearance": "Standardní hustota nabízí sedm řad. Zvolený režim se šuplíkem dovoluje přejít z plochy do kategorií tahem nahoru.",
+      "source": [
+        "X1",
+        "X2",
+        "X3",
+        "X4"
+      ],
+      "mode": "Standard 4 × 7, se šuplíkem",
+      "motion": {
+        "openAppMs": 330,
+        "openFolderMs": 275,
+        "swipeUpMs": 270,
+        "swipeDownMs": 230,
+        "easing": [
+          0.18,
+          0.8,
+          0.2,
+          1
+        ],
+        "upAction": "Otevření šuplíku s kategoriemi.",
+        "downAction": "Z plochy oznámení při zapnuté volbě.",
+        "libraryMs": 0,
+        "libraryGesture": null,
+        "upStart": "withinWorkspace",
+        "downStart": "insideWorkspace",
+        "swipeDisplacementDp": 24,
+        "iconMorph": {
+          "from": "tappedIcon.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "contentAlpha": [
+            0,
+            1
+          ],
+          "contentFadeStartFraction": 0.12
+        },
+        "folderMorph": {
+          "from": "folder-closed.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "backgroundProgress": [
+            0,
+            1
+          ],
+          "iconsAlpha": [
+            0,
+            1
+          ]
+        }
+      },
+      "id": "hyper2",
+      "name": "Xiaomi HyperOS 2",
+      "short": "HyperOS 2",
+      "device": "Xiaomi 15 Global",
+      "version": "HyperOS 2 · Standard, režim se šuplíkem",
+      "thirdName": "Šuplík s kategoriemi",
+      "wallpaper": "Tapety/hyper2.webp",
+      "unit": "dp",
+      "deviceArtPresentation": "native screenshot, no camera drawing",
+      "views": {
+        "home": {
+          "file": "Mockupy/hyper2/05_hyper2_1_plocha.png",
+          "layers": [
+            {
+              "role": "widget",
+              "rectDp": [
+                23,
+                67,
+                314,
+                80
+              ],
+              "kind": "clock-weather"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                478,
+                48,
+                48
+              ],
+              "app": "gallery",
+              "label": "Galerie",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                112,
+                478,
+                48,
+                48
+              ],
+              "app": "calendar",
+              "label": "Kalendář",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                200,
+                478,
+                48,
+                48
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                288,
+                478,
+                48,
+                48
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "grid"
+            },
+            {
+              "role": "folder-closed",
+              "rectDp": [
+                24,
+                562,
+                48,
+                48
+              ],
+              "preview": [
+                3,
+                3
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                112,
+                562,
+                48,
+                48
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                200,
+                562,
+                48,
+                48
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                288,
+                562,
+                48,
+                48
+              ],
+              "app": "security",
+              "label": "Ochrana",
+              "zone": "grid"
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                19,
+                396,
+                322,
+                43
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 21.5
+            },
+            {
+              "role": "dock",
+              "rectDp": [
+                12,
+                684,
+                336,
+                74
+              ],
+              "apps": [
+                "phone",
+                "chat",
+                "browser",
+                "camera"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                24,
+                697,
+                48,
+                48
+              ],
+              "app": "phone",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                112,
+                697,
+                48,
+                48
+              ],
+              "app": "chat",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                200,
+                697,
+                48,
+                48
+              ],
+              "app": "browser",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                288,
+                697,
+                48,
+                48
+              ],
+              "app": "camera",
+              "label": null,
+              "zone": "dock"
+            }
+          ]
+        },
+        "folder": {
+          "file": "Mockupy/hyper2/05_hyper2_2_slozka.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                56,
+                262,
+                48,
+                48
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                156,
+                262,
+                48,
+                48
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                256,
+                262,
+                48,
+                48
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                56,
+                353,
+                48,
+                48
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                156,
+                353,
+                48,
+                48
+              ],
+              "app": "flash",
+              "label": "Svítilna",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                256,
+                353,
+                48,
+                48
+              ],
+              "app": "scan",
+              "label": "Skener",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                56,
+                444,
+                48,
+                48
+              ],
+              "app": "timer",
+              "label": "Stopky",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                156,
+                444,
+                48,
+                48
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                256,
+                444,
+                48,
+                48
+              ],
+              "app": "translate",
+              "label": "Překladač",
+              "zone": "folder-open"
+            },
+            {
+              "role": "folder-open",
+              "rectDp": [
+                0,
+                0,
+                360,
+                800
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ],
+              "title": "Nástroje"
+            }
+          ]
+        },
+        "third": {
+          "file": "Mockupy/hyper2/05_hyper2_3_aplikace.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                107,
+                46,
+                46
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                109,
+                107,
+                46,
+                46
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                195,
+                107,
+                46,
+                46
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                281,
+                107,
+                46,
+                46
+              ],
+              "app": "browser",
+              "label": "Prohlížeč",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                202,
+                46,
+                46
+              ],
+              "app": "fitness",
+              "label": "Aktivita",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                109,
+                202,
+                46,
+                46
+              ],
+              "app": "alarm",
+              "label": "Budík",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                195,
+                202,
+                46,
+                46
+              ],
+              "app": "travel",
+              "label": "Cestování",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                281,
+                202,
+                46,
+                46
+              ],
+              "app": "reader",
+              "label": "Čtečka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                287,
+                46,
+                46
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                109,
+                287,
+                46,
+                46
+              ],
+              "app": "docs",
+              "label": "Dokumenty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                195,
+                287,
+                46,
+                46
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                281,
+                287,
+                46,
+                46
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                372,
+                46,
+                46
+              ],
+              "app": "gallery",
+              "label": "Galerie",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                109,
+                372,
+                46,
+                46
+              ],
+              "app": "clock",
+              "label": "Hodiny",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                195,
+                372,
+                46,
+                46
+              ],
+              "app": "games",
+              "label": "Hry",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                281,
+                372,
+                46,
+                46
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                457,
+                46,
+                46
+              ],
+              "app": "calendar",
+              "label": "Kalendář",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                109,
+                457,
+                46,
+                46
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                195,
+                457,
+                46,
+                46
+              ],
+              "app": "books",
+              "label": "Knihy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                281,
+                457,
+                46,
+                46
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                542,
+                46,
+                46
+              ],
+              "app": "contacts",
+              "label": "Kontakty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                109,
+                542,
+                46,
+                46
+              ],
+              "app": "paint",
+              "label": "Kreslení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                195,
+                542,
+                46,
+                46
+              ],
+              "app": "maps",
+              "label": "Mapy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                281,
+                542,
+                46,
+                46
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                627,
+                46,
+                46
+              ],
+              "app": "buy",
+              "label": "Nákupy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                109,
+                627,
+                46,
+                46
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                195,
+                627,
+                46,
+                46
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                281,
+                627,
+                46,
+                46
+              ],
+              "app": "security",
+              "label": "Ochrana",
+              "zone": "all-apps"
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                17,
+                712,
+                326,
+                44
+              ],
+              "label": "Hledat aplikace",
+              "cornerRadiusDp": 22
+            },
+            {
+              "role": "app-list",
+              "rectDp": [
+                0,
+                0,
+                360,
+                800
+              ],
+              "order": "cs-CZ alphabetical",
+              "appIds": [
+                "fitness",
+                "alarm",
+                "travel",
+                "reader",
+                "rec",
+                "docs",
+                "photos",
+                "camera",
+                "gallery",
+                "clock",
+                "games",
+                "music",
+                "calendar",
+                "calculator",
+                "books",
+                "compass",
+                "contacts",
+                "paint",
+                "maps",
+                "measure",
+                "buy",
+                "settings",
+                "store",
+                "security",
+                "wallet",
+                "weather",
+                "podcast",
+                "mail",
+                "note",
+                "browser",
+                "translate",
+                "radio",
+                "food",
+                "scan",
+                "files",
+                "timer",
+                "flash",
+                "phone",
+                "tasks",
+                "video",
+                "chat",
+                "news"
+              ]
+            }
+          ]
+        }
+      },
+      "title": "Xiaomi HyperOS 2",
+      "abbr": "HyperOS 2",
+      "fact": "Xiaomi pro HyperOS 2 uvádí 4 × 7 ve standardním režimu a 5 × 9 v hustém. Volba rozložení a zapnutí šuplíku jsou dvě samostatná nastavení.",
+      "folderLook": "Otevření skryje ostatní ikony a oddělí obsah rozostřenou tapetou přes celý displej. Název je uprostřed nad třemi sloupci.",
+      "drawer": "Nahoře lze přepínat kategorie. Pod první řadou doporučení začíná seznam aplikací a dole je vyhledávací pole.",
+      "drawerGrid": "4 sloupce, ikona 46 dp. První střed (46, 225), krok 86 × 85 dp. Doporučení v y = 130.",
+      "clockShort": "Hodiny 49 sp / 400. Levý okraj x = 23.",
+      "widgetSpec": "Hodiny, datum a počasí v bloku (23, 67), 314 × 80 dp. Čas zarovnaný vlevo, optický střed řádku y = 91. MiSans → Noto Sans 49 sp / 400, prostrkání −2 sp.",
+      "folderTitleSp": 26,
+      "folderTitleWeight": 500,
+      "dockKind": "Průhledný pás pod indikátorem šuplíku.",
+      "drawerFill": "#F9FAFE",
+      "dcol": "#213859",
+      "wallShort": "Ledově modré vrstvy",
+      "widgetFontDisplay": "Noto Sans 400 · 49 sp",
+      "statusClock": {
+        "text": "10:18",
+        "fontSizeSp": 14,
+        "faceInMockup": "Inter",
+        "weight": 500,
+        "leftX": 17,
+        "opticalCenterY": 16
+      }
+    },
+    {
+      "grid": {
+        "columns": 4,
+        "rows": 5,
+        "iconDp": 50,
+        "radiusPct": 50,
+        "shape": "kruh",
+        "firstCenter": [
+          48,
+          106
+        ],
+        "pitch": [
+          88,
+          112
+        ],
+        "topDp": 81,
+        "edgeDp": 23,
+        "gapDp": [
+          38,
+          62
+        ],
+        "insetsDp": [
+          23,
+          81,
+          23.0,
+          221.0
+        ]
+      },
+      "label": {
+        "reference": "Systémový sans Nothing OS",
+        "fallback": "Roboto",
+        "weight": 400,
+        "sizeSp": 12,
+        "color": "#FFFFFF",
+        "shadow": [
+          0,
+          1,
+          2,
+          0.52
+        ],
+        "labelGapDp": 4,
+        "baselineFromIconBottomDpAtFontScale1": 14.2,
+        "trackingSp": -0.12,
+        "shadowColor": "#000000"
+      },
+      "dock": {
+        "rect": [
+          12,
+          631,
+          336,
+          68
+        ],
+        "radiusDp": 0,
+        "tint": "#000000",
+        "opacity": 0,
+        "blurDp": 0,
+        "stroke": [
+          0,
+          "#000000",
+          0
+        ],
+        "count": 4,
+        "transparency": 1,
+        "material": "Průhledný pás mezi tečkami a hledáním."
+      },
+      "folder": {
+        "name": "Nástroje",
+        "preview": [
+          2,
+          2
+        ],
+        "closedRadiusPct": 50,
+        "previewTint": "#28292A",
+        "closedAlpha": 1,
+        "openRect": [
+          21,
+          350,
+          268,
+          299
+        ],
+        "openRadiusDp": 26,
+        "columns": 3,
+        "rows": 3,
+        "fill": "#262626",
+        "opacity": 1,
+        "blurDp": 0,
+        "veil": 0.24,
+        "backdropBlurDp": 0,
+        "firstCenter": [
+          67,
+          395
+        ],
+        "pitch": [
+          88,
+          76
+        ],
+        "titleCenter": [
+          155,
+          626
+        ],
+        "titleSizeSp": 15,
+        "titleWeight": 500,
+        "titleInk": "#FFFFFF",
+        "titleFaceInMockup": "Inter",
+        "closedSizeDp": [
+          50,
+          50
+        ],
+        "closedTintBlurDp": 0,
+        "previewPaddingDp": 8.0,
+        "previewGapDp": 2.2,
+        "visibleApps": 9,
+        "mode": "anchoredPopup"
+      },
+      "search": {
+        "kind": "Stálé hledání",
+        "home": [
+          16,
+          713,
+          328,
+          44
+        ],
+        "homeRadiusDp": 22,
+        "third": [
+          17,
+          49,
+          298,
+          44
+        ],
+        "thirdRadiusDp": 22,
+        "indicator": "Dvě tečky · střed (180, 612)."
+      },
+      "widget": {
+        "kind": "Tečkové hodiny a počasí Nothing Widgets",
+        "rect": [
+          22,
+          72,
+          316,
+          145
+        ],
+        "sizeSp": 40,
+        "clock": "Volitelná sestava. Tečkové číslice 40 dp vysoké v dlaždici 148 × 145 dp.",
+        "specification": "Dlaždice hodin (22, 72), 148 × 145 dp, r 30 dp. Vlastní bodová kresba, sedm řad v pásu 40 dp od y = 124, střed x = 96. Počasí vedle v x = 190."
+      },
+      "colors": [
+        "#171717",
+        "#262626",
+        "#FFFFFF",
+        "#D71924"
+      ],
+      "wall": "Červené a grafitové plochy za žebrovaným sklem, inspirované tapetou Rubrane.",
+      "appearance": "Monochromatické symboly, světlé a tmavé kruhy a tečkové hodiny. Chytrý šuplík sdružuje ikony do kategorií.",
+      "source": [
+        "N1",
+        "N2"
+      ],
+      "mode": "Monochromatické ikony, Smart Drawer",
+      "motion": {
+        "openAppMs": 300,
+        "openFolderMs": 250,
+        "swipeUpMs": 260,
+        "swipeDownMs": 230,
+        "easing": [
+          0.2,
+          0.72,
+          0.22,
+          1
+        ],
+        "upAction": "Otevření chytrého šuplíku.",
+        "downAction": "Z plochy oznámení, ze šuplíku zpět.",
+        "libraryMs": 0,
+        "libraryGesture": null,
+        "upStart": "withinWorkspace",
+        "downStart": "insideWorkspace",
+        "swipeDisplacementDp": 24,
+        "iconMorph": {
+          "from": "tappedIcon.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "contentAlpha": [
+            0,
+            1
+          ],
+          "contentFadeStartFraction": 0.12
+        },
+        "folderMorph": {
+          "from": "folder-closed.rectDp",
+          "to": [
+            21,
+            350,
+            268,
+            299
+          ],
+          "backgroundProgress": [
+            0,
+            1
+          ],
+          "iconsAlpha": [
+            0,
+            1
+          ]
+        }
+      },
+      "id": "nothing3",
+      "name": "Nothing OS 3",
+      "short": "Nothing OS 3",
+      "device": "Nothing Phone (2a)",
+      "version": "Nothing OS 3.0 · monochromatická sada",
+      "thirdName": "Chytrý šuplík",
+      "wallpaper": "Tapety/nothing3.webp",
+      "unit": "dp",
+      "deviceArtPresentation": "native screenshot, no camera drawing",
+      "views": {
+        "home": {
+          "file": "Mockupy/nothing3/06_nothing3_1_plocha.png",
+          "layers": [
+            {
+              "role": "widget",
+              "rectDp": [
+                22,
+                72,
+                148,
+                145
+              ],
+              "kind": "dot-clock"
+            },
+            {
+              "role": "widget",
+              "rectDp": [
+                190,
+                72,
+                148,
+                145
+              ],
+              "kind": "weather"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                417,
+                50,
+                50
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                417,
+                50,
+                50
+              ],
+              "app": "maps",
+              "label": "Mapy",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                417,
+                50,
+                50
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                417,
+                50,
+                50
+              ],
+              "app": "note",
+              "label": "Poznámky",
+              "zone": "grid"
+            },
+            {
+              "role": "folder-closed",
+              "rectDp": [
+                23,
+                529,
+                50,
+                50
+              ],
+              "preview": [
+                2,
+                2
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                529,
+                50,
+                50
+              ],
+              "app": "mail",
+              "label": "Pošta",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                529,
+                50,
+                50
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                529,
+                50,
+                50
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "grid"
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                16,
+                713,
+                328,
+                44
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 22
+            },
+            {
+              "role": "dock",
+              "rectDp": [
+                12,
+                631,
+                336,
+                68
+              ],
+              "apps": [
+                "phone",
+                "chat",
+                "browser",
+                "camera"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                640,
+                50,
+                50
+              ],
+              "app": "phone",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                640,
+                50,
+                50
+              ],
+              "app": "chat",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                640,
+                50,
+                50
+              ],
+              "app": "browser",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                640,
+                50,
+                50
+              ],
+              "app": "camera",
+              "label": null,
+              "zone": "dock"
+            }
+          ]
+        },
+        "folder": {
+          "file": "Mockupy/nothing3/06_nothing3_2_slozka.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                42,
+                370,
+                50,
+                50
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                130,
+                370,
+                50,
+                50
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                218,
+                370,
+                50,
+                50
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                42,
+                446,
+                50,
+                50
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                130,
+                446,
+                50,
+                50
+              ],
+              "app": "flash",
+              "label": "Svítilna",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                218,
+                446,
+                50,
+                50
+              ],
+              "app": "scan",
+              "label": "Skener",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                42,
+                522,
+                50,
+                50
+              ],
+              "app": "timer",
+              "label": "Stopky",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                130,
+                522,
+                50,
+                50
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                218,
+                522,
+                50,
+                50
+              ],
+              "app": "translate",
+              "label": "Překladač",
+              "zone": "folder-open"
+            },
+            {
+              "role": "folder-open",
+              "rectDp": [
+                21,
+                350,
+                268,
+                299
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ],
+              "title": "Nástroje"
+            }
+          ]
+        },
+        "third": {
+          "file": "Mockupy/nothing3/06_nothing3_3_aplikace.png",
+          "layers": [
+            {
+              "role": "search",
+              "rectDp": [
+                17,
+                49,
+                298,
+                44
+              ],
+              "label": "Hledat aplikace",
+              "cornerRadiusDp": 22
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                116,
+                153,
+                144
+              ],
+              "title": "Sociální sítě",
+              "apps": [
+                "chat",
+                "phone",
+                "contacts",
+                "mail",
+                "video",
+                "rec",
+                "camera"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                116,
+                153,
+                144
+              ],
+              "title": "Zábava",
+              "apps": [
+                "music",
+                "games",
+                "video",
+                "radio",
+                "podcast",
+                "books",
+                "photos"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                281,
+                153,
+                144
+              ],
+              "title": "Nástroje",
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                281,
+                153,
+                144
+              ],
+              "title": "Cestování",
+              "apps": [
+                "maps",
+                "travel",
+                "compass",
+                "weather",
+                "wallet",
+                "translate",
+                "camera"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                446,
+                153,
+                144
+              ],
+              "title": "Produktivita",
+              "apps": [
+                "note",
+                "docs",
+                "tasks",
+                "calendar",
+                "files",
+                "scan",
+                "calculator"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                446,
+                153,
+                144
+              ],
+              "title": "Foto a video",
+              "apps": [
+                "camera",
+                "photos",
+                "paint",
+                "gallery",
+                "video",
+                "scan",
+                "rec"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                19,
+                611,
+                153,
+                144
+              ],
+              "title": "Informace",
+              "apps": [
+                "news",
+                "weather",
+                "reader",
+                "books",
+                "radio",
+                "maps",
+                "translate"
+              ]
+            },
+            {
+              "role": "category",
+              "rectDp": [
+                188,
+                611,
+                153,
+                144
+              ],
+              "title": "Jídlo a nákupy",
+              "apps": [
+                "food",
+                "buy",
+                "store",
+                "wallet",
+                "note",
+                "tasks",
+                "maps"
+              ]
+            }
+          ]
+        }
+      },
+      "title": "Nothing OS 3",
+      "abbr": "Nothing OS 3",
+      "fact": "Nothing OS 3.0 nabízí volitelný chytrý šuplík s automatickými kategoriemi. Zvolené tečkové hodiny patří do sady Nothing Widgets a lze je na ploše vyměnit.",
+      "folderLook": "Tmavý panel zůstává blízko ikony složky. Pod poslední řadou je název. Popisky i symboly jsou monochromatické.",
+      "drawer": "Chytrý šuplík skládá aplikace do kategorií se třemi velkými ikonami a shlukem menších. Nahoře je vyhledávání a nabídka režimu šuplíku.",
+      "drawerGrid": "2 sloupce karet 153 × 144. Levé horní rohy od (19, 116), krok 169 × 165 dp.",
+      "clockShort": "Volitelné tečkové hodiny. Matice 40 dp.",
+      "widgetSpec": "Dlaždice hodin (22, 72), 148 × 145 dp, r 30 dp. Vlastní bodová kresba, sedm řad v pásu 40 dp od y = 124, střed x = 96. Počasí vedle v x = 190.",
+      "folderTitleSp": 15,
+      "folderTitleWeight": 500,
+      "dockKind": "Průhledný pás mezi tečkami a hledáním.",
+      "drawerFill": "#151515",
+      "dcol": "#FFFFFF",
+      "wallShort": "Červené žebrované sklo",
+      "widgetFontDisplay": "Bodová matice · 40 dp",
+      "statusClock": {
+        "text": "10:18",
+        "fontSizeSp": 14,
+        "faceInMockup": "Inter",
+        "weight": 500,
+        "leftX": 17,
+        "opticalCenterY": 16
+      }
+    },
+    {
+      "grid": {
+        "columns": 4,
+        "rows": 6,
+        "iconDp": 50,
+        "radiusPct": 26,
+        "shape": "zaoblený čtverec",
+        "firstCenter": [
+          48,
+          90
+        ],
+        "pitch": [
+          88,
+          98
+        ],
+        "topDp": 65,
+        "edgeDp": 23,
+        "gapDp": [
+          38,
+          48
+        ],
+        "insetsDp": [
+          23,
+          65,
+          23.0,
+          195.0
+        ]
+      },
+      "label": {
+        "reference": "OnePlus Sans",
+        "fallback": "Roboto",
+        "weight": 400,
+        "sizeSp": 12,
+        "color": "#FFFFFF",
+        "shadow": [
+          0,
+          1,
+          2.4,
+          0.62
+        ],
+        "labelGapDp": 4,
+        "baselineFromIconBottomDpAtFontScale1": 14.2,
+        "trackingSp": -0.12,
+        "shadowColor": "#000000"
+      },
+      "dock": {
+        "rect": [
+          12,
+          685,
+          336,
+          74
+        ],
+        "radiusDp": 0,
+        "tint": "#000000",
+        "opacity": 0,
+        "blurDp": 0,
+        "stroke": [
+          0,
+          "#000000",
+          0
+        ],
+        "count": 4,
+        "transparency": 1,
+        "material": "Průhledný pás pod kapslí Hledat."
+      },
+      "folder": {
+        "name": "Nástroje",
+        "preview": [
+          3,
+          3
+        ],
+        "closedRadiusPct": 26,
+        "previewTint": "#DCEAFF",
+        "closedAlpha": 0.56,
+        "openRect": [
+          0,
+          0,
+          360,
+          800
+        ],
+        "openRadiusDp": 0,
+        "columns": 3,
+        "rows": 3,
+        "fill": "#102440",
+        "opacity": 0.3,
+        "blurDp": 18,
+        "veil": 0.18,
+        "backdropBlurDp": 18,
+        "firstCenter": [
+          77,
+          275
+        ],
+        "pitch": [
+          103,
+          91
+        ],
+        "titleCenter": [
+          180,
+          209
+        ],
+        "titleSizeSp": 26,
+        "titleWeight": 500,
+        "titleInk": "#FFFFFF",
+        "titleFaceInMockup": "Inter",
+        "closedSizeDp": [
+          50,
+          50
+        ],
+        "closedTintBlurDp": 0,
+        "previewPaddingDp": 6.0,
+        "previewGapDp": 2.2,
+        "visibleApps": 9,
+        "mode": "fullScreen"
+      },
+      "search": {
+        "kind": "Widget hledání",
+        "home": [
+          18,
+          476,
+          324,
+          44
+        ],
+        "homeRadiusDp": 22,
+        "third": [
+          18,
+          51,
+          324,
+          43
+        ],
+        "thirdRadiusDp": 21.5,
+        "indicator": "Kapsle Hledat 78 × 25 dp · (141, 651)."
+      },
+      "widget": {
+        "kind": "Digitální hodiny s červenou jedničkou",
+        "rect": [
+          22,
+          82,
+          310,
+          89
+        ],
+        "sizeSp": 53,
+        "clock": "Hodiny vlevo (22, 82), 53 sp / 400. Červená první jednička v hodině.",
+        "specification": "Blok (22, 82), 310 × 89 dp. Hodiny s optickým středem y = 105, OnePlus Sans → Roboto 53 sp / 400, prostrkání −1,8 sp. První jednička má #EF3542."
+      },
+      "colors": [
+        "#103469",
+        "#DCEAFF",
+        "#FFFFFF",
+        "#EF3542"
+      ],
+      "wall": "Ostrá modrá horská hrana a ledové odlesky inspirované variantou Midnight Ocean.",
+      "appearance": "Klasické masky a hodiny s červenou jedničkou doplňuje samostatný dock. V režimu se šuplíkem zůstávají nahoře vyhledávání a doporučené aplikace.",
+      "source": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "mode": "Klasické ikony, režim se šuplíkem",
+      "motion": {
+        "openAppMs": 320,
+        "openFolderMs": 270,
+        "swipeUpMs": 260,
+        "swipeDownMs": 240,
+        "easing": [
+          0.16,
+          0.83,
+          0.2,
+          1
+        ],
+        "upAction": "Z plochy seznam aplikací.",
+        "downAction": "Globální hledání, zvolená akce.",
+        "libraryMs": 0,
+        "libraryGesture": null,
+        "upStart": "withinWorkspace",
+        "downStart": "insideWorkspace",
+        "swipeDisplacementDp": 24,
+        "iconMorph": {
+          "from": "tappedIcon.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "contentAlpha": [
+            0,
+            1
+          ],
+          "contentFadeStartFraction": 0.12
+        },
+        "folderMorph": {
+          "from": "folder-closed.rectDp",
+          "to": [
+            0,
+            0,
+            360,
+            800
+          ],
+          "backgroundProgress": [
+            0,
+            1
+          ],
+          "iconsAlpha": [
+            0,
+            1
+          ]
+        }
+      },
+      "id": "oxygen15",
+      "name": "OxygenOS 15",
+      "short": "OxygenOS 15",
+      "device": "OnePlus 13 Global",
+      "version": "OxygenOS 15 · režim se šuplíkem",
+      "thirdName": "Všechny aplikace",
+      "wallpaper": "Tapety/oxygen15.webp",
+      "unit": "dp",
+      "deviceArtPresentation": "native screenshot, no camera drawing",
+      "views": {
+        "home": {
+          "file": "Mockupy/oxygen15/07_oxygen15_1_plocha.png",
+          "layers": [
+            {
+              "role": "widget",
+              "rectDp": [
+                22,
+                82,
+                310,
+                89
+              ],
+              "kind": "clock-weather"
+            },
+            {
+              "role": "folder-closed",
+              "rectDp": [
+                23,
+                555,
+                50,
+                50
+              ],
+              "preview": [
+                3,
+                3
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                555,
+                50,
+                50
+              ],
+              "app": "games",
+              "label": "Hry",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                555,
+                50,
+                50
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "grid"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                555,
+                50,
+                50
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "grid"
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                18,
+                476,
+                324,
+                44
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 22
+            },
+            {
+              "role": "search",
+              "rectDp": [
+                141,
+                651,
+                78,
+                25
+              ],
+              "label": "Hledat",
+              "cornerRadiusDp": 12.5
+            },
+            {
+              "role": "dock",
+              "rectDp": [
+                12,
+                685,
+                336,
+                74
+              ],
+              "apps": [
+                "phone",
+                "chat",
+                "browser",
+                "camera"
+              ]
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                23,
+                697,
+                50,
+                50
+              ],
+              "app": "phone",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                111,
+                697,
+                50,
+                50
+              ],
+              "app": "chat",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                199,
+                697,
+                50,
+                50
+              ],
+              "app": "browser",
+              "label": null,
+              "zone": "dock"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                287,
+                697,
+                50,
+                50
+              ],
+              "app": "camera",
+              "label": null,
+              "zone": "dock"
+            }
+          ]
+        },
+        "folder": {
+          "file": "Mockupy/oxygen15/07_oxygen15_2_slozka.png",
+          "layers": [
+            {
+              "role": "app",
+              "rectDp": [
+                52,
+                250,
+                50,
+                50
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                155,
+                250,
+                50,
+                50
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                258,
+                250,
+                50,
+                50
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                52,
+                341,
+                50,
+                50
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                155,
+                341,
+                50,
+                50
+              ],
+              "app": "flash",
+              "label": "Svítilna",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                258,
+                341,
+                50,
+                50
+              ],
+              "app": "scan",
+              "label": "Skener",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                52,
+                432,
+                50,
+                50
+              ],
+              "app": "timer",
+              "label": "Stopky",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                155,
+                432,
+                50,
+                50
+              ],
+              "app": "files",
+              "label": "Soubory",
+              "zone": "folder-open"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                258,
+                432,
+                50,
+                50
+              ],
+              "app": "translate",
+              "label": "Překladač",
+              "zone": "folder-open"
+            },
+            {
+              "role": "folder-open",
+              "rectDp": [
+                0,
+                0,
+                360,
+                800
+              ],
+              "apps": [
+                "calculator",
+                "compass",
+                "rec",
+                "measure",
+                "flash",
+                "scan",
+                "timer",
+                "files",
+                "translate"
+              ],
+              "title": "Nástroje"
+            }
+          ]
+        },
+        "third": {
+          "file": "Mockupy/oxygen15/07_oxygen15_3_aplikace.png",
+          "layers": [
+            {
+              "role": "search",
+              "rectDp": [
+                18,
+                51,
+                324,
+                43
+              ],
+              "label": "Hledat aplikace",
+              "cornerRadiusDp": 21.5
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                149,
+                48,
+                48
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                106,
+                149,
+                48,
+                48
+              ],
+              "app": "chat",
+              "label": "Zprávy",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                190,
+                149,
+                48,
+                48
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                274,
+                149,
+                48,
+                48
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "suggestions"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                275,
+                48,
+                48
+              ],
+              "app": "fitness",
+              "label": "Aktivita",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                106,
+                275,
+                48,
+                48
+              ],
+              "app": "alarm",
+              "label": "Budík",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                190,
+                275,
+                48,
+                48
+              ],
+              "app": "travel",
+              "label": "Cestování",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                274,
+                275,
+                48,
+                48
+              ],
+              "app": "reader",
+              "label": "Čtečka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                364,
+                48,
+                48
+              ],
+              "app": "rec",
+              "label": "Diktafon",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                106,
+                364,
+                48,
+                48
+              ],
+              "app": "docs",
+              "label": "Dokumenty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                190,
+                364,
+                48,
+                48
+              ],
+              "app": "photos",
+              "label": "Fotky",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                274,
+                364,
+                48,
+                48
+              ],
+              "app": "camera",
+              "label": "Fotoaparát",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                453,
+                48,
+                48
+              ],
+              "app": "gallery",
+              "label": "Galerie",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                106,
+                453,
+                48,
+                48
+              ],
+              "app": "clock",
+              "label": "Hodiny",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                190,
+                453,
+                48,
+                48
+              ],
+              "app": "games",
+              "label": "Hry",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                274,
+                453,
+                48,
+                48
+              ],
+              "app": "music",
+              "label": "Hudba",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                542,
+                48,
+                48
+              ],
+              "app": "calendar",
+              "label": "Kalendář",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                106,
+                542,
+                48,
+                48
+              ],
+              "app": "calculator",
+              "label": "Kalkulačka",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                190,
+                542,
+                48,
+                48
+              ],
+              "app": "books",
+              "label": "Knihy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                274,
+                542,
+                48,
+                48
+              ],
+              "app": "compass",
+              "label": "Kompas",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                631,
+                48,
+                48
+              ],
+              "app": "contacts",
+              "label": "Kontakty",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                106,
+                631,
+                48,
+                48
+              ],
+              "app": "paint",
+              "label": "Kreslení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                190,
+                631,
+                48,
+                48
+              ],
+              "app": "maps",
+              "label": "Mapy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                274,
+                631,
+                48,
+                48
+              ],
+              "app": "measure",
+              "label": "Měření",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                22,
+                720,
+                48,
+                48
+              ],
+              "app": "buy",
+              "label": "Nákupy",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                106,
+                720,
+                48,
+                48
+              ],
+              "app": "settings",
+              "label": "Nastavení",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                190,
+                720,
+                48,
+                48
+              ],
+              "app": "store",
+              "label": "Obchod",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app",
+              "rectDp": [
+                274,
+                720,
+                48,
+                48
+              ],
+              "app": "security",
+              "label": "Ochrana",
+              "zone": "all-apps"
+            },
+            {
+              "role": "app-list",
+              "rectDp": [
+                0,
+                0,
+                360,
+                800
+              ],
+              "order": "cs-CZ alphabetical",
+              "appIds": [
+                "fitness",
+                "alarm",
+                "travel",
+                "reader",
+                "rec",
+                "docs",
+                "photos",
+                "camera",
+                "gallery",
+                "clock",
+                "games",
+                "music",
+                "calendar",
+                "calculator",
+                "books",
+                "compass",
+                "contacts",
+                "paint",
+                "maps",
+                "measure",
+                "buy",
+                "settings",
+                "store",
+                "security",
+                "wallet",
+                "weather",
+                "podcast",
+                "mail",
+                "note",
+                "browser",
+                "translate",
+                "radio",
+                "food",
+                "scan",
+                "files",
+                "timer",
+                "flash",
+                "phone",
+                "tasks",
+                "video",
+                "chat",
+                "news"
+              ]
+            }
+          ]
+        }
+      },
+      "title": "OnePlus OxygenOS 15",
+      "abbr": "OxygenOS 15",
+      "fact": "OxygenOS 15 podporuje režim se šuplíkem. OnePlus u této verze popisuje souběžné zpracování animací, takže další spuštění může navázat ještě během přechodu.",
+      "folderLook": "Celou plochu nahradí rozostřená tapeta a tři sloupce aplikací. Název je vodorovně na středu displeje.",
+      "drawer": "Pod horním vyhledáváním jsou doporučené aplikace. Následuje seznam podle abecedy a pravý index pro rychlý přesun.",
+      "drawerGrid": "4 sloupce, ikona 48 dp. První střed (46, 299), krok 84 × 89 dp. Doporučení v y = 173.",
+      "clockShort": "Hodiny 53 sp / 400. První jednička červená.",
+      "widgetSpec": "Blok (22, 82), 310 × 89 dp. Hodiny s optickým středem y = 105, OnePlus Sans → Roboto 53 sp / 400, prostrkání −1,8 sp. První jednička má #EF3542.",
+      "folderTitleSp": 26,
+      "folderTitleWeight": 500,
+      "dockKind": "Průhledný pás pod kapslí Hledat.",
+      "drawerFill": "#FAFBFC",
+      "dcol": "#FFFFFF",
+      "wallShort": "Modrá horská hrana",
+      "widgetFontDisplay": "Roboto 400 · 53 sp",
+      "statusClock": {
+        "text": "10:18",
+        "fontSizeSp": 14,
+        "faceInMockup": "Inter",
+        "weight": 500,
+        "leftX": 17,
+        "opticalCenterY": 16
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "id": "alarm",
+      "label": "Budík",
+      "a": "#FB6947",
+      "b": "#F14E59",
+      "svg": "Symboly/alarm.svg"
+    },
+    {
+      "id": "reader",
+      "label": "Čtečka",
+      "a": "#E99038",
+      "b": "#B65B2B",
+      "svg": "Symboly/reader.svg"
+    },
+    {
+      "id": "rec",
+      "label": "Diktafon",
+      "a": "#E84660",
+      "b": "#B62468",
+      "svg": "Symboly/rec.svg"
+    },
+    {
+      "id": "docs",
+      "label": "Dokumenty",
+      "a": "#4C93FF",
+      "b": "#2968C9",
+      "svg": "Symboly/docs.svg"
+    },
+    {
+      "id": "camera",
+      "label": "Fotoaparát",
+      "a": "#697481",
+      "b": "#344156",
+      "svg": "Symboly/camera.svg"
+    },
+    {
+      "id": "photos",
+      "label": "Fotky",
+      "a": "#42ADEE",
+      "b": "#606BC9",
+      "svg": "Symboly/photos.svg"
+    },
+    {
+      "id": "games",
+      "label": "Hry",
+      "a": "#9159EE",
+      "b": "#5D43BA",
+      "svg": "Symboly/games.svg"
+    },
+    {
+      "id": "music",
+      "label": "Hudba",
+      "a": "#FA567C",
+      "b": "#E32858",
+      "svg": "Symboly/music.svg"
+    },
+    {
+      "id": "clock",
+      "label": "Hodiny",
+      "a": "#40556A",
+      "b": "#1C2436",
+      "svg": "Symboly/clock.svg"
+    },
+    {
+      "id": "calculator",
+      "label": "Kalkulačka",
+      "a": "#EA8C34",
+      "b": "#CA5C18",
+      "svg": "Symboly/calculator.svg"
+    },
+    {
+      "id": "calendar",
+      "label": "Kalendář",
+      "a": "#F75B59",
+      "b": "#CC413D",
+      "svg": "Symboly/calendar.svg"
+    },
+    {
+      "id": "compass",
+      "label": "Kompas",
+      "a": "#328CD8",
+      "b": "#2F55A0",
+      "svg": "Symboly/compass.svg"
+    },
+    {
+      "id": "contacts",
+      "label": "Kontakty",
+      "a": "#EA9448",
+      "b": "#CA5B29",
+      "svg": "Symboly/contacts.svg"
+    },
+    {
+      "id": "books",
+      "label": "Knihy",
+      "a": "#FFA448",
+      "b": "#ED7335",
+      "svg": "Symboly/books.svg"
+    },
+    {
+      "id": "flash",
+      "label": "Svítilna",
+      "a": "#73869D",
+      "b": "#445771",
+      "svg": "Symboly/flash.svg"
+    },
+    {
+      "id": "maps",
+      "label": "Mapy",
+      "a": "#46B488",
+      "b": "#258E7D",
+      "svg": "Symboly/maps.svg"
+    },
+    {
+      "id": "store",
+      "label": "Obchod",
+      "a": "#5793FB",
+      "b": "#446DE6",
+      "svg": "Symboly/store.svg"
+    },
+    {
+      "id": "settings",
+      "label": "Nastavení",
+      "a": "#9DA9BA",
+      "b": "#5F6D82",
+      "svg": "Symboly/settings.svg"
+    },
+    {
+      "id": "weather",
+      "label": "Počasí",
+      "a": "#56B9F7",
+      "b": "#267DCD",
+      "svg": "Symboly/weather.svg"
+    },
+    {
+      "id": "mail",
+      "label": "Pošta",
+      "a": "#419DF9",
+      "b": "#1675DE",
+      "svg": "Symboly/mail.svg"
+    },
+    {
+      "id": "note",
+      "label": "Poznámky",
+      "a": "#FFB73C",
+      "b": "#E99024",
+      "svg": "Symboly/note.svg"
+    },
+    {
+      "id": "browser",
+      "label": "Prohlížeč",
+      "a": "#4BADF1",
+      "b": "#2773C6",
+      "svg": "Symboly/browser.svg"
+    },
+    {
+      "id": "files",
+      "label": "Soubory",
+      "a": "#5EB7E8",
+      "b": "#338ECC",
+      "svg": "Symboly/files.svg"
+    },
+    {
+      "id": "timer",
+      "label": "Stopky",
+      "a": "#EE764E",
+      "b": "#D64A36",
+      "svg": "Symboly/timer.svg"
+    },
+    {
+      "id": "phone",
+      "label": "Telefon",
+      "a": "#55D879",
+      "b": "#12A962",
+      "svg": "Symboly/phone.svg"
+    },
+    {
+      "id": "tasks",
+      "label": "Úkoly",
+      "a": "#68B76D",
+      "b": "#479F78",
+      "svg": "Symboly/tasks.svg"
+    },
+    {
+      "id": "video",
+      "label": "Video",
+      "a": "#9E77F4",
+      "b": "#7851C4",
+      "svg": "Symboly/video.svg"
+    },
+    {
+      "id": "chat",
+      "label": "Zprávy",
+      "a": "#5BBB98",
+      "b": "#218C82",
+      "svg": "Symboly/chat.svg"
+    },
+    {
+      "id": "measure",
+      "label": "Měření",
+      "a": "#737C8A",
+      "b": "#4E596B",
+      "svg": "Symboly/measure.svg"
+    },
+    {
+      "id": "wallet",
+      "label": "Peněženka",
+      "a": "#748089",
+      "b": "#363E52",
+      "svg": "Symboly/wallet.svg"
+    },
+    {
+      "id": "radio",
+      "label": "Rádio",
+      "a": "#DF6D88",
+      "b": "#AF4170",
+      "svg": "Symboly/radio.svg"
+    },
+    {
+      "id": "travel",
+      "label": "Cestování",
+      "a": "#4EABD7",
+      "b": "#2874A7",
+      "svg": "Symboly/travel.svg"
+    },
+    {
+      "id": "fitness",
+      "label": "Aktivita",
+      "a": "#E26E6E",
+      "b": "#B94C70",
+      "svg": "Symboly/fitness.svg"
+    },
+    {
+      "id": "paint",
+      "label": "Kreslení",
+      "a": "#AE74D9",
+      "b": "#9555B3",
+      "svg": "Symboly/paint.svg"
+    },
+    {
+      "id": "news",
+      "label": "Zprávy dne",
+      "a": "#EB715C",
+      "b": "#C54F57",
+      "svg": "Symboly/news.svg"
+    },
+    {
+      "id": "food",
+      "label": "Recepty",
+      "a": "#EA8D54",
+      "b": "#C76545",
+      "svg": "Symboly/food.svg"
+    },
+    {
+      "id": "scan",
+      "label": "Skener",
+      "a": "#5BBABD",
+      "b": "#328C9F",
+      "svg": "Symboly/scan.svg"
+    },
+    {
+      "id": "podcast",
+      "label": "Podcasty",
+      "a": "#AB6FE2",
+      "b": "#754DB9",
+      "svg": "Symboly/podcast.svg"
+    },
+    {
+      "id": "buy",
+      "label": "Nákupy",
+      "a": "#ED9143",
+      "b": "#C8642D",
+      "svg": "Symboly/buy.svg"
+    },
+    {
+      "id": "gallery",
+      "label": "Galerie",
+      "a": "#E782A1",
+      "b": "#BD547C",
+      "svg": "Symboly/gallery.svg"
+    },
+    {
+      "id": "translate",
+      "label": "Překladač",
+      "a": "#688ADF",
+      "b": "#486AB8",
+      "svg": "Symboly/translate.svg"
+    },
+    {
+      "id": "security",
+      "label": "Ochrana",
+      "a": "#36BE98",
+      "b": "#168576",
+      "svg": "Symboly/security.svg"
+    }
+  ],
+  "references": {
+    "A1": {
+      "publisher": "Apple Support",
+      "titleCs": "Plocha a knihovna aplikací",
+      "supportsCs": "Skupiny v knihovně a přístup posunem za poslední stránku.",
+      "url": "https://support.apple.com/en-gb/108324"
+    },
+    "A2": {
+      "publisher": "Apple Newsroom",
+      "titleCs": "Přizpůsobení plochy v iOS 18",
+      "supportsCs": "Barvy, velikosti a volné umístění aplikací a widgetů.",
+      "url": "https://www.apple.com/newsroom/2024/06/ios-18-makes-iphone-more-personal-capable-and-intelligent-than-ever/"
+    },
+    "A3": {
+      "publisher": "Apple",
+      "titleCs": "Novinky iOS 26",
+      "supportsCs": "Liquid Glass a volitelný průhledný vzhled ikon a widgetů.",
+      "url": "https://www.apple.com/ca/os/pdf/All_New_Features_iOS_26_Sept_2025.pdf"
+    },
+    "A4": {
+      "publisher": "Apple iPhone User Guide",
+      "titleCs": "Knihovna aplikací v iOS 26",
+      "supportsCs": "Kategorie a abecední seznam po klepnutí do vyhledávacího pole.",
+      "url": "https://support.apple.com/en-gb/guide/iphone/iph87abad19a/26/ios/26"
+    },
+    "A5": {
+      "publisher": "MacRumors",
+      "titleCs": "Domovská obrazovka iOS 18",
+      "supportsCs": "Příklad čtyř sloupců a šesti řad v kompaktní sestavě.",
+      "url": "https://www.macrumors.com/guide/ios-18-home-screen/1/"
+    },
+    "P1": {
+      "publisher": "Google",
+      "titleCs": "Zářijová aktualizace Pixelu",
+      "supportsCs": "Material 3 Expressive v aktualizaci Androidu 16 pro Pixel.",
+      "url": "https://blog.google/products-and-platforms/devices/pixel/september-2025-pixel-drop/"
+    },
+    "P2": {
+      "publisher": "Google Pixel Help",
+      "titleCs": "Přizpůsobení ploch",
+      "supportsCs": "Oblíbené aplikace, složky, widgety a přesouvání aplikací.",
+      "url": "https://support.google.com/pixelphone/answer/2781850?hl=en"
+    },
+    "P3": {
+      "publisher": "Google Pixel Help",
+      "titleCs": "Navigace na domovské obrazovce",
+      "supportsCs": "Stručný přehled, spodní hledání a tah nahoru do aplikací.",
+      "url": "https://support.google.com/pixelphone/answer/14852556?hl=en"
+    },
+    "S1": {
+      "publisher": "Samsung Support",
+      "titleCs": "Mřížka domovské obrazovky",
+      "supportsCs": "Volby mřížky v One UI 7 včetně 4 × 6 a 5 × 6.",
+      "url": "https://www.samsung.com/us/support/troubleshoot/TSG10005233/"
+    },
+    "S2": {
+      "publisher": "Samsung Support",
+      "titleCs": "Změny obrazovky Aplikace",
+      "supportsCs": "Abecední a vlastní řazení, svislý a vodorovný posun, hledání dole.",
+      "url": "https://www.samsung.com/sg/support/mobile-devices/guide-to-apps-screen-changes-on-the-samsung-galaxy-devices/"
+    },
+    "S3": {
+      "publisher": "Samsung Support",
+      "titleCs": "Domovská obrazovka One UI 7",
+      "supportsCs": "Velikosti složek a přístup k jejich obsahu.",
+      "url": "https://www.samsung.com/ca/support/mobile-devices/changes-to-the-home-screen-on-the-samsung-galaxy-devices/"
+    },
+    "X1": {
+      "publisher": "Xiaomi Support",
+      "titleCs": "Rozložení plochy v HyperOS 2",
+      "supportsCs": "Standard 4 × 7 a husté rozložení 5 × 9.",
+      "url": "https://www.mi.com/global/support/faq/details/KA-539390/"
+    },
+    "X2": {
+      "publisher": "Xiaomi Support",
+      "titleCs": "Režimy domovské obrazovky",
+      "supportsCs": "Klasické rozložení a režim se šuplíkem.",
+      "url": "https://www.mi.com/global/support/article/KA-33172/"
+    },
+    "X3": {
+      "publisher": "Xiaomi",
+      "titleCs": "Uživatelská příručka HyperOS 2",
+      "supportsCs": "Běžná složka a její zvětšené varianty, kapitola Home screen.",
+      "url": "https://gl123.alsgp0.mi-fds.com/gl123/Generic%20User%20Guide%20for%20HyperOS%202/Generic%20User%20Guide%20for%20HyperOS%202.pdf"
+    },
+    "X4": {
+      "publisher": "Xiaomi",
+      "titleCs": "Písmo MiSans",
+      "supportsCs": "Rodina systémového písma a jazykové varianty.",
+      "url": "https://hyperos.mi.com/font/en/"
+    },
+    "N1": {
+      "publisher": "Nothing Community",
+      "titleCs": "Vydání Nothing OS 3.0",
+      "supportsCs": "Chytrý šuplík a automatické rozřazení aplikací do kategorií.",
+      "url": "https://nothing.community/d/22988"
+    },
+    "N2": {
+      "publisher": "9to5Google",
+      "titleCs": "Nothing OS 3.0 v praxi",
+      "supportsCs": "Vizuální podoba chytrého šuplíku a styl widgetů.",
+      "url": "https://9to5google.com/2024/10/09/nothing-os-3-0-android-15-beta-hands-on/"
+    },
+    "O1": {
+      "publisher": "OnePlus",
+      "titleCs": "OxygenOS 15",
+      "supportsCs": "Paralelní zpracování přechodů při spouštění aplikací.",
+      "url": "https://www.oneplus.com/global/oxygenos15"
+    },
+    "O2": {
+      "publisher": "Uživatelská příručka",
+      "titleCs": "OxygenOS 15",
+      "supportsCs": "Režim se šuplíkem, doporučení a vyhledávání na ploše.",
+      "url": "https://www.notice-facile.com/en/manual/1620292/oneplus%2Boxygenos-15"
+    },
+    "O3": {
+      "publisher": "LesMobiles",
+      "titleCs": "OnePlus 13 v praxi",
+      "supportsCs": "Plocha, hodiny s červenou jedničkou a modrá tapeta telefonu.",
+      "url": "https://www.lesmobiles.com/test/test-du-oneplus-13-le-flagship-qui-veut-tout-ecraser"
+    }
+  }
+}

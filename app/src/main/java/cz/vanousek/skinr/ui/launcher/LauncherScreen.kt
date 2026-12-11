@@ -41,6 +41,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -94,6 +95,9 @@ import cz.vanousek.skinr.data.SkinrState
 import cz.vanousek.skinr.data.SkinrStore
 import cz.vanousek.skinr.data.DropTarget
 import cz.vanousek.skinr.data.isFolder
+import cz.vanousek.skinr.data.FolderOpen
+import cz.vanousek.skinr.data.labelCol
+import cz.vanousek.skinr.data.toColor
 import androidx.compose.ui.platform.LocalDensity
 import cz.vanousek.skinr.data.WallpaperKind
 import cz.vanousek.skinr.data.bg
@@ -105,7 +109,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-fun AppInfo.toItem() = IconItem(this, glyph, label, key)
+fun AppInfo.toItem() = IconItem(this, glyph, label, key, symbol = symbol)
 
 @SuppressLint("WrongConstant")
 fun expandNotifications(context: Context) {
@@ -183,6 +187,7 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
     var searchMode by remember { mutableStateOf(false) }
     var settleJob by remember { mutableStateOf<Job?>(null) }
     var openFolder by remember { mutableStateOf<String?>(null) }
+    var tempFolder by remember { mutableStateOf<IconItem?>(null) }
     var renameFolder by remember { mutableStateOf<String?>(null) }
     var drag by remember { mutableStateOf<DragState?>(null) }
     val pagesMode = style.homeLayout == HomeLayout.PAGES
@@ -526,19 +531,22 @@ fun LauncherScreen(state: SkinrState, apps: List<AppInfo>, battery: Int, homeEve
                 onLong = { app, rect -> appMenu(app.toItem(), rect, -2) },
                 onClose = { settle(0f) },
                 hiddenCount = state.hidden.size,
+                suggest = pages.firstOrNull().orEmpty().mapNotNull { it.app }.ifEmpty { dock.mapNotNull { it.app } }.take(4),
+                onOpenGroup = { g -> tempFolder = g; openFolder = g.key },
             )
         }
 
         // otevřená složka
         val fKey = shownFolder
-        val fItem = fKey?.let { k -> pages.flatten().firstOrNull { it.key == k } ?: dock.firstOrNull { it.key == k } }
+        val fItem = fKey?.let { k -> tempFolder?.takeIf { it.key == k } ?: pages.flatten().firstOrNull { it.key == k } ?: dock.firstOrNull { it.key == k } }
         if (fItem != null) {
             FolderOverlay(
                 style, fItem, folderAnim.value,
+                anchor = rects[fItem.key] ?: rects["d_" + fItem.key],
                 onDismiss = { openFolder = null },
                 onRename = { renameFolder = fItem.key },
                 onLaunch = { app, rect -> launch(app, rect) },
-                onLong = { item, rect -> appMenu(item, rect, -3, inFolder = fItem.key) },
+                onLong = { item, rect -> appMenu(item, rect, -3, inFolder = fItem.key.takeIf { it.isFolder() }) },
             )
         } else if (fKey != null && openFolder != null) {
             LaunchedEffect(fKey) { openFolder = null }
@@ -595,12 +603,13 @@ private fun RenameDialog(initial: String, onDismiss: () -> Unit, onSave: (String
     }
 }
 
-/** Otevřená složka uprostřed obrazovky. */
+/** Otevřená složka – panel uprostřed (iOS, One UI), okénko u ikony (Pixel, Nothing) nebo celá obrazovka (HyperOS, OxygenOS). */
 @Composable
 fun FolderOverlay(
     style: SkinStyle,
     folder: IconItem,
     appear: Float,
+    anchor: Rect?,
     onDismiss: () -> Unit,
     onRename: () -> Unit,
     onLaunch: (AppInfo, Rect?) -> Unit,
@@ -608,54 +617,141 @@ fun FolderOverlay(
 ) {
     val font = style.font.family()
     val apps = folder.folder.orEmpty()
-    val cols = if (style.folderGrid >= 3) 3 else 4
+    val mode = style.folderOpen
+    val cols = if (style.folderGrid >= 3 || mode != FolderOpen.PANEL) 3 else 4
     val rects = remember { HashMap<String, Rect>() }
-    val shape = RoundedCornerShape(if (style.folderGrid >= 3) 38.dp else 30.dp)
+    val shape = RoundedCornerShape(style.folderRadiusDp.dp)
     val light = style.iconMode == cz.vanousek.skinr.data.IconMode.ORIGINAL || style.iconMode == cz.vanousek.skinr.data.IconMode.GLASS
-    Box(
-        Modifier.fillMaxSize().graphicsLayer { alpha = appear.coerceIn(0f, 1f) }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onDismiss() },
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                folder.label,
-                style = TextStyle(fontFamily = font, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = style.txt),
-                modifier = Modifier.padding(bottom = 18.dp)
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onRename() },
-            )
-            Box(
-                Modifier.width(if (cols == 3) 300.dp else 330.dp)
-                    .graphicsLayer { val s = 0.7f + 0.3f * appear; scaleX = s; scaleY = s }
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
-            ) {
-                Backdrop(
-                    style, shape,
-                    if (light) Color.White.copy(alpha = 0.22f) else style.surf.copy(alpha = 0.9f),
-                    Modifier.matchParentSize(),
-                )
-                Column(Modifier.padding(horizontal = 12.dp, vertical = 22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                    apps.chunked(cols).forEach { row ->
-                        Row(Modifier.fillMaxWidth()) {
-                            row.forEachIndexed { i, item ->
-                                Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                                    AppIcon(
-                                        item, style, i,
-                                        Modifier.onGloballyPositioned { rects[item.key] = it.boundsInWindow() },
-                                        showLabel = true,
-                                        sizeOverride = style.iconSize.coerceAtMost(62).dp,
-                                        onClick = { item.app?.let { onLaunch(it, rects[item.key]) } },
-                                        onLongClick = { onLong(item, rects[item.key]) },
-                                    )
-                                }
-                            }
-                            repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+    val fill = style.folderFill?.toColor()?.copy(alpha = style.folderFillAlpha)
+        ?: if (light) Color.White.copy(alpha = 0.22f) else style.surf.copy(alpha = 0.9f)
+    val titleColor = style.folderTitleColor?.toColor() ?: style.txt
+    val density = LocalDensity.current
+    val iconSz = style.iconSize.coerceAtMost(60).dp
+
+    @Composable
+    fun Grid(modifier: Modifier, labelColor: Color) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            apps.chunked(cols).forEach { row ->
+                Row(Modifier.fillMaxWidth()) {
+                    row.forEachIndexed { i, item ->
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
+                            AppIcon(
+                                item, style, i,
+                                Modifier.onGloballyPositioned { rects[item.key] = it.boundsInWindow() },
+                                showLabel = true, sizeOverride = iconSz, labelColor = labelColor,
+                                onClick = { item.app?.let { onLaunch(it, rects[item.key]) } },
+                                onLongClick = { onLong(item, rects[item.key]) },
+                            )
                         }
                     }
+                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
     }
+
+    val title = @Composable { size: Float, weight: FontWeight, modifier: Modifier ->
+        Text(
+            folder.label,
+            style = TextStyle(fontFamily = font, fontSize = size.sp, fontWeight = weight, color = titleColor),
+            modifier = modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onRename() },
+        )
+    }
+
+    Box(
+        Modifier.fillMaxSize().graphicsLayer { alpha = appear.coerceIn(0f, 1f) }
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onDismiss() },
+    ) {
+        when (mode) {
+            FolderOpen.FULLSCREEN -> {
+                Box(Modifier.fillMaxSize().background(fill))
+                Column(
+                    Modifier.fillMaxSize().statusBarsPadding().padding(top = 150.dp).padding(horizontal = 20.dp)
+                        .graphicsLayer { val sc = 0.9f + 0.1f * appear; scaleX = sc; scaleY = sc },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    title(26f, FontWeight.Medium, Modifier.padding(bottom = 36.dp))
+                    Grid(Modifier.fillMaxWidth(), style.labelCol)
+                }
+            }
+            FolderOpen.POPUP -> {
+                val labelInk = titleColor
+                Layout(
+                    content = {
+                        Column(
+                            Modifier.width(262.dp)
+                                .graphicsLayer {
+                                    val sc = 0.75f + 0.25f * appear; scaleX = sc; scaleY = sc
+                                    transformOrigin = TransformOrigin(0.5f, 1f)
+                                }
+                                .clip(shape).background(fill)
+                                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
+                                .padding(start = 8.dp, end = 8.dp, top = 18.dp, bottom = 14.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Grid(Modifier.fillMaxWidth(), labelInk)
+                            Spacer(Modifier.height(10.dp))
+                            title(15f, FontWeight.Medium, Modifier)
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                ) { ms, c ->
+                    val card = ms[0].measure(Constraints(maxWidth = c.maxWidth))
+                    val margin = with(density) { 16.dp.roundToPx() }
+                    val a = anchor ?: Rect(c.maxWidth / 2f, c.maxHeight * 0.7f, c.maxWidth / 2f, c.maxHeight * 0.7f)
+                    val x = (a.center.x - card.width / 2f).toInt().coerceIn(margin, (c.maxWidth - card.width - margin).coerceAtLeast(margin))
+                    val y = (a.bottom - card.height).toInt().coerceIn(margin * 4, (c.maxHeight - card.height - margin).coerceAtLeast(margin))
+                    layout(c.maxWidth, c.maxHeight) { card.place(x, y) }
+                }
+            }
+            FolderOpen.PANEL -> Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+                title(if (style.folderGrid >= 3) 28f else 24f, FontWeight.SemiBold, Modifier.padding(bottom = 18.dp))
+                Box(
+                    Modifier.width(if (cols == 3) 300.dp else 330.dp)
+                        .graphicsLayer { val sc = 0.7f + 0.3f * appear; scaleX = sc; scaleY = sc }
+                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { }
+                ) {
+                    Backdrop(style, shape, fill, Modifier.matchParentSize())
+                    Grid(Modifier.padding(horizontal = 12.dp, vertical = 22.dp), style.labelCol)
+                }
+            }
+        }
+    }
+}
+
+private val categoryNames = linkedMapOf(
+    android.content.pm.ApplicationInfo.CATEGORY_SOCIAL to "Sociální sítě",
+    android.content.pm.ApplicationInfo.CATEGORY_PRODUCTIVITY to "Produktivita a finance",
+    android.content.pm.ApplicationInfo.CATEGORY_GAME to "Hry",
+    android.content.pm.ApplicationInfo.CATEGORY_VIDEO to "Zábava",
+    android.content.pm.ApplicationInfo.CATEGORY_AUDIO to "Hudba a zvuk",
+    android.content.pm.ApplicationInfo.CATEGORY_IMAGE to "Foto a video",
+    android.content.pm.ApplicationInfo.CATEGORY_MAPS to "Cestování",
+    android.content.pm.ApplicationInfo.CATEGORY_NEWS to "Informace a čtení",
+)
+
+private val symbolCategory = mapOf(
+    "chat" to "Sociální sítě", "phone" to "Sociální sítě", "contacts" to "Sociální sítě", "mail" to "Produktivita a finance",
+    "docs" to "Produktivita a finance", "note" to "Produktivita a finance", "tasks" to "Produktivita a finance", "calendar" to "Produktivita a finance",
+    "wallet" to "Produktivita a finance", "files" to "Nástroje", "calculator" to "Nástroje", "settings" to "Nástroje", "clock" to "Nástroje",
+    "alarm" to "Nástroje", "timer" to "Nástroje", "flash" to "Nástroje", "compass" to "Nástroje", "measure" to "Nástroje", "scan" to "Nástroje",
+    "rec" to "Nástroje", "translate" to "Nástroje", "security" to "Nástroje", "weather" to "Informace a čtení", "news" to "Informace a čtení",
+    "books" to "Informace a čtení", "reader" to "Informace a čtení", "music" to "Hudba a zvuk", "podcast" to "Hudba a zvuk", "radio" to "Hudba a zvuk",
+    "video" to "Zábava", "games" to "Hry", "camera" to "Foto a video", "photos" to "Foto a video", "gallery" to "Foto a video", "paint" to "Kreativita",
+    "maps" to "Cestování", "travel" to "Cestování", "browser" to "Nástroje", "store" to "Nástroje", "fitness" to "Zdraví a fitness",
+    "food" to "Jídlo a nákupy", "buy" to "Jídlo a nákupy",
+)
+
+fun libraryGroups(apps: List<AppInfo>, suggest: List<AppInfo>): List<Pair<String, List<AppInfo>>> {
+    val groups = LinkedHashMap<String, MutableList<AppInfo>>()
+    for (a in apps) {
+        val name = categoryNames[a.category] ?: a.symbol?.let { symbolCategory[it] } ?: "Ostatní"
+        groups.getOrPut(name) { mutableListOf() } += a
+    }
+    val out = mutableListOf<Pair<String, List<AppInfo>>>()
+    if (suggest.isNotEmpty()) out += "Návrhy" to suggest.take(4)
+    out += groups.entries.sortedWith(compareBy({ it.key == "Ostatní" }, { -it.value.size })).map { it.key to it.value.toList() }
+    return out
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -670,6 +766,8 @@ fun AppDrawer(
     onLong: (AppInfo, Rect?) -> Unit,
     onClose: () -> Unit,
     hiddenCount: Int,
+    suggest: List<AppInfo> = emptyList(),
+    onOpenGroup: (IconItem) -> Unit = {},
 ) {
     var query by remember { mutableStateOf("") }
     val focus = remember { FocusRequester() }
@@ -679,57 +777,80 @@ fun AppDrawer(
     val filtered = if (q.isEmpty()) apps else apps.filter { it.label.contains(q, ignoreCase = true) }
         .sortedBy { if (it.label.startsWith(q, ignoreCase = true)) 0 else 1 }
     val rects = remember { HashMap<String, Rect>() }
+    val ink = style.drawerText?.toColor() ?: style.txt
+    val bg = style.drawerBg?.toColor()?.copy(alpha = style.drawerBgAlpha)
+    val drawerStyle = if (style.drawerText != null) style.copy(labelColor = style.drawerText, labelShadow = if (lum(ink) > 0.6f) 0.3f else 0f) else style
 
     LaunchedEffect(autoFocus) { if (autoFocus) { delay(180); runCatching { focus.requestFocus() } } }
 
+    val searchBox = @Composable { mod: Modifier ->
+        Row(
+            mod.fillMaxWidth().padding(horizontal = 16.dp)
+                .background(ink.copy(alpha = 0.09f), RoundedCornerShape(50))
+                .border(1.dp, ink.copy(alpha = 0.06f), RoundedCornerShape(50))
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(SkinrIcons["hledat"], null, Modifier.size(19.dp), tint = ink.copy(alpha = 0.7f))
+            Spacer(Modifier.width(10.dp))
+            Box(Modifier.weight(1f)) {
+                if (query.isEmpty()) Text(
+                    if (style.drawerLayout == DrawerLayout.LIBRARY) "Knihovna aplikací" else "Hledat aplikace",
+                    style = TextStyle(fontFamily = font, fontSize = 15.sp, color = ink.copy(alpha = 0.55f)),
+                )
+                BasicTextField(
+                    query, { query = it }, singleLine = true,
+                    textStyle = TextStyle(fontFamily = font, fontSize = 15.sp, color = ink),
+                    cursorBrush = SolidColor(ink),
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                )
+            }
+            if (query.isNotEmpty()) Icon(
+                SkinrIcons["zavrit"], "Vymazat",
+                Modifier.size(19.dp).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { query = "" },
+                tint = ink.copy(alpha = 0.7f),
+            )
+        }
+    }
+
+    val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Box(modifier.pointerInput(Unit) { detectTapGestures { fm.clearFocus() } }) {
+        if (bg != null) Box(Modifier.fillMaxSize().background(bg))
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Box(
-                Modifier.fillMaxWidth().height(30.dp).pointerInput(Unit) {
+                Modifier.fillMaxWidth().height(26.dp).pointerInput(Unit) {
                     var total = 0f
                     detectVerticalDragGestures(onDragStart = { total = 0f }, onDragEnd = { if (total > 40f) onClose() }) { _, d -> total += d }
                 },
                 contentAlignment = Alignment.Center,
             ) {
-                Box(Modifier.width(38.dp).height(4.dp).background(style.txt.copy(alpha = 0.35f), RoundedCornerShape(50)))
+                Box(Modifier.width(38.dp).height(4.dp).background(ink.copy(alpha = 0.3f), RoundedCornerShape(50)))
             }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = TextStyle(fontFamily = font, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = style.txt), modifier = Modifier.weight(1f))
-                Text("${filtered.size}", style = TextStyle(fontFamily = font, fontSize = 13.sp, color = style.txt.copy(alpha = 0.5f)))
-            }
-            Spacer(Modifier.height(10.dp))
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 18.dp)
-                    .background(style.txt.copy(alpha = 0.10f), RoundedCornerShape(50))
-                    .border(1.dp, style.txt.copy(alpha = 0.08f), RoundedCornerShape(50))
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(SkinrIcons["hledat"], null, Modifier.size(19.dp), tint = style.txt.copy(alpha = 0.7f))
-                Spacer(Modifier.width(10.dp))
-                Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text("Hledat aplikace", style = TextStyle(fontFamily = font, fontSize = 15.sp, color = style.txt.copy(alpha = 0.5f)))
-                    BasicTextField(
-                        query, { query = it }, singleLine = true,
-                        textStyle = TextStyle(fontFamily = font, fontSize = 15.sp, color = style.txt),
-                        cursorBrush = SolidColor(style.txt),
-                        modifier = Modifier.fillMaxWidth().focusRequester(focus),
-                    )
+            if (!style.drawerSearchBottom) { searchBox(Modifier); Spacer(Modifier.height(14.dp)) }
+            val bottom = navBottom + (if (style.drawerSearchBottom) 80.dp else 24.dp)
+            val cols = style.columns.coerceIn(3, 6)
+
+            if (style.drawerLayout == DrawerLayout.LIBRARY && q.isEmpty()) {
+                val groups = remember(apps, suggest) { libraryGroups(apps, suggest) }
+                LazyVerticalGrid(
+                    GridCells.Fixed(2), Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = 19.dp, end = 19.dp, bottom = bottom),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    items(groups.size) { gi ->
+                        val (name, list) = groups[gi]
+                        LibraryCard(style, drawerStyle, name, list, ink, rects, onLaunch, onLong) {
+                            onOpenGroup(IconItem(null, null, name, "lib:$name", folder = list.map { it.toItem() }))
+                        }
+                    }
                 }
-                if (query.isNotEmpty()) Icon(
-                    SkinrIcons["zavrit"], "Vymazat",
-                    Modifier.size(19.dp).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { query = "" },
-                    tint = style.txt.copy(alpha = 0.7f),
-                )
-            }
-            Spacer(Modifier.height(14.dp))
-            val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 24.dp
-            if (style.drawerLayout == DrawerLayout.LIST || style.listLayout) {
+            } else if (style.drawerLayout == DrawerLayout.LIST || style.listLayout) {
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 26.dp, end = 26.dp, bottom = bottom)) {
                     items(filtered, key = { it.key }) { app ->
                         Text(
                             app.label,
-                            style = TextStyle(fontFamily = font, fontSize = 22.sp, color = style.txt),
+                            style = TextStyle(fontFamily = font, fontSize = 22.sp, color = ink),
                             modifier = Modifier.fillMaxWidth().padding(vertical = 7.dp)
                                 .onGloballyPositioned { rects[app.key] = it.boundsInWindow() }
                                 .combinedClickable(
@@ -741,15 +862,32 @@ fun AppDrawer(
                 }
             } else {
                 LazyVerticalGrid(
-                    GridCells.Fixed(style.columns.coerceIn(3, 6)),
+                    GridCells.Fixed(cols),
                     Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 10.dp, end = 10.dp, bottom = bottom),
+                    contentPadding = PaddingValues(start = 8.dp, end = 8.dp, bottom = bottom),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
+                    if (style.drawerSuggest && q.isEmpty() && suggest.isNotEmpty()) {
+                        items(suggest.take(cols).size, key = { "s$it" }) { i ->
+                            val app = suggest[i]
+                            Box(contentAlignment = Alignment.TopCenter) {
+                                AppIcon(
+                                    app.toItem(), drawerStyle, i,
+                                    Modifier.onGloballyPositioned { rects["s_" + app.key] = it.boundsInWindow() },
+                                    showLabel = true, sizeOverride = style.iconSize.coerceAtMost(54).dp,
+                                    onClick = { onLaunch(app, rects["s_" + app.key]) },
+                                    onLongClick = { onLong(app, rects["s_" + app.key]) },
+                                )
+                            }
+                        }
+                        item(span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }, key = "div") {
+                            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(1.dp).background(ink.copy(alpha = 0.12f)))
+                        }
+                    }
                     itemsIndexed(filtered, key = { _, a -> a.key }) { i, app ->
                         Box(Modifier.animateItem(), contentAlignment = Alignment.TopCenter) {
                             AppIcon(
-                                app.toItem(), style, i,
+                                app.toItem(), drawerStyle, i,
                                 Modifier.onGloballyPositioned { rects[app.key] = it.boundsInWindow() },
                                 showLabel = true,
                                 sizeOverride = (style.iconSize.coerceAtMost(54)).dp,
@@ -761,15 +899,79 @@ fun AppDrawer(
                 }
             }
         }
-        if (hiddenCount > 0 && q.isEmpty()) {
+        if (style.drawerSearchBottom) {
+            Box(Modifier.align(Alignment.BottomCenter).padding(bottom = navBottom + 14.dp)) { searchBox(Modifier) }
+        }
+        if (hiddenCount > 0 && q.isEmpty() && !style.drawerSearchBottom) {
             Text(
                 "Skryté: $hiddenCount · obnovit",
-                style = TextStyle(fontFamily = font, fontSize = 12.sp, color = style.txt.copy(alpha = 0.5f)),
+                style = TextStyle(fontFamily = font, fontSize = 12.sp, color = ink.copy(alpha = 0.5f)),
                 modifier = Modifier.align(Alignment.BottomCenter)
-                    .padding(bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 4.dp)
+                    .padding(bottom = navBottom + 4.dp)
                     .clickable { SkinrStore.edit { it.copy(hidden = emptySet()) } },
             )
         }
+    }
+}
+
+private fun lum(c: Color) = 0.299f * c.red + 0.587f * c.green + 0.114f * c.blue
+
+/** Karta kategorie (knihovna iOS / chytrý šuplík Nothing): 3 velké ikony + shluk malých. */
+@Composable
+private fun LibraryCard(
+    style: SkinStyle,
+    drawerStyle: SkinStyle,
+    name: String,
+    list: List<AppInfo>,
+    ink: Color,
+    rects: HashMap<String, Rect>,
+    onLaunch: (AppInfo, Rect?) -> Unit,
+    onLong: (AppInfo, Rect?) -> Unit,
+    onOpen: () -> Unit,
+) {
+    val cardShape = RoundedCornerShape(26.dp)
+    val dark = lum(ink) > 0.6f && style.drawerBgAlpha >= 0.99f
+    val cardFill = if (dark) Color.White.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.16f)
+    val big = list.size <= 4
+    val shown = if (big) list else list.take(3)
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(cardShape).background(cardFill).padding(12.dp)) {
+            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+                for (r in 0 until 2) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        for (c in 0 until 2) {
+                            val i = r * 2 + c
+                            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                if (i < shown.size) {
+                                    val app = shown[i]
+                                    AppIcon(
+                                        app.toItem(), drawerStyle, i,
+                                        Modifier.onGloballyPositioned { rects["l_" + app.key] = it.boundsInWindow() },
+                                        showLabel = false, sizeOverride = 52.dp,
+                                        onClick = { onLaunch(app, rects["l_" + app.key]) },
+                                        onLongClick = { onLong(app, rects["l_" + app.key]) },
+                                    )
+                                } else if (!big && i == 3) {
+                                    Box(
+                                        Modifier.size(52.dp).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onOpen() }
+                                    ) {
+                                        Column(Modifier.fillMaxSize().padding(3.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            list.drop(3).take(4).chunked(2).forEach { row ->
+                                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                    row.forEachIndexed { j, a -> IconTile(a.toItem(), drawerStyle.copy(iconShadow = false), j, 21.dp) }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(5.dp))
+        Text(name, maxLines = 1, style = TextStyle(fontFamily = style.font.family(), fontSize = 11.5.sp, fontWeight = FontWeight.Medium, color = ink))
     }
 }
 
